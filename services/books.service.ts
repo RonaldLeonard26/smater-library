@@ -159,20 +159,25 @@ export const booksServices = {
     `,
       { count: 'exact' },
     );
-    if (search) {
+    // buang karakter yang merusak sintaks filter PostgREST
+    const keyword = search.trim().replace(/[%,()\\]/g, '');
+    if (keyword) {
+      const pattern = `%${keyword}%`;
       query = query.or(
-        `
-          title.ilike.%${search}%,
-          authors.ilike.%${search}%,
-          isbn.ilike.%${search}%,
-          publisher.ilike.%${search}%
-        `,
+        [
+          `title.ilike.${pattern}`,
+          `authors.ilike.${pattern}`,
+          `isbn.ilike.${pattern}`,
+          `publisher.ilike.${pattern}`,
+        ].join(','),
       );
     }
 
     const { data, error, count } = await query
       .range(from, to)
       .order('id', { ascending: false });
+
+    if (error) throw new Error(error.message);
 
     const normalizedData: BookColumn[] =
       data?.map((book) => ({
@@ -185,7 +190,6 @@ export const booksServices = {
         book_copies: book.book_copies,
       })) ?? [];
 
-    if (error) throw new Error(error.message);
     return { data: normalizedData, total: count ?? 0 };
   },
 

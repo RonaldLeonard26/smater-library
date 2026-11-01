@@ -1,18 +1,39 @@
-import { ArrowRight, Loader2, LogOut } from 'lucide-react';
-import { RegistrationStatus } from '../status';
+import { ArrowRight, Loader2, LogOut, RotateCcw } from 'lucide-react';
 import { CONFIG } from './config';
 import { Button } from '@/components/ui/button';
+import { RegistrationStatus } from '@/types/student';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 
 interface StatusContentProps {
   status: RegistrationStatus;
   isFetching: boolean;
   isLoggingOut: boolean;
+  isReRegistering: boolean;
   onLogOut: () => void;
   onContinue: () => void;
+  onReRegister: () => void;
 }
 
 export default function StatusContent(props: StatusContentProps) {
-  const { status, isFetching, isLoggingOut, onContinue, onLogOut } = props;
+  const {
+    status,
+    isFetching,
+    isLoggingOut,
+    isReRegistering,
+    onContinue,
+    onLogOut,
+    onReRegister,
+  } = props;
   const { icon: Icon, title, description, iconClass } = CONFIG[status];
   return (
     <>
@@ -41,6 +62,38 @@ export default function StatusContent(props: StatusContentProps) {
             <ArrowRight className="size-4" />
           </Button>
         )}
+
+        {status === 'REJECTED' && (
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button className="w-full" disabled={isReRegistering}>
+                {isReRegistering ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <RotateCcw className="size-4" />
+                )}
+                Daftar ulang
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Daftar ulang?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Akun yang ditolak ini akan dihapus, lalu kamu bisa mendaftar
+                  lagi dengan email yang sama dan data yang benar. Tindakan ini
+                  tidak bisa dibatalkan.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Batal</AlertDialogCancel>
+                <AlertDialogAction onClick={onReRegister}>
+                  Ya, hapus dan daftar ulang
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        )}
+
         <Button
           variant={status === 'ACTIVE' ? 'ghost' : 'outline'}
           onClick={onLogOut}

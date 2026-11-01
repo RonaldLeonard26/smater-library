@@ -1,4 +1,4 @@
-import { LoanHistoryItem, LoanHistoryStatus } from './history';
+import { LoanHistoryStatus } from './history';
 
 export type RegistrationStatus = 'PENDING' | 'ACTIVE' | 'REJECTED';
 

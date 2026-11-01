@@ -70,3 +70,60 @@ export async function adminLogin(
 
   return { error: null };
 }
+
+//===========================================================
+export async function deleteStudentAccount(
+  targetId: string,
+): Promise<{ error: string | null }> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: 'Tidak terautentikasi' };
+
+  const service = createSupabaseService();
+
+  // role & status pemanggil dari tabel profiles
+  const { data: caller } = await service
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single();
+  const isAdmin = caller?.role === 'ADMIN';
+
+  // target harus siswa
+  const { data: target } = await service
+    .from('profiles')
+    .select('id, role, status')
+    .eq('id', targetId)
+    .single();
+  if (!target || target.role !== 'STUDENT') {
+    return { error: 'Siswa tidak ditemukan' };
+  }
+
+  // siswa hanya boleh menghapus akunnya sendiri, dan hanya kalau REJECTED
+  if (!isAdmin) {
+    if (user.id !== targetId || target.status !== 'REJECTED') {
+      return { error: 'Akses ditolak' };
+    }
+  }
+
+  // admin hanya boleh menghapus akun yang belum aktif
+  if (isAdmin && target.status === 'ACTIVE') {
+    return { error: 'Akun aktif tidak bisa dihapus dari sini' };
+  }
+
+  // jangan hapus kalau sudah punya riwayat peminjaman (cascade akan ikut menghapusnya)
+  const { count } = await service
+    .from('loans')
+    .select('id', { count: 'exact', head: true })
+    .eq('student_id', targetId);
+  if (count && count > 0) {
+    return {
+      error: 'Siswa ini punya riwayat peminjaman, tidak bisa dihapus',
+    };
+  }
+
+  const { error } = await service.auth.admin.deleteUser(targetId);
+  return { error: error?.message ?? null };
+}

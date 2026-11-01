@@ -57,7 +57,6 @@ export default function DataTable<TData, TValue>({
       onPaginationChange: setPagination,
       manualPagination: true,
       pageCount,
-      getPaginationRowModel: getPaginationRowModel(),
     }),
     ...(setGlobalFilter && {
       onGlobalFilterChange: setGlobalFilter,

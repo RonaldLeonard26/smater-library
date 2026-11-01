@@ -5,7 +5,6 @@ import { cn } from '@/lib/utils';
 import Providers from './providers';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import SessionGuard from '@/components/session-guard';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -50,25 +49,23 @@ export default function RootLayout({
       )}
     >
       <body className="min-h-full flex flex-col">
-        <SessionGuard>
-          <TooltipProvider>
-            <Providers>
-              <main>{children}</main>
-              <Toaster
-                position="top-right"
-                richColors
-                toastOptions={{
-                  style: {
-                    fontFamily: 'inter',
-                    borderRadius: '0.75rem',
-                    padding: '10px 14px',
-                    fontSize: '0.875rem',
-                  },
-                }}
-              />
-            </Providers>
-          </TooltipProvider>
-        </SessionGuard>
+        <TooltipProvider>
+          <Providers>
+            <main>{children}</main>
+            <Toaster
+              position="top-right"
+              richColors
+              toastOptions={{
+                style: {
+                  fontFamily: 'inter',
+                  borderRadius: '0.75rem',
+                  padding: '10px 14px',
+                  fontSize: '0.875rem',
+                },
+              }}
+            />
+          </Providers>
+        </TooltipProvider>
       </body>
     </html>
   );

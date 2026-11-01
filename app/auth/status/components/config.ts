@@ -1,5 +1,5 @@
+import { RegistrationStatus } from '@/types/student';
 import { CheckCircle2, Clock, LucideIcon, XCircle } from 'lucide-react';
-import { RegistrationStatus } from '../status';
 
 export const CONFIG: Record<
   RegistrationStatus,

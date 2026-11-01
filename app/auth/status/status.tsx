@@ -1,15 +1,12 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import useStatus from './hooks/useStatus';
-import { useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Loader2, RefreshCw, TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import StatusContent from './components/status-content';
 
 export default function Status() {
-  const router = useRouter();
   const {
     status,
     isLoading,
@@ -19,17 +16,15 @@ export default function Status() {
     logout,
     isLoggingOut,
     goToHome,
+    reRegister,
+    isReRegistering,
   } = useStatus();
-
-  useEffect(() => {
-    if (status === null) router.replace('/auth');
-  }, [status, router]);
 
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardContent className="flex flex-col items-center gap-5 p-8 text-center">
-          {isLoading || status === null ? (
+          {isLoading ? (
             <>
               <Loader2 className="size-8 animate-spin text-muted-foreground" />
               <p className="text-sm text-muted-foreground">
@@ -57,8 +52,10 @@ export default function Status() {
               status={status}
               isFetching={isFetching}
               isLoggingOut={isLoggingOut}
+              isReRegistering={isReRegistering}
               onLogOut={logout}
               onContinue={goToHome}
+              onReRegister={reRegister}
             />
           )}
         </CardContent>
