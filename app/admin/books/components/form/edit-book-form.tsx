@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Controller } from 'react-hook-form';
 import { useEffect } from 'react';
-import useCategoryOptions from '@/app/admin/categories/components/hooks/useCategoryOption';
+import useCategoryOptions from '@/app/admin/categories/hooks/useCategoryOption';
 import { BookColumn } from '@/types/books';
 
 interface PropsTypes {

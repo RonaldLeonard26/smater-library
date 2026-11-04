@@ -5,7 +5,7 @@ import useCatalogBooks from './components/hooks/useCatalogBooks';
 import { BookOpenCheck, Library } from 'lucide-react';
 import FilterCategory from './components/filter/filter-category';
 import { useState } from 'react';
-import useCategoryOptions from '@/app/admin/categories/components/hooks/useCategoryOption';
+import useCategoryOptions from '@/app/admin/categories/hooks/useCategoryOption';
 import { Skeleton } from '@/components/ui/skeleton';
 import useWIshlist from '@/components/hooks/useWishlists';
 import useSession from '@/components/hooks/useSession';

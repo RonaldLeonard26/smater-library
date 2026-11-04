@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import DataTable from '@/components/data-table/date-table';
 import { columns } from '../categories/components/columns';
 import TableToolbar from '@/components/data-table/table-toolbar';
-import AddCategoryModal from './components/modal/add-categories-modal';
-import useCategories from './components/hooks/useCategories';
+import AddCategoryModal from './modal/add-categories-modal';
+import useCategories from './hooks/useCategories';
 import { SkeletonTable } from '@/components/skeleton/skeleton-table';
 import { LIMIT_DEFAULT, PAGE_DEFAULT } from '@/constants/list.constants';
 

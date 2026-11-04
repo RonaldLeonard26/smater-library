@@ -1,9 +1,22 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useFieldArray, useForm } from 'react-hook-form';
-import { CategoriesForm, categoriesSchema } from '../validation';
+import { categoriesSchema } from '../components/validation';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { categoriesServices } from '@/services/categories.service';
 import { toast } from 'sonner';
+import * as z from 'zod';
+
+export type CategoriesFormInput = z.input<typeof categoriesSchema>;
+export type CategoriesFormOutput = z.output<typeof categoriesSchema>;
+
+const emptyCategory = {
+  name: '',
+  code: '',
+  types: [],
+  duration_options: [7],
+  duration_days: 7,
+  fine_amount: 0,
+};
 
 export default function useAddCategories(onSuccess?: () => void) {
   const queryQlient = useQueryClient();
@@ -13,12 +26,11 @@ export default function useAddCategories(onSuccess?: () => void) {
     handleSubmit,
     formState: { errors },
     control,
+    setValue,
     reset,
-  } = useForm<CategoriesForm>({
+  } = useForm<CategoriesFormInput, unknown, CategoriesFormOutput>({
     resolver: zodResolver(categoriesSchema),
-    defaultValues: {
-      categories: [{ name: '', duration_days: 1, fine_amount: 0, code: '' }],
-    },
+    defaultValues: { categories: [emptyCategory] },
   });
 
   const { fields, append, remove } = useFieldArray({
@@ -28,7 +40,8 @@ export default function useAddCategories(onSuccess?: () => void) {
 
   const { mutate: mutateCategoies, isPending: isPendingCategories } =
     useMutation({
-      mutationFn: (data: CategoriesForm) => categoriesServices.create(data),
+      mutationFn: (data: CategoriesFormOutput) =>
+        categoriesServices.create(data),
       onError: (error) => {
         toast.error(error.message || 'Gagal menambahkan kategori');
       },
@@ -41,7 +54,8 @@ export default function useAddCategories(onSuccess?: () => void) {
       },
     });
 
-  const handleSave = (data: CategoriesForm) => mutateCategoies(data);
+  const handleSave = (data: CategoriesFormOutput) => mutateCategoies(data);
+  const addCategory = () => append(emptyCategory);
 
   return {
     register,
@@ -53,5 +67,7 @@ export default function useAddCategories(onSuccess?: () => void) {
     remove,
     isPendingCategories,
     handleSave,
+    addCategory,
+    setValue,
   };
 }

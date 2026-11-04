@@ -6,12 +6,17 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { MoreVertical } from 'lucide-react';
-import EditCategoryModal from './modal/edit-category-modal';
+import { ChevronDown, MoreVertical } from 'lucide-react';
+import EditCategoryModal from '../modal/edit-category-modal';
 import { Badge } from '@/components/ui/badge';
-import DeleteCategoryModal from './modal/delete-category-modal';
+import DeleteCategoryModal from '../modal/delete-category-modal';
 import { formatCurrency } from '@/utils/format-currency';
 import { CategoryColumn } from '@/types/categories';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
 
 export const columns: ColumnDef<CategoryColumn>[] = [
   {
@@ -24,13 +29,63 @@ export const columns: ColumnDef<CategoryColumn>[] = [
     ),
   },
   {
-    accessorKey: 'duration_days',
-    header: () => <div className="font-semibold ">Durasi</div>,
-    cell: ({ row }) => (
-      <p className="font-medium text-slate-800  leading-snug">
-        {row.original.duration_days} hari
-      </p>
-    ),
+    id: 'types',
+    header: () => <div className="font-semibold">Jenis</div>,
+    cell: ({ row }) => {
+      const types = row.original.types ?? [];
+      if (types.length === 0)
+        return <span className="text-muted-foreground">-</span>;
+
+      return (
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-7 gap-1 font-normal"
+            >
+              {types.length} jenis <ChevronDown size={12} />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent
+            align="start"
+            className="max-h-60 w-48 overflow-y-auto p-2"
+          >
+            <ul className="grid gap-1 text-sm">
+              {types.map((t) => (
+                <li key={t.id} className="rounded px-2 py-1 hover:bg-accent">
+                  {t.name}
+                </li>
+              ))}
+            </ul>
+          </PopoverContent>
+        </Popover>
+      );
+    },
+  },
+  {
+    accessorKey: 'duration_options',
+    header: () => <div className="font-semibold">Durasi</div>,
+    cell: ({ row }) => {
+      const { duration_options, duration_days } = row.original;
+      return (
+        <div className="flex flex-wrap gap-1.5">
+          {(duration_options ?? [duration_days]).map((d) => (
+            <Badge
+              key={d}
+              variant="outline"
+              className={
+                d === duration_days
+                  ? 'border-primary text-primary'
+                  : 'font-normal'
+              }
+            >
+              {d} hari
+            </Badge>
+          ))}
+        </div>
+      );
+    },
   },
   {
     accessorKey: 'fine_amount',

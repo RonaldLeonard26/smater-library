@@ -17,6 +17,7 @@ export default function EditCategoryModal({
   category: CategoryColumn;
 }) {
   const [open, setOpen] = useState(false);
+  console.log('category di modal:', category);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -32,7 +33,7 @@ export default function EditCategoryModal({
           </DialogDescription>
         </DialogHeader>
         <EditCategoryForm
-          category={category}
+          categoryId={category.id}
           close={() => setOpen(false)}
           onSuccess={() => setOpen(false)}
         />

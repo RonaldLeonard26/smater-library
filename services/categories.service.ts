@@ -1,14 +1,19 @@
-import {
-  CategoriesForm,
-  EditCategoryForm,
-} from '@/app/admin/categories/components/validation';
+import { CategoriesFormOutput } from '@/app/admin/categories/hooks/useAddCategories';
+import { EditCategoryFormOutput } from '@/app/admin/categories/components/validation';
 import { supabase } from '@/lib/supabase/client';
 
 export const categoriesServices = {
   async getAll(page: number, limit: number, search: string) {
     const from = page * limit;
     const to = from + limit - 1;
-    let query = supabase.from('categories').select('*', { count: 'exact' });
+    let query = supabase
+      .from('categories')
+      .select(
+        'id, name, code, duration_days, duration_options, fine_amount, category_types(id, name)',
+        {
+          count: 'exact',
+        },
+      );
 
     if (search) {
       query = query.ilike('name', `%${search}%`);
@@ -31,34 +36,47 @@ export const categoriesServices = {
 
     return data;
   },
-  async create(payload: CategoriesForm) {
+  async create({ categories }: CategoriesFormOutput) {
+    for (const c of categories) {
+      const { error } = await supabase.rpc('save_category', {
+        p_id: null,
+        p_name: c.name,
+        p_code: c.code,
+        p_duration_days: c.duration_days,
+        p_duration_options: c.duration_options,
+        p_fine_amount: c.fine_amount,
+        p_types: c.types,
+      });
+      if (error) throw new Error(`${c.name}: ${error.message}`);
+    }
+  },
+
+  async getById(categoryId: number) {
     const { data, error } = await supabase
       .from('categories')
-      .insert(payload.categories);
-
-    if (error) {
-      if (error.code === '23505') {
-        throw new Error('Nama Kategori Sudah Tersedia');
-      }
-      throw new Error(error.message);
-    }
+      .select(
+        'id, name, code, duration_days, duration_options, fine_amount, category_types(id, name)',
+      )
+      .eq('id', categoryId)
+      .single();
+    console.log({ data, error });
+    if (error)
+      throw new Error(error.message || 'Data kategori tidak di temukan');
 
     return data;
   },
-  async update(id: number, payload: EditCategoryForm) {
-    const { data, error } = await supabase
-      .from('categories')
-      .update(payload)
-      .eq('id', id)
-      .select();
 
-    if (error) {
-      if (error.code === '23505') {
-        throw new Error('Nama kategori sudah tersedia');
-      }
-      throw new Error(error.message);
-    }
-    return data;
+  async update(id: number, payload: EditCategoryFormOutput) {
+    const { error } = await supabase.rpc('save_category', {
+      p_id: id,
+      p_name: payload.name,
+      p_code: payload.code,
+      p_duration_days: payload.duration_days,
+      p_duration_options: payload.duration_options,
+      p_fine_amount: payload.fine_amount,
+      p_types: payload.types,
+    });
+    if (error) throw new Error(error.message);
   },
   async remove(id: number) {
     const { data, error } = await supabase

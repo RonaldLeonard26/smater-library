@@ -25,7 +25,7 @@ export default function useReviewStudent() {
       qc.invalidateQueries({ queryKey: ['students'] });
       qc.invalidateQueries({ queryKey: ['student'] }); // key detail, sesuaikan
       qc.invalidateQueries({ queryKey: ['pending-count'] });
-      router.refresh(); // kalau halaman detail memuat data lewat server component
+      router.push('/admin/students');
     },
     onError: (e) => toast.error(e.message),
   });

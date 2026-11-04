@@ -1,41 +1,38 @@
-import * as z from 'zod';
+import { z } from 'zod';
+
+export const categoryItemSchema = z
+  .object({
+    name: z.string().trim().min(1, 'Nama kategori wajib diisi'),
+    code: z
+      .string()
+      .trim()
+      .min(2, 'Kode kategori minimal 2 karakter')
+      .max(4, 'Kode kategori maksimal 4 karakter')
+      .regex(/^[A-Z]+$/, 'Hanya huruf kapital'),
+    types: z
+      .array(
+        z.object({
+          id: z.number().optional(),
+          name: z.string().trim().min(1, 'Nama jenis wajib diisi'),
+        }),
+      )
+      .default([]),
+    duration_options: z
+      .array(z.coerce.number<number>().int().min(1).max(730))
+      .min(1, 'Minimal satu durasi')
+      .max(5),
+    duration_days: z.coerce.number().int().min(1),
+    fine_amount: z.coerce.number().int().min(0, 'Denda tidak boleh negatif'),
+  })
+  .refine((c) => c.duration_options.includes(c.duration_days), {
+    message: 'Durasi bawaan harus salah satu dari pilihan durasi',
+    path: ['duration_days'],
+  });
 
 export const categoriesSchema = z.object({
-  categories: z.array(
-    z.object({
-      name: z.string().trim().min(1, 'Nama kategori wajib di isi'),
-      duration_days: z.coerce
-        .number<number>()
-        .min(1, 'Durasi peminjaman minimal 1 hari'),
-      fine_amount: z.coerce
-        .number<number>()
-        .min(1, 'Denda keterlambatan wajib di isi, min Rp.0'),
-      code: z
-        .string()
-        .trim()
-        .min(2, 'Kode kategori minimal 2 karakter')
-        .max(4, 'Kode kategori maksimal 4 karakter')
-        .regex(/^[A-Z]+$/, 'Hanya huruf kapital'),
-    }),
-  ),
+  categories: z.array(categoryItemSchema).min(1, 'Minimal satu kategori'),
 });
 
-export const editCategorySchema = z.object({
-  name: z.string().trim().min(1, 'Nama kategori wajib di isi'),
-  duration_days: z.coerce
-    .number<number>()
-    .min(1, 'Durasi peminjaman minimal 1 hari'),
-  fine_amount: z.coerce
-    .number<number>()
-    .min(1, 'Denda keterlambatan wajib di isi, min Rp.0'),
-  code: z
-    .string()
-    .trim()
-    .min(2, 'Kode kategori minimal 2 karakter')
-    .max(4, 'Kode kategori maksimal 4 karakter')
-    .regex(/^[A-Z]+$/, 'Hanya huruf kapital'),
-});
-
-export type EditCategoryForm = z.infer<typeof editCategorySchema>;
-
-export type CategoriesForm = z.infer<typeof categoriesSchema>;
+export const editCategorySchema = categoryItemSchema;
+export type EditCategoryFormInput = z.input<typeof editCategorySchema>;
+export type EditCategoryFormOutput = z.output<typeof editCategorySchema>;
