@@ -26,7 +26,7 @@ export default function DurationField({
   const add = () => {
     const n = Number.parseInt(draft, 10);
     if (!Number.isInteger(n) || n < 1 || n > 730) return;
-    if (options.includes(n) || options.length >= 5) return;
+    if (options.includes(n) || full) return;
 
     const next = [...options, n].sort((a, b) => a - b);
     const keepDefult =
@@ -43,13 +43,15 @@ export default function DurationField({
     });
   };
 
+  const list = Array.isArray(options) ? options : [];
+
   const setDefault = (n: number) => onChange({ options, defaultDays: n });
   return (
     <div className="grid gap-2">
       <FieldLabel>Durasi peminjaman (hari)</FieldLabel>
 
       <div className="flex flex-wrap gap-2">
-        {options.map((n) => (
+        {list.map((n) => (
           <span
             key={n}
             className={cn(
@@ -67,7 +69,7 @@ export default function DurationField({
             >
               {n} hari{n === defaultDays && ' (bawaan)'}
             </button>
-            {options.length > 1 && (
+            {list.length > 1 && (
               <button
                 type="button"
                 disabled={disabled}
@@ -95,12 +97,12 @@ export default function DurationField({
             }
           }}
           placeholder="Tambah durasi, mis. 365"
-          disabled={disabled || options.length >= 5}
+          disabled={disabled || list.length >= 5}
         />
         <Button
           type="button"
           variant="outline"
-          disabled={disabled || options.length >= 5}
+          disabled={disabled || list.length >= 5}
           onClick={add}
         >
           <Plus size={12} />

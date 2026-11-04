@@ -5,7 +5,7 @@ export type CategoryColumn = {
   fine_amount: number;
   duration_options: number[];
   code: string;
-  types: { id: number; name: string }[];
+  category_types: { id: number; name: string }[];
 };
 
 export type Category = {

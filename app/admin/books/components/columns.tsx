@@ -8,9 +8,9 @@ import { ColumnDef } from '@tanstack/react-table';
 import { MoreVertical, QrCode } from 'lucide-react';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
-import EditBookModal from './modals/edit-book-modal';
-import DeleteBookModal from './modals/delete-book-modal';
-import BarcodeModal from './modals/barcode-modal';
+import EditBookModal from '../modals/edit-book-modal';
+import DeleteBookModal from '../modals/delete-book-modal';
+import BarcodeModal from '../modals/barcode-modal';
 import { formatIsbnPattern } from '@/lib/utils';
 import { BookColumn } from '@/types/books';
 

@@ -2,10 +2,10 @@
 
 import TableToolbar from '@/components/data-table/table-toolbar';
 import { useEffect, useState } from 'react';
-import AddBooksModal from './components/modals/add-books-modal';
+import AddBooksModal from './modals/add-books-modal';
 import DataTable from '@/components/data-table/date-table';
 import { columns } from './components/columns';
-import useBooks from './components/hooks/useBooks';
+import useBooks from './hooks/useBooks';
 import { SkeletonTable } from '@/components/skeleton/skeleton-table';
 import { LIMIT_DEFAULT, PAGE_DEFAULT } from '@/constants/list.constants';
 

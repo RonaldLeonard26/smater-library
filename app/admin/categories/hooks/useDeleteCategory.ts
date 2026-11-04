@@ -8,12 +8,12 @@ export default function useDeleteCategory() {
   const { mutate: mutateDeleteCategory, isPending: isPendingDeleteCategory } =
     useMutation({
       mutationFn: (id: number) => categoriesServices.remove(id),
-      onError: () => {
-        toast.error('Failed to delete category');
+      onError: (e) => {
+        toast.error(e.message);
       },
       onSuccess: () => {
         queryQlient.invalidateQueries({ queryKey: ['categories'] });
-        toast.success('Success to delete category');
+        toast.success('Berhasil menghapus kategori');
       },
     });
 

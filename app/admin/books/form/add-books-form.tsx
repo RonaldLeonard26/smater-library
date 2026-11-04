@@ -14,8 +14,8 @@ import useAddBooks from '../hooks/useAddBooks';
 import { Controller } from 'react-hook-form';
 import { Spinner } from '@/components/ui/spinner';
 import useCategoryOptions from '@/app/admin/categories/hooks/useCategoryOption';
-import { AuthorFields } from '../author-fields';
-import { IsbnFields } from '../isbn-fields';
+import { AuthorFields } from '../components/author-fields';
+import { IsbnFields } from '../components/isbn-fields';
 
 interface PropsTypes {
   close: () => void;

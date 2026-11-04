@@ -25,7 +25,7 @@ export default function EditCategoryModal({
           Edit
         </DropdownMenuItem>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-sm">
+      <DialogContent className="sm:max-w-sm ">
         <DialogHeader>
           <DialogTitle> Edit Category</DialogTitle>
           <DialogDescription>

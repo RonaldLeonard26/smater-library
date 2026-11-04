@@ -26,7 +26,9 @@ export const categoriesServices = {
     return { data, total: count ?? 0 };
   },
 
-  async getOptions() {
+  async getOptions(): Promise<
+    Array<{ id: number; name: string; types: string[] }>
+  > {
     const { data, error } = await supabase
       .from('categories')
       .select('id, name')
@@ -34,7 +36,13 @@ export const categoriesServices = {
 
     if (error) throw new Error(error.message);
 
-    return data;
+    const normalizedCategories = (data ?? []).map((category) => ({
+      id: category.id,
+      name: category.name,
+      types: Array.isArray(category.name) ? category.name : [],
+    }));
+
+    return normalizedCategories;
   },
   async create({ categories }: CategoriesFormOutput) {
     for (const c of categories) {
@@ -78,13 +86,21 @@ export const categoriesServices = {
     });
     if (error) throw new Error(error.message);
   },
+
   async remove(id: number) {
     const { data, error } = await supabase
       .from('categories')
       .delete()
       .eq('id', id);
 
-    if (error) throw new Error(error.message);
+    if (error) {
+      if (error.code === '23503') {
+        throw new Error(
+          'Kategori masih dipakai oleh buku, pindahkan atau hapus bukunya dulu.',
+        );
+      }
+      throw new Error(error.message);
+    }
     return data;
   },
 };

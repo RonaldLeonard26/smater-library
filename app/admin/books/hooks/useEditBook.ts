@@ -1,5 +1,5 @@
 import { useForm } from 'react-hook-form';
-import { EditBookForm, editBookSchema } from '../validation';
+import { EditBookForm, editBookSchema } from '../components/validation';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { booksServices } from '@/services/books.service';

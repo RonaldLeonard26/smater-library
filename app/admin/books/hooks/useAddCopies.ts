@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { AddCopiesForm, addCopiesSchema } from '../validation';
+import { AddCopiesForm, addCopiesSchema } from '../components/validation';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { bookCopiesServices } from '@/services/book.copies.service';
 import { toast } from 'sonner';

@@ -29,10 +29,10 @@ export const columns: ColumnDef<CategoryColumn>[] = [
     ),
   },
   {
-    id: 'types',
+    id: 'category_types',
     header: () => <div className="font-semibold">Jenis</div>,
     cell: ({ row }) => {
-      const types = row.original.types ?? [];
+      const types = row.original.category_types ?? [];
       if (types.length === 0)
         return <span className="text-muted-foreground">-</span>;
 
@@ -44,16 +44,16 @@ export const columns: ColumnDef<CategoryColumn>[] = [
               size="sm"
               className="h-7 gap-1 font-normal"
             >
-              {types.length} jenis <ChevronDown size={12} />
+              {types.length} Jenis <ChevronDown size={12} />
             </Button>
           </PopoverTrigger>
           <PopoverContent
             align="start"
-            className="max-h-60 w-48 overflow-y-auto p-2"
+            className="max-h-60 w-46 overflow-y-auto p-2"
           >
             <ul className="grid gap-1 text-sm">
               {types.map((t) => (
-                <li key={t.id} className="rounded px-2 py-1 hover:bg-accent">
+                <li key={t.id} className="rounded px-1 py-1 hover:bg-accent">
                   {t.name}
                 </li>
               ))}
