@@ -76,7 +76,7 @@ export default function CategoryRow({
       />
 
       {/* Jenis */}
-      <div className="grid gap-2">
+      <div className="grid  space-y-4">
         <FieldLabel>Jenis (opsional)</FieldLabel>
         {typesArray.fields.map((t, ti) => (
           <Controller
@@ -115,12 +115,46 @@ export default function CategoryRow({
             )}
           />
         ))}
+
+        {/* kode jenis */}
+        <div className="space-y-2">
+          <FieldLabel>Kode Jenis</FieldLabel>
+          {typesArray.fields.map((t, ti) => (
+            <Controller
+              key={t.id}
+              control={control}
+              name={`categories.${index}.types.${ti}.code`}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <div className="flex gap-2">
+                    <Input
+                      {...field}
+                      value={field.value ?? ''}
+                      placeholder="Contoh: IPA"
+                      aria-invalid={fieldState.invalid}
+                      disabled={disabled}
+                      autoComplete="off"
+                    />
+                  </div>
+                  {fieldState.invalid && (
+                    <FieldError
+                      className="text-xs text-destructive"
+                      errors={[fieldState.error]}
+                    />
+                  )}
+                </Field>
+              )}
+            />
+          ))}
+        </div>
+
         <Button
           type="button"
           variant="outline"
           size="sm"
           disabled={disabled}
-          onClick={() => typesArray.append({ name: '' })}
+          onClick={() => typesArray.append({ name: '', code: '' })}
+          className="bg-accent hover:bg-primary hover:text-white"
         >
           <Plus size={14} /> Tambah jenis
         </Button>
@@ -184,7 +218,7 @@ export default function CategoryRow({
         name={`categories.${index}.code`}
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
-            <FieldLabel htmlFor={field.name}>Kode</FieldLabel>
+            <FieldLabel htmlFor={field.name}>Kode Kategori</FieldLabel>
             <Input
               {...field}
               id={field.name}

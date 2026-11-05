@@ -1,14 +1,9 @@
 import {
-  BooksForm,
-  EditBookForm,
+  BooksFormOutput,
+  EditBookFormOutput,
 } from '@/app/admin/books/components/validation';
 import { supabase } from '@/lib/supabase/client';
-import {
-  BookColumn,
-  CreateBookPayload,
-  CatalogBook,
-  CatalogBookParams,
-} from '@/types/books';
+import { BookColumn, CatalogBook, CatalogBookParams } from '@/types/books';
 
 export const booksServices = {
   //1.upload cover
@@ -32,86 +27,50 @@ export const booksServices = {
       data: { publicUrl },
     } = supabase.storage.from('covers').getPublicUrl(fileName);
 
-    return publicUrl;
+    return { url: publicUrl, path: fileName };
   },
 
-  //2.Fungsi Helper Simpan Buku
-  async insertBookRecord(payload: CreateBookPayload) {
-    const { data, error } = await supabase
-      .from('books')
-      .insert(payload)
-      .select()
-      .single();
-
-    if (error) throw new Error(error.message);
-    return data;
-  },
-
-  //3.Cek duplikat
-  async findExistingBook(
-    title: string,
-    authors: string,
-    isbn: string,
-    publisher: string,
-    categoryId: number,
-  ) {
-    const { data, error } = await supabase
-      .from('books')
-      .select('id')
-      .eq('title', title)
-      .eq('authors', authors)
-      .eq('category_id', categoryId)
-      .eq('isbn', isbn)
-      .eq('publisher', publisher)
-      .maybeSingle();
-
-    if (error) throw new Error(error.message);
-
-    return data;
-  },
-
-  //4. Fungsi Utama yg handle array form
-  async createBooks(payload: BooksForm) {
-    for (const item of payload.books) {
-      const authors = item.authors.map((a) => a.name).join(' | ');
-      const isbn = item.isbn.map((i) => i.value).join(' | ');
-      const existingBook = await this.findExistingBook(
-        item.title,
-        authors,
-        isbn,
-        item.publisher,
-        item.category_id,
-      );
-      if (existingBook) {
-        await supabase.rpc('create_book_copies', {
-          p_book_id: existingBook.id,
-          p_copies: item.copies,
+  async createBooks(payload: BooksFormOutput) {
+    const uploaded: string[] = [];
+    try {
+      const items = [];
+      for (const item of payload.books) {
+        const { url, path } = await this.uploadCover(
+          item.cover_url as File,
+          item.title,
+        );
+        uploaded.push(path);
+        items.push({
+          title: item.title,
+          authors: item.authors.map((a) => a.name).join(' | '),
+          isbn: item.isbn.map((i) => i.value).join(' | '),
+          publisher: item.publisher,
+          category_id: item.category_id,
+          type_id: item.type_id ?? null,
+          copies: item.copies,
+          cover_url: url,
         });
-        continue;
       }
 
-      const coverUrl = await this.uploadCover(
-        item.cover_url as File,
-        item.title,
-      );
-
-      const newBook = await this.insertBookRecord({
-        title: item.title,
-        authors,
-        isbn,
-        publisher: item.publisher,
-        category_id: item.category_id,
-        cover_url: coverUrl,
+      const { data, error } = await supabase.rpc('create_books', {
+        p_books: items,
       });
+      if (error) throw new Error(error.message);
 
-      await supabase.rpc('create_book_copies', {
-        p_book_id: newBook.id,
-        p_copies: item.copies,
-      });
+      // cover milik buku yang sudah ada tidak terpakai
+      const unused = (data as { index: number; created: boolean }[])
+        .filter((r) => !r.created)
+        .map((r) => uploaded[r.index]);
+      if (unused.length) await supabase.storage.from('covers').remove(unused);
+    } catch (e) {
+      if (uploaded.length)
+        await supabase.storage.from('covers').remove(uploaded);
+      throw e;
     }
   },
 
-  async update(id: string, payload: EditBookForm) {
+  // 5.update
+  async update(id: string, payload: EditBookFormOutput) {
     const { data, error } = await supabase
       .from('books')
       .update(payload)
@@ -127,6 +86,7 @@ export const booksServices = {
     return data;
   },
 
+  // 6.remove
   async remove(id: string) {
     const { data, error } = await supabase.from('books').delete().eq('id', id);
 
@@ -134,7 +94,7 @@ export const booksServices = {
     return data;
   },
 
-  //4.Fungsi get data buku
+  //7.Fungsi get data buku
   async getAll(page: number, limit: number, search: string) {
     const from = page * limit;
     const to = from + limit - 1;

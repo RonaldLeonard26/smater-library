@@ -126,6 +126,38 @@ export default function EditCategoryForm({
                 />
               ))}
             </div>
+
+            {/* kode jenis */}
+            <div className="space-y-2">
+              <FieldLabel>Kode Jenis</FieldLabel>
+              {typesArray.fields.map((t, ti) => (
+                <Controller
+                  key={t._key}
+                  control={form.control}
+                  name={`types.${ti}.code`}
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <div className="flex gap-2">
+                        <Input
+                          {...field}
+                          value={field.value ?? ''}
+                          placeholder="Contoh: IPA"
+                          aria-invalid={fieldState.invalid}
+                          disabled={isPending}
+                          autoComplete="off"
+                        />
+                      </div>
+                      {fieldState.invalid && (
+                        <FieldError
+                          className="text-xs text-destructive"
+                          errors={[fieldState.error]}
+                        />
+                      )}
+                    </Field>
+                  )}
+                />
+              ))}
+            </div>
             {hasTypes ? (
               <>
                 <Button
@@ -133,7 +165,7 @@ export default function EditCategoryForm({
                   variant="outline"
                   size="sm"
                   disabled={isPending}
-                  onClick={() => typesArray.append({ name: '' })}
+                  onClick={() => typesArray.append({ name: '', code: '' })}
                 >
                   <Plus size={14} /> Tambah jenis
                 </Button>
@@ -147,7 +179,7 @@ export default function EditCategoryForm({
                 disabled={isPending}
                 onClick={() => {
                   setShowTypes(true);
-                  typesArray.append({ name: '' });
+                  typesArray.append({ name: '', code: '' });
                 }}
               >
                 <Plus size={14} /> Aktifkan jenis untuk kategori ini

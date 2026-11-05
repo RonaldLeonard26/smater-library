@@ -1,5 +1,7 @@
+'use client';
+
 import { useForm } from 'react-hook-form';
-import { EditBookForm, editBookSchema } from '../components/validation';
+
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { booksServices } from '@/services/books.service';
@@ -20,7 +22,7 @@ export default function useEditBook(props: PropsTypes) {
     formState: { errors },
     reset,
   } = useForm<EditBookForm>({
-    resolver: zodResolver(editBookSchema),
+    resolver: zodResolver(editBooksSchema),
     defaultValues: {
       title: books?.title,
       authors: books?.authors,

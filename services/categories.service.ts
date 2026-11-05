@@ -26,20 +26,22 @@ export const categoriesServices = {
     return { data, total: count ?? 0 };
   },
 
-  async getOptions(): Promise<
-    Array<{ id: number; name: string; types: string[] }>
-  > {
+  async getOptions() {
     const { data, error } = await supabase
       .from('categories')
-      .select('id, name')
-      .order('name');
+      .select('id, name, category_types(id, name)');
 
     if (error) throw new Error(error.message);
 
     const normalizedCategories = (data ?? []).map((category) => ({
       id: category.id,
       name: category.name,
-      types: Array.isArray(category.name) ? category.name : [],
+      category_types: Array.isArray(category.category_types)
+        ? category.category_types.map((ct) => ({
+            id: ct.id,
+            name: ct.name,
+          }))
+        : [],
     }));
 
     return normalizedCategories;
@@ -63,7 +65,7 @@ export const categoriesServices = {
     const { data, error } = await supabase
       .from('categories')
       .select(
-        'id, name, code, duration_days, duration_options, fine_amount, category_types(id, name)',
+        'id, name, code, duration_days, duration_options, fine_amount, category_types(id, name, code)',
       )
       .eq('id', categoryId)
       .single();

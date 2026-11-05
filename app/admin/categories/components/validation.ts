@@ -14,6 +14,10 @@ export const categoryItemSchema = z
         z.object({
           id: z.number().optional(),
           name: z.string().trim().min(1, 'Nama jenis wajib diisi'),
+          code: z
+            .string()
+            .trim()
+            .regex(/^[A-Z0-9]{2,6}$/, 'Kode 2-6 huruf kapital/angka'),
         }),
       )
       .default([]),

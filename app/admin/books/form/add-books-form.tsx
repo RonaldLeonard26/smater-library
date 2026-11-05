@@ -2,13 +2,6 @@ import InputFile from '@/components/input-file';
 import { Button } from '@/components/ui/button';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { Plus, Trash } from 'lucide-react';
 import useAddBooks from '../hooks/useAddBooks';
 import { Controller } from 'react-hook-form';
@@ -16,6 +9,8 @@ import { Spinner } from '@/components/ui/spinner';
 import useCategoryOptions from '@/app/admin/categories/hooks/useCategoryOption';
 import { AuthorFields } from '../components/author-fields';
 import { IsbnFields } from '../components/isbn-fields';
+import CategoryTypeSelect from '../components/category-type';
+import { BooksFormOutput } from '../components/validation';
 
 interface PropsTypes {
   close: () => void;
@@ -24,19 +19,34 @@ interface PropsTypes {
 
 export default function AddBooksForm(props: PropsTypes) {
   const { close, onSuccess } = props;
-  const { categories, isLoading } = useCategoryOptions();
+  const { data: categories = [], isLoading, isPending } = useCategoryOptions();
+
   const {
     control,
     handleSubmit,
     isPendingAddBooks,
-    handleSave,
+    mutate,
     fields,
     append,
     remove,
+    setValue,
+    setError,
   } = useAddBooks({ onSuccess });
 
+  const onSubmit = (data: BooksFormOutput) => {
+    const invalid = data.books.findIndex((b) => {
+      const cat = categories.find((c) => c.id === b.category_id);
+      return (cat?.category_types.length ?? 0) > 0 && !b.type_id;
+    });
+    if (invalid >= 0) {
+      setError(`books.${invalid}.type_id`, { message: 'Pilih jenis' });
+      return;
+    }
+    mutate(data);
+  };
+
   return (
-    <form onSubmit={handleSubmit(handleSave)}>
+    <form onSubmit={handleSubmit(onSubmit)}>
       <div className="max-h-80 overflow-y-auto scrollbar-thin px-2">
         {fields.map((field, index) => (
           <div key={field.id} className=" grid gap-4">
@@ -62,6 +72,13 @@ export default function AddBooksForm(props: PropsTypes) {
                   )}
                 </Field>
               )}
+            />
+            <CategoryTypeSelect
+              index={index}
+              control={control}
+              setValue={setValue}
+              categories={categories}
+              disabled={isPending || isLoading}
             />
             {/* Dynamic Authors Field */}
             <AuthorFields nestIndex={index} control={control} />
@@ -93,7 +110,7 @@ export default function AddBooksForm(props: PropsTypes) {
                 </Field>
               )}
             />
-
+            {/* book copies/jumlah */}
             <Controller
               control={control}
               name={`books.${index}.copies`}
@@ -116,40 +133,7 @@ export default function AddBooksForm(props: PropsTypes) {
                 </Field>
               )}
             />
-            <Controller
-              control={control}
-              name={`books.${index}.category_id`}
-              render={({ field: { onChange, value }, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel>Kategori</FieldLabel>
-                  <Select
-                    onValueChange={(val) => onChange(val ? Number(val) : '')}
-                    value={value ? String(value) : ''}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Pilih salah satu kategori" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {categories?.map((category) => (
-                        <SelectItem
-                          key={category.id}
-                          value={String(category.id)}
-                          disabled={isLoading}
-                        >
-                          {category.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  {fieldState.invalid && (
-                    <FieldError
-                      className="text-xs text-destructive"
-                      errors={[fieldState.error]}
-                    />
-                  )}
-                </Field>
-              )}
-            />
+
             {/* cover_url */}
             <Controller
               control={control}

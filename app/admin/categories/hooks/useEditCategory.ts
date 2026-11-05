@@ -47,7 +47,11 @@ export default function useEditCategory({
       duration_days: data.duration_days,
       duration_options: data.duration_options,
       fine_amount: data.fine_amount,
-      types: data.category_types.map((t) => ({ id: t.id, name: t.name })),
+      types: data.category_types.map((t) => ({
+        id: t.id,
+        name: t.name,
+        code: t.code,
+      })),
     });
   }, [data, form]);
 
