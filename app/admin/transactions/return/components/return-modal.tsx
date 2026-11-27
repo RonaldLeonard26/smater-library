@@ -10,7 +10,6 @@ import { ActiveLoanItem, ReturnLoanPayload } from '@/types/loans';
 import LoanInfoCard from './info-loan';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
-import useReturnLoan from '../hooks/useReturnLoan';
 import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/utils/format-currency';
 

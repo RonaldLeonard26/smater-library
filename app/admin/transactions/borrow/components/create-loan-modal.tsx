@@ -41,6 +41,8 @@ export default function CreateLoanModal({
     onClose();
   };
 
+  console.log(previewBook);
+
   const student_id = student?.student_id;
   const activeLoanCount = student?.active_loans.length ?? 0;
   const remainingQuota = Math.max(

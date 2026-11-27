@@ -11,7 +11,7 @@ import useCopies from '../hooks/useCopies';
 import { Badge } from '@/components/ui/badge';
 import { ReactQRCode } from '@lglab/react-qr-code';
 import { Button } from '@/components/ui/button';
-import { Download, PrinterCheck, Trash2 } from 'lucide-react';
+import { Download, Plus, PrinterCheck, Trash2 } from 'lucide-react';
 import useGetBarcode from '../hooks/useGetBarcode';
 import { useState } from 'react';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
@@ -43,8 +43,8 @@ export default function BarcodeModal({ bookId, children }: PropsTypes) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className=" max-h-[80vh] max-w-sm overflow-y-auto scrollbar-thin print:p-0 print:max-w-none print:shadow-none">
-        <DialogHeader className="print:hidden">
+      <DialogContent className=" max-h-[80vh] !max-w-3xl overflow-y-auto scrollbar-thin print:p-0 print:max-w-none print:shadow-none">
+        <DialogHeader className="print:hidden ">
           <DialogTitle>Barcode</DialogTitle>
           <DialogDescription>
             Unduh atau cetak daftar barcode buku!
@@ -85,79 +85,86 @@ export default function BarcodeModal({ bookId, children }: PropsTypes) {
                       disabled={isPending}
                       className="bg-teal-500 text-white"
                     >
-                      {isPending ? <Spinner /> : 'Tambah'}
+                      <Plus /> Tambah
                     </Button>
                   </div>
                 </Field>
               )}
             />
           </form>
-
-          {copies?.map((copy) => (
-            <div
-              key={copy.id}
-              className="flex items-center justify-between border rounded-md print:border-none print:p-2"
-            >
-              <div className="p-2">
-                <ReactQRCode
-                  dataModulesSettings={{ style: 'horizontal-line' }}
-                  finderPatternInnerSettings={{ style: 'rounded-sm' }}
-                  finderPatternOuterSettings={{ style: 'rounded-sm' }}
-                  imageSettings={{
-                    src: 'https://reactqrcode.com/images/logo-60.png',
-                    width: 20,
-                    height: 20,
-                    excavate: true,
-                    opacity: 1,
-                  }}
-                  background="#FFFFFF"
-                  marginSize={2}
-                  size={120}
-                  value={copy.barcode}
-                  ref={(el) => {
-                    if (el) {
-                      qrRefs.current.set(copy.id, el);
-                    } else {
-                      qrRefs.current.delete(copy.id);
-                    }
-                  }}
-                />
-
-                <span className="text-xs text-slate-500 font-semibold font-mono ">
-                  {copy.barcode}
-                </span>
-              </div>
-              <Badge
-                className="print:hidden"
-                variant={
-                  copy.status === 'AVAILABLE' ? 'outline' : 'destructive'
-                }
+          <div className="grid grid-cols-3 gap-2">
+            {copies?.map((copy) => (
+              <div
+                key={copy.id}
+                className="flex items-center justify-between border rounded-md print:border-none print:p-2"
               >
-                {copy.status === 'AVAILABLE' ? 'Tersedia' : 'Dipinjam'}
-              </Badge>
-              <div className="flex print:hidden px-2">
-                <Button
-                  onClick={() => downloadSinggleQR(copy.id, copy.barcode)}
-                  variant="ghost"
-                >
-                  <Download />
-                </Button>
-                <Button
-                  onClick={() => handlePrintSinggle(copy.id)}
-                  variant="ghost"
-                >
-                  <PrinterCheck />
-                </Button>
-                <Button
-                  onClick={() => mutateDelete(copy.id)}
-                  disabled={isPendingDelete}
-                  variant="ghost"
-                >
-                  {isPendingDelete ? <Spinner /> : <Trash2 color="red" />}
-                </Button>
+                <div className="p-2">
+                  <ReactQRCode
+                    dataModulesSettings={{ style: 'horizontal-line' }}
+                    finderPatternInnerSettings={{ style: 'rounded-sm' }}
+                    finderPatternOuterSettings={{ style: 'rounded-sm' }}
+                    imageSettings={{
+                      src: 'https://reactqrcode.com/images/logo-60.png',
+                      width: 20,
+                      height: 20,
+                      excavate: true,
+                      opacity: 1,
+                    }}
+                    background="#FFFFFF"
+                    marginSize={2}
+                    size={120}
+                    value={copy.barcode}
+                    ref={(el) => {
+                      if (el) {
+                        qrRefs.current.set(copy.id, el);
+                      } else {
+                        qrRefs.current.delete(copy.id);
+                      }
+                    }}
+                  />
+
+                  <span className="text-xs text-slate-500 font-semibold font-mono ">
+                    {copy.barcode}
+                  </span>
+                </div>
+
+                <div className="flex flex-col gap-2 px-2 items-center">
+                  <Badge
+                    className="print:hidden"
+                    variant={
+                      copy.status === 'AVAILABLE' ? 'outline' : 'destructive'
+                    }
+                  >
+                    {copy.status === 'AVAILABLE' ? 'Tersedia' : 'Dipinjam'}
+                  </Badge>
+                  <div className="flex print:hidden">
+                    <Button
+                      onClick={() => downloadSinggleQR(copy.id, copy.barcode)}
+                      variant="ghost"
+                      size="icon-sm"
+                    >
+                      <Download />
+                    </Button>
+                    <Button
+                      onClick={() => handlePrintSinggle(copy.id)}
+                      variant="ghost"
+                      size="icon-sm"
+                    >
+                      <PrinterCheck />
+                    </Button>
+                    <Button
+                      onClick={() => mutateDelete(copy.id)}
+                      disabled={isPendingDelete}
+                      variant="ghost"
+                      size="icon-sm"
+                    >
+                      {isPendingDelete ? <Spinner /> : <Trash2 color="red" />}
+                    </Button>
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
         <DialogFooter className="print:hidden">
           <div className="flex gap-2 items-baseline-last">

@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { CatalogBook } from '@/types/catalog.type';
+import { CatalogBook } from '@/types/books';
+
 import { Heart } from 'lucide-react';
 import Image from 'next/image';
 
@@ -44,7 +45,7 @@ export default function WishlistsCard({ book, onRemove }: WishlistCardProps) {
             {book.title}
           </h3>
           <p className="line-clamp-1 text-[11px] sm:text-xs text-muted-foreground">
-            {book.author}
+            {book.authors}
           </p>
         </CardContent>
       </div>

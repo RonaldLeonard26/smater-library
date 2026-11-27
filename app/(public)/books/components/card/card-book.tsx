@@ -4,20 +4,19 @@ import useSession from '@/components/hooks/useSession';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
-import { Heart, HeartPlus } from 'lucide-react';
+import { HeartPlus } from 'lucide-react';
 import Image from 'next/image';
 
 export interface CatalogBook {
   id: string;
   title: string;
-  author: string;
+  authors: string;
   cover_url: string | null;
   availableCopies: number;
 }
@@ -85,7 +84,7 @@ export default function CardBook(props: BookCard) {
             {book.title}
           </h3>
           <p className="line-clamp-1 text-[11px] sm:text-xs text-muted-foreground">
-            {book.author}
+            {book.authors}
           </p>
         </CardContent>
       </div>

@@ -12,10 +12,10 @@ import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { BookColumn } from '@/types/books';
 
 interface PropsTypes {
-  books: BookColumn;
+  book: BookColumn;
 }
 export default function EditBookModal(props: PropsTypes) {
-  const { books } = props;
+  const { book } = props;
   const [open, setOpen] = useState(false);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -33,7 +33,7 @@ export default function EditBookModal(props: PropsTypes) {
           </DialogDescription>
         </DialogHeader>
         <EditBookForm
-          books={books}
+          book={book}
           onSuccess={() => setOpen(false)}
           close={() => setOpen(false)}
         />

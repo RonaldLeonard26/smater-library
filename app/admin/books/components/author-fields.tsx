@@ -3,11 +3,11 @@ import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Plus, Trash } from 'lucide-react';
-import { BooksForm } from './validation';
+import { BooksFormInput } from './validation';
 
 interface AuthorFieldsProps {
   nestIndex: number;
-  control: Control<BooksForm>;
+  control: Control<BooksFormInput>;
 }
 
 export function AuthorFields({ nestIndex, control }: AuthorFieldsProps) {

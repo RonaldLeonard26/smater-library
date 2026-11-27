@@ -11,7 +11,7 @@ import useWIshlist from '@/components/hooks/useWishlists';
 import useSession from '@/components/hooks/useSession';
 
 export default function Catalog() {
-  const { categories } = useCategoryOptions();
+  const { data: categories = [] } = useCategoryOptions();
   const [search, setSearch] = useState('');
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const { books, isLoading } = useCatalogBooks({

@@ -1,66 +1,42 @@
 import InputFile from '@/components/input-file';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Controller } from 'react-hook-form';
-import { useEffect } from 'react';
-import useCategoryOptions from '@/app/admin/categories/hooks/useCategoryOption';
 import { BookColumn } from '@/types/books';
 import useEditBook from '../hooks/useEditBook';
+import { Plus, X } from 'lucide-react';
 
 interface PropsTypes {
   onSuccess: () => void;
   close: () => void;
-  books?: BookColumn;
+  book: BookColumn;
 }
 
 export default function EditBookForm(props: PropsTypes) {
-  const { onSuccess, close, books } = props;
-  const { categories, isLoading } = useCategoryOptions();
-  const {
-    control,
-    handleSubmit,
-    errors,
-    isPendingEditBook,
-    handleUpdate,
-    reset,
-  } = useEditBook({ onSuccess, books });
+  const { onSuccess, close, book } = props;
 
-  useEffect(() => {
-    if (books) {
-      reset({
-        title: books.title,
-        authors: books.authors,
-        isbn: books.isbn,
-        publisher: books.publisher,
-        category_id: books.category_id,
-        cover_url: books.cover_url,
-      });
-    }
-  }, [books, reset]);
+  const { form, handleUpdate, authorsArray, isbnArray, errors, isPending } =
+    useEditBook({ onSuccess, book: book as BookColumn });
+
   return (
-    <form onSubmit={handleSubmit(handleUpdate)}>
+    <form onSubmit={handleUpdate}>
       <div className=" max-h-80 overflow-y-auto scrollbar-thin px-3">
         <div className="grid gap-4">
+          {/* title */}
           <Controller
-            control={control}
+            control={form.control}
             name="title"
             render={({ field, fieldState }) => (
               <Field>
                 <FieldLabel>Judul</FieldLabel>
                 <Input
                   {...field}
-                  disabled={isPendingEditBook}
+                  disabled={isPending}
                   type="text"
+                  value={field.value}
                   aria-invalid={fieldState.invalid}
                   autoComplete="off"
                 />
@@ -73,50 +49,128 @@ export default function EditBookForm(props: PropsTypes) {
               </Field>
             )}
           />
-          <Controller
-            control={control}
-            name="authors"
-            render={({ field, fieldState }) => (
-              <Field>
-                <FieldLabel>Penulis</FieldLabel>
-                <Input
-                  {...field}
-                  type="text"
-                  aria-invalid={fieldState.invalid}
-                  autoComplete="off"
-                />
-                {fieldState.invalid && (
-                  <FieldError
-                    className="text-xs text-destructive"
-                    errors={[fieldState.error]}
-                  />
+
+          {/* authors */}
+          <div className="grid gap-2">
+            <FieldLabel>Penulis</FieldLabel>
+
+            {authorsArray.fields.map((f, i) => (
+              <Controller
+                key={f.id}
+                control={form.control}
+                name={`authors.${i}.name`}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <div className="flex gap-2">
+                      <Input
+                        {...field}
+                        disabled={isPending}
+                        placeholder="Nama penulis"
+                        autoComplete="off"
+                      />
+                      {authorsArray.fields.length > 1 && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => authorsArray.remove(i)}
+                          aria-label="Hapus penulis"
+                          className="text-destructive"
+                        >
+                          <X size={14} />
+                        </Button>
+                      )}
+                    </div>
+                    {fieldState.invalid && (
+                      <FieldError
+                        className="text-xs text-destructive"
+                        errors={[fieldState.error]}
+                      />
+                    )}
+                  </Field>
                 )}
-              </Field>
+              />
+            ))}
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={isPending}
+              onClick={() => authorsArray.append({ name: '' })}
+              className="bg-accent text-primary hover:bg-primary hover:text-white"
+            >
+              <Plus size={14} /> Tambah penulis
+            </Button>
+            {form.formState.errors.authors?.message && (
+              <p className="text-xs text-destructive">
+                {form.formState.errors.authors.message}
+              </p>
             )}
-          />
-          <Controller
-            control={control}
-            name="isbn"
-            render={({ field, fieldState }) => (
-              <Field>
-                <FieldLabel>ISBN</FieldLabel>
-                <Input
-                  {...field}
-                  type="text"
-                  aria-invalid={fieldState.invalid}
-                  autoComplete="off"
-                />
-                {fieldState.invalid && (
-                  <FieldError
-                    className="text-xs text-destructive"
-                    errors={[fieldState.error]}
-                  />
+          </div>
+
+          {/* isbn */}
+          <div className="grid gap-2">
+            <FieldLabel>Isbn</FieldLabel>
+
+            {isbnArray.fields.map((f, i) => (
+              <Controller
+                key={f.id}
+                control={form.control}
+                name={`isbn.${i}.value`}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <div className="flex gap-2">
+                      <Input
+                        {...field}
+                        disabled={isPending}
+                        placeholder="Nomor ISBN"
+                        autoComplete="off"
+                      />
+                      {isbnArray.fields.length > 1 && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => isbnArray.remove(i)}
+                          aria-label="Hapus ISBN"
+                          className="text-destructive hover:text-destructive "
+                        >
+                          <X size={14} />
+                        </Button>
+                      )}
+                    </div>
+                    {fieldState.invalid && (
+                      <FieldError
+                        className="text-xs text-destructive"
+                        errors={[fieldState.error]}
+                      />
+                    )}
+                  </Field>
                 )}
-              </Field>
+              />
+            ))}
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={isPending}
+              onClick={() => isbnArray.append({ value: '' })}
+              className="bg-accent text-primary hover:bg-primary hover:text-white"
+            >
+              <Plus size={14} /> Tambah ISBN
+            </Button>
+            {form.formState.errors.isbn?.message && (
+              <p className="text-xs text-destructive">
+                {form.formState.errors.isbn.message}
+              </p>
             )}
-          />
+          </div>
+
+          {/* publisher */}
           <Controller
-            control={control}
+            control={form.control}
             name="publisher"
             render={({ field, fieldState }) => (
               <Field>
@@ -136,8 +190,8 @@ export default function EditBookForm(props: PropsTypes) {
               </Field>
             )}
           />
-          <Controller
-            control={control}
+          {/* <Controller
+            control={form.control}
             name="category_id"
             render={({ field: { onChange, value }, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
@@ -165,25 +219,20 @@ export default function EditBookForm(props: PropsTypes) {
                 )}
               </Field>
             )}
-          />
+          /> */}
           <div className="space-y-2">
             <Controller
-              control={control}
+              control={form.control}
               name="cover_url"
               render={({ field, fieldState }) => (
                 <InputFile
                   {...field}
                   name="cover_url"
-                  defaultValue={books?.cover_url}
+                  defaultValue={book?.cover_url}
                   onChange={(file) => field.onChange(file)}
                 />
               )}
             />
-            {errors?.cover_url && (
-              <p className="text-destructive text-xs">
-                {errors.cover_url.message as string}
-              </p>
-            )}
           </div>
         </div>
       </div>
@@ -193,17 +242,17 @@ export default function EditBookForm(props: PropsTypes) {
           type="button"
           variant="destructive"
           onClick={close}
-          disabled={isPendingEditBook}
+          disabled={isPending}
         >
           Batal
         </Button>
         <Button
           type="submit"
           variant="outline"
-          className="bg-primary text-white"
-          disabled={isPendingEditBook}
+          className="bg-primary text-white hover:bg-accent hover:text-primary"
+          disabled={isPending}
         >
-          {isPendingEditBook ? <Spinner className="size-6" /> : 'Simpan'}
+          {isPending ? <Spinner className="size-6" /> : 'Simpan'}
         </Button>
       </div>
     </form>

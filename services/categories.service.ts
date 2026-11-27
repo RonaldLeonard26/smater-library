@@ -69,7 +69,7 @@ export const categoriesServices = {
       )
       .eq('id', categoryId)
       .single();
-    console.log({ data, error });
+
     if (error)
       throw new Error(error.message || 'Data kategori tidak di temukan');
 

@@ -131,7 +131,7 @@ export const columns: ColumnDef<BookColumn>[] = [
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <EditBookModal books={book} />
+            <EditBookModal book={book} />
             <DeleteBookModal books={book} />
           </DropdownMenuContent>
         </DropdownMenu>

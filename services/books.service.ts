@@ -70,20 +70,49 @@ export const booksServices = {
   },
 
   // 5.update
-  async update(id: string, payload: EditBookFormOutput) {
+  async update(
+    id: string,
+    oldCoverUrl: string,
+    p: {
+      title: string;
+      publisher: string;
+      authors: string;
+      isbn: string;
+      cover_url: unknown;
+    },
+  ) {
+    let coverUrl = oldCoverUrl;
+    let newPath: string | null = null;
+
+    if (p.cover_url instanceof File) {
+      const up = await this.uploadCover(p.cover_url, p.title); // mengembalikan { url, path }
+      coverUrl = up.url;
+      newPath = up.path;
+    }
+
     const { data, error } = await supabase
       .from('books')
-      .update(payload)
+      .update({
+        title: p.title,
+        publisher: p.publisher,
+        authors: p.authors,
+        isbn: p.isbn,
+        cover_url: coverUrl,
+      })
       .eq('id', id)
-      .select();
+      .select('id');
 
-    if (error) {
-      if (error.code === '23505') {
-        throw new Error('Book is available');
-      }
-      throw new Error(error?.message);
+    if (error || !data?.length) {
+      if (newPath) await supabase.storage.from('covers').remove([newPath]); // batalkan upload
+      throw new Error(
+        error?.message ?? 'Buku tidak ditemukan atau tidak bisa diubah.',
+      );
     }
-    return data;
+
+    if (newPath) {
+      const oldPath = oldCoverUrl.split('/covers/')[1];
+      if (oldPath) await supabase.storage.from('covers').remove([oldPath]);
+    }
   },
 
   // 6.remove
@@ -100,22 +129,11 @@ export const booksServices = {
     const to = from + limit - 1;
     let query = supabase.from('books').select(
       `
-      id,
-      title,
-      authors,
-      isbn,
-      publisher,
-      cover_url,
-      category_id,
-      categories (
-        id,
-        name
-      ),
-      book_copies (
-        id,
-        barcode,
-        status
-      )
+      id, title, authors, isbn, publisher, cover_url,
+      category_id, type_id,
+      categories ( id, name, code ),
+      category_types!books_type_matches_category ( id, name, code ),
+      book_copies ( id, barcode, status )
     `,
       { count: 'exact' },
     );
@@ -139,16 +157,15 @@ export const booksServices = {
 
     if (error) throw new Error(error.message);
 
-    const normalizedData: BookColumn[] =
-      data?.map((book) => ({
-        ...book,
-        categories: Array.isArray(book.categories)
-          ? book.categories[0]
-          : book.categories,
+    const one = <T>(v: T | T[] | null | undefined) =>
+      Array.isArray(v) ? (v[0] ?? null) : (v ?? null);
 
-        copies: book.book_copies?.length ?? 0,
-        book_copies: book.book_copies,
-      })) ?? [];
+    const normalizedData: BookColumn[] = (data ?? []).map((book) => ({
+      ...book,
+      categories: one(book.categories),
+      category_types: one(book.category_types),
+      copies: book.book_copies?.length ?? 0,
+    }));
 
     return { data: normalizedData, total: count ?? 0 };
   },

@@ -5,11 +5,10 @@ export interface BookColumn {
   isbn: string;
   publisher: string;
   cover_url: string;
-  category_id: number;
-  categories?: {
-    id: number;
-    name: string;
-  };
+  category_id?: number;
+  type_id: number | null;
+  category_types: { id: number; name: string; code: string } | null;
+  categories: { id: number; name: string; code: string } | null;
   book_copies: {
     id: string;
     barcode: string;

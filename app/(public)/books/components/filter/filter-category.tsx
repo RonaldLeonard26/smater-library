@@ -1,3 +1,4 @@
+import { CategoryOption } from '@/app/admin/categories/hooks/useCategoryOption';
 import InputWithIcon from '@/components/common/input-with-icon';
 import { Button } from '@/components/ui/button';
 import {
@@ -10,16 +11,11 @@ import { Separator } from '@/components/ui/separator';
 import { ListFilterPlus, Search } from 'lucide-react';
 import { useState } from 'react';
 
-interface Category {
-  id: number;
-  name: string;
-}
-
 interface FilterCategoryProps {
   search: string;
   onSearch: (value: string) => void;
 
-  categories: Category[];
+  categories: CategoryOption[];
   selectedCategories: string[];
   onToggleCategory: (id: string) => void;
   onReset: () => void;

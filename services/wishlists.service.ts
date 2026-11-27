@@ -1,4 +1,5 @@
-import { CatalogBook, WishlistItem } from '@/types/catalog.type';
+import { CatalogBook } from '@/types/books';
+import { WishlistItem } from '@/types/catalog.type';
 import { createBrowserClient } from '@supabase/ssr';
 
 const supabase = createBrowserClient(
@@ -41,7 +42,7 @@ export const wishlistService = {
       const formattedBook: CatalogBook = {
         id: rawBook.id,
         title: rawBook.title,
-        author: rawBook.author,
+        authors: rawBook.author,
         cover_url: rawBook.cover_url,
         categories: Array.isArray(rawBook.categories)
           ? rawBook.categories[0]
