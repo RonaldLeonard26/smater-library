@@ -52,7 +52,10 @@ export default function useSearchBooks() {
       return;
     }
 
-    setSelectedBooks((prev) => [...prev, previewBook]);
+    setSelectedBooks((prev) => [
+      ...prev,
+      { ...previewBook, selected_days: previewBook.duration_days },
+    ]);
   };
 
   const handleRemove = (copy_id: string) => {
@@ -61,6 +64,7 @@ export default function useSearchBooks() {
 
   const handleAddSameBook = async (bookId: string, quantity: number) => {
     try {
+      const source = selectedBooks.find((b) => b.book_id === bookId);
       const excludeCopyIds = selectedBooks.map((item) => item.copy_id);
 
       const availableCopies = await loansServices.getAvailableBookCopies(
@@ -79,13 +83,26 @@ export default function useSearchBooks() {
         return;
       }
 
-      setSelectedBooks((prev) => [...prev, ...availableCopies]);
+      setSelectedBooks((prev) => [
+        ...prev,
+        ...availableCopies.map((a: RawLoanBook) => ({
+          ...a,
+          selected_days: source?.selected_days ?? a.duration_days,
+        })),
+      ]);
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : 'Gagal mengambil copy buku',
       );
     }
   };
+
+  const handleChangeDuration = (copyId: string, days: number) =>
+    setSelectedBooks((prev) =>
+      prev.map((b) =>
+        b.copy_id === copyId ? { ...b, selected_days: days } : b,
+      ),
+    );
 
   return {
     search,
@@ -98,5 +115,6 @@ export default function useSearchBooks() {
     handleRemove,
     selectedBooks,
     handleAddSameBook,
+    handleChangeDuration,
   };
 }

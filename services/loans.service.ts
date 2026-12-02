@@ -57,6 +57,7 @@ export const loansServices = {
     const { data, error } = await supabase.rpc('create_loan_transaction', {
       p_student_id: payload.studentId,
       p_copy_ids: payload.copyIds,
+      p_durations: payload.durations ?? {},
     });
 
     if (error) throw new Error(error.message);

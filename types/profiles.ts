@@ -3,6 +3,7 @@ export type UserRole = 'ADMIN' | 'STUDENT';
 export interface Profile {
   id: string;
   full_name: string;
+  email: string;
   nisn: string | null;
   nis: string | null;
   position: string | null;

@@ -18,6 +18,7 @@ export interface BookCopy {
 export interface CreateLoanPayload {
   studentId: string;
   copyIds: string[];
+  durations?: Record<string, number>;
 }
 
 export interface LoanItem {

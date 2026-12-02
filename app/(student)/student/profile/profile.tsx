@@ -1,7 +1,6 @@
 'use client';
 
 import { LockKeyhole, User } from 'lucide-react';
-import StudentProfileCard from './components/students-password-card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useState } from 'react';
 import StudentInfoCard from './components/student-info-card';

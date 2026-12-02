@@ -20,7 +20,7 @@ export default function StudentInfoCard() {
           Data pribadi siswa hanya dapat diubah oleh Admin Perpustakaan.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4 ">
+      <CardContent>
         <StudentInfoForm />
       </CardContent>
     </Card>

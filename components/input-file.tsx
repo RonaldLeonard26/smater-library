@@ -5,16 +5,27 @@ import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
+import { cn } from '@/lib/utils';
 
 interface InputFileProps {
   name: string;
   defaultValue?: string;
   onChange?: (file: File | null) => void;
+  variant?: 'cover' | 'avatar';
+  disabled?: boolean;
 }
 
-export default function InputFile({ defaultValue, onChange }: InputFileProps) {
-  const [preview, setPreview] = useState<string | null>(defaultValue ?? null);
+const MAX_SIZE = 2 * 1024 * 1024;
 
+export default function InputFile({
+  defaultValue,
+  onChange,
+  variant = 'cover',
+  disabled,
+}: InputFileProps) {
+  const isAvatar = variant === 'avatar';
+  const [preview, setPreview] = useState<string | null>(defaultValue ?? null);
   const [fileName, setFileName] = useState('');
 
   const onDrop = useCallback(
@@ -35,10 +46,11 @@ export default function InputFile({ defaultValue, onChange }: InputFileProps) {
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     multiple: false,
-    accept: {
-      'image/*': [],
-    },
+    disabled,
+    maxSize: MAX_SIZE,
+    accept: { 'image/jpeg': [], 'image/png': [], 'image/webp': [] },
     onDrop,
+    onDropRejected: () => toast.error('Format JPG/PNG/WebP, maksimal 2 MB'),
   });
 
   useEffect(() => {
@@ -62,26 +74,67 @@ export default function InputFile({ defaultValue, onChange }: InputFileProps) {
     onChange?.(null);
   };
 
+  // ------avatar: lingkaran----------//
+
+  if (isAvatar) {
+    return (
+      <div className="flex flex-col items-center gap-2">
+        <div
+          {...getRootProps()}
+          className={cn(
+            'relative size-32 cursor-pointer overflow-hidden rounded-full border-2 border-dashed bg-slate-50 transition-colors hover:bg-slate-100',
+            isDragActive
+              ? 'border-primary bg-primary/5'
+              : 'border-muted-foreground/30',
+            disabled && 'pointer-events-none opacity-60',
+          )}
+        >
+          <input {...getInputProps()} />
+          {preview ? (
+            <Image
+              src={preview}
+              alt="Foto profil"
+              loading="eager"
+              fill
+              sizes="128px"
+              className="object-cover"
+            />
+          ) : (
+            <div className="flex h-full flex-col items-center justify-center gap-1 text-muted-foreground">
+              <Upload className="h-6 w-6" />
+              <span className="text-[11px]">Unggah foto</span>
+            </div>
+          )}
+        </div>
+
+        <p className="text-xs text-muted-foreground">Klik atau seret gambar.</p>
+
+        {preview && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={handleRemove}
+            disabled={disabled}
+            className="text-destructive hover:text-destructive"
+          >
+            <Trash2 size={14} /> Hapus foto
+          </Button>
+        )}
+      </div>
+    );
+  }
+  // -----------cover:tampilan lama----------//
+
   return (
     <div
       {...getRootProps()}
-      className={`
-        relative
-        min-h-40
-        rounded-lg
-        border-2
-        border-dashed
-        cursor-pointer
-        overflow-hidden
-        transition-colors
-        bg-slate-50
-        hover:bg-slate-100
-        ${
-          isDragActive
-            ? 'border-primary bg-primary/5'
-            : 'border-muted-foreground/20'
-        }
-      `}
+      className={cn(
+        'relative min-h-40 cursor-pointer overflow-hidden rounded-lg border-2 border-dashed bg-slate-50 transition-colors hover:bg-slate-100',
+        isDragActive
+          ? 'border-primary bg-primary/5'
+          : 'border-muted-foreground/20',
+      )}
     >
       <input {...getInputProps()} />
 

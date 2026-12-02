@@ -1,5 +1,13 @@
 import { Button } from '@/components/ui/button';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { RawLoanBook } from '@/types/loans';
+import { formatDate } from '@/utils/format-date';
 import { Plus, Trash2, X } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
@@ -8,6 +16,7 @@ interface SelectedBookCardProps {
   book: RawLoanBook;
   onRemove: (copy_id: string) => void;
   onAddSameBook: (bookId: string, quantity: number) => void;
+  onChangeDuration: (copy_id: string, days: number) => void;
   remainingQuota: number;
 }
 
@@ -15,18 +24,17 @@ export default function SelectedBookCard({
   book,
   onRemove,
   onAddSameBook,
+  onChangeDuration,
   remainingQuota,
 }: SelectedBookCardProps) {
   const [isAddingSameBook, setIsAddingSameBook] = useState(false);
   const [quantity, setQuantity] = useState(1);
-  const returnDate = new Date();
-  returnDate.setDate(returnDate.getDate() + book.duration_days);
 
-  const returnDateFormatted = returnDate.toLocaleDateString('id-ID', {
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric',
-  });
+  const days = book.selected_days ?? book.duration_days;
+  const returnDate = new Date();
+  returnDate.setDate(returnDate.getDate() + days);
+  const returnDateFormatted = formatDate(returnDate);
+
   const handleAddSameBook = () => {
     if (quantity < 1) return;
 
@@ -83,6 +91,32 @@ export default function SelectedBookCard({
             <span className="inline-flex w-fit max-w-full items-center truncate rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-xs text-slate-600">
               {book.barcode}
             </span>
+          </div>
+
+          {/* change duration opstions */}
+          <div className="flex items-center gap-1.5">
+            <span className="shrink-0 text-xs text-muted-foreground">
+              Durasi:
+            </span>
+            {book.duration_options.length > 1 ? (
+              <Select
+                value={String(book.selected_days)}
+                onValueChange={(v) => onChangeDuration(book.copy_id, Number(v))}
+              >
+                <SelectTrigger className="h-7 w-28 text-xs">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {book.duration_options.map((d) => (
+                    <SelectItem key={d} value={String(d)}>
+                      {d} hari
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            ) : (
+              <span className="text-xs font-medium">{days} hari</span>
+            )}
           </div>
 
           {/* Estimated return date */}

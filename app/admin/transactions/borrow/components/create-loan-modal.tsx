@@ -31,6 +31,7 @@ export default function CreateLoanModal({
     handleAddBook,
     selectedBooks,
     handleAddSameBook,
+    handleChangeDuration,
     handleRemove,
     mutateCreateLoan,
     isCreateLoan,
@@ -56,6 +57,13 @@ export default function CreateLoanModal({
       await mutateCreateLoan({
         studentId: student_id,
         copyIds: selectedBooks.map((item) => item.copy_id),
+        durations: Object.fromEntries(
+          selectedBooks
+            .filter(
+              (i) => (i.selected_days ?? i.duration_days) !== i.duration_days,
+            )
+            .map((i) => [i.copy_id, i.selected_days]),
+        ),
       });
       await refreshStudent();
       toast.success('Proses peminjaman buku berhasil!');
@@ -121,6 +129,7 @@ export default function CreateLoanModal({
                 isLoading={isCreateLoan}
                 onAddSameBook={handleAddSameBook}
                 remainingQuota={remainingQuota}
+                onChangeDuration={handleChangeDuration}
               />
             )}
           </div>

@@ -36,6 +36,8 @@ export interface RawLoanBook {
 
   category_name: string;
   duration_days: number;
+  duration_options: number[];
+  selected_days: number;
   fine_amount: number;
   available_stock: number;
 }

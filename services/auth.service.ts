@@ -2,21 +2,33 @@ import { ChangePasswordValues } from '@/app/(student)/student/profile/components
 import { supabase } from '@/lib/supabase/client';
 
 export const authServices = {
-  async getProfile(userId: string) {
+  async getProfile() {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) throw new Error('Sesi tidak ditemukan');
     const { data, error } = await supabase
       .from('profiles')
-      .select('*')
-      .eq('id', userId)
-      .maybeSingle();
+      .select('id, full_name, position, profile_picture, role, nis, nisn')
+      .eq('id', user.id)
+      .single();
 
     if (error) throw new Error(error.message || 'Pengguna tidak ditemukan');
 
-    return data;
+    return { ...data, email: user.email ?? '' };
   },
-  async logOut() {
-    const { error } = await supabase.auth.signOut();
+
+  async updateName(userId: string, full_name: string, position: string) {
+    const { data, error } = await supabase
+      .from('profiles')
+      .update({ full_name, position })
+      .eq('id', userId)
+      .select('id');
+
     if (error) throw new Error(error.message);
+    if (!data?.length) throw new Error('Profil tidak bisa diperbarui.');
   },
+
   async updatePassword({ oldPassword, newPassword }: ChangePasswordValues) {
     // 1. Ambil email pengguna yang sedang aktif
     const {
@@ -48,5 +60,10 @@ export const authServices = {
     }
 
     return data;
+  },
+
+  async logOut() {
+    const { error } = await supabase.auth.signOut();
+    if (error) throw new Error(error.message);
   },
 };

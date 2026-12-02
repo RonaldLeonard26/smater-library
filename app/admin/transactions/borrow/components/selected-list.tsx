@@ -10,6 +10,7 @@ interface SelectedListProps {
   onSubmit: () => void;
   isLoading?: boolean;
   onAddSameBook: (bookId: string, quantity: number) => void;
+  onChangeDuration: (copy_id: string, days: number) => void;
   remainingQuota: number;
 }
 
@@ -19,6 +20,7 @@ export default function SelectedList({
   onRemove,
   isLoading,
   onAddSameBook,
+  onChangeDuration,
   remainingQuota,
 }: SelectedListProps) {
   return (
@@ -37,6 +39,7 @@ export default function SelectedList({
               onRemove={onRemove}
               onAddSameBook={onAddSameBook}
               remainingQuota={remainingQuota}
+              onChangeDuration={onChangeDuration}
             />
           ))}
         </div>
@@ -46,6 +49,7 @@ export default function SelectedList({
         <p className="text-sm font-medium ">
           Total : {selectedBooks.length} buku
         </p>
+
         <Button
           type="button"
           onClick={onSubmit}

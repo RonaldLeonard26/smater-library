@@ -30,6 +30,7 @@ interface BorrowingContextValue {
   handleAddBook: () => void;
   handleRemove: (copi_id: string) => void;
   handleAddSameBook: (bookId: string, quantity: number) => Promise<void>;
+  handleChangeDuration: (copyId: string, days: number) => void;
 
   // create
   mutateCreateLoan: (payload: CreateLoanPayload) => Promise<void>;
