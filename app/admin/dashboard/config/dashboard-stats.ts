@@ -1,4 +1,4 @@
-import { AdminStatsOverview } from '@/types/stats.type';
+import { DashboardOverview } from '@/types/dashboard';
 import {
   AlertCircle,
   BookCheck,
@@ -7,7 +7,7 @@ import {
   LucideIcon,
 } from 'lucide-react';
 
-export interface StatCardConfig {
+export interface CardConfig {
   id: string;
   title: string;
   value: number;
@@ -17,14 +17,14 @@ export interface StatCardConfig {
   bg: string;
 }
 
-export const getStatsOverviewConfig = (
-  overview?: AdminStatsOverview,
-): StatCardConfig[] => [
+export const dashboardOverviewConfig = (
+  overview?: DashboardOverview,
+): CardConfig[] => [
   {
     id: 'total-books',
     title: 'Total Judul Buku',
     value: overview?.totalBooks ?? 0,
-    desc: `${overview?.totalCopies ?? 0} Total Eksemplar Fisik`,
+    desc: `${overview?.totalCopies ?? 0} eksemplar · ${overview?.availableCopies ?? 0} tersedia`,
     icon: BookOpen,
     color: 'text-blue-600',
     bg: 'bg-blue-50',

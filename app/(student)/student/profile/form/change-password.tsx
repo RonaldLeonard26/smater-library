@@ -2,9 +2,9 @@ import InputWithIcon from '@/components/common/input-with-icon';
 import { Button } from '@/components/ui/button';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Eye, EyeOff, LockKeyhole } from 'lucide-react';
-import useChangePass from '../hooks/useChangePass';
 import { Controller } from 'react-hook-form';
 import { Spinner } from '@/components/ui/spinner';
+import useChangePassword from '@/components/hooks/useChangePassword';
 
 export default function ChangePasswordForm() {
   const {
@@ -14,30 +14,31 @@ export default function ChangePasswordForm() {
     onSubmit,
     toggleVisibility,
     visiblePassword,
-  } = useChangePass();
+    reset,
+  } = useChangePassword();
   return (
     <form className="space-y-3" onSubmit={handleSubmit(onSubmit)}>
       <Controller
         control={control}
-        name="oldPassword"
+        name="currentPassword"
         render={({ field, fieldState }) => (
           <Field>
-            <FieldLabel>Password Lama</FieldLabel>
+            <FieldLabel>Password</FieldLabel>
             <InputWithIcon
               {...field}
               aria-invalid={fieldState.invalid}
               leftIcon={<LockKeyhole className="h-4 w-4" />}
-              type={visiblePassword.oldPassword ? 'text' : 'password'}
+              type={visiblePassword.currentPassword ? 'text' : 'password'}
               rightIcon={
-                visiblePassword.oldPassword ? (
+                visiblePassword.currentPassword ? (
                   <Eye
                     className="h-4 w-4 cursor-pointer text-muted-foreground"
-                    onClick={() => toggleVisibility('oldPassword')}
+                    onClick={() => toggleVisibility('currentPassword')}
                   />
                 ) : (
                   <EyeOff
                     className="h-4 w-4 cursor-pointer text-muted-foreground"
-                    onClick={() => toggleVisibility('oldPassword')}
+                    onClick={() => toggleVisibility('currentPassword')}
                   />
                 )
               }
@@ -121,7 +122,14 @@ export default function ChangePasswordForm() {
       ></Controller>
 
       <div className="flex items justify-end gap-2">
-        <Button variant="destructive">Batal</Button>
+        <Button
+          variant="destructive"
+          type="button"
+          onClick={() => reset()}
+          disabled={isPending}
+        >
+          Batal
+        </Button>
         <Button type="submit" disabled={isPending}>
           {isPending ? <Spinner className="size-6" /> : 'Simpan'}
         </Button>

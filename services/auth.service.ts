@@ -55,9 +55,10 @@ export const authServices = {
       password: newPassword,
     });
 
-    if (updateError) {
-      throw new Error(updateError.message);
-    }
+    if (updateError) throw new Error(updateError.message);
+
+    // cabut sesi di perangkat lain; kegagalan di sini tidak boleh membatalkan hasil
+    await supabase.auth.signOut({ scope: 'others' }).catch(() => {});
 
     return data;
   },

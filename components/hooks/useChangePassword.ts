@@ -63,5 +63,6 @@ export default function useChangePassword() {
     isPending,
     onSubmit,
     errors,
+    reset,
   };
 }

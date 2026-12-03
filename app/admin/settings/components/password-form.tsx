@@ -16,6 +16,7 @@ export default function ChangePassForm() {
     isPending,
     onSubmit,
     errors,
+    reset,
   } = useChangePassword();
   return (
     <form className="space-y-3" onSubmit={handleSubmit(onSubmit)}>
@@ -123,7 +124,14 @@ export default function ChangePassForm() {
       ></Controller>
 
       <div className="flex items justify-end mt-4 gap-2">
-        <Button variant="destructive">Batal</Button>
+        <Button
+          type="button"
+          onClick={() => reset()}
+          variant="destructive"
+          disabled={isPending}
+        >
+          Batal
+        </Button>
         <Button type="submit" disabled={isPending}>
           {isPending ? <Spinner className="size-6" /> : 'Simpan'}
         </Button>
