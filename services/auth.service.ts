@@ -1,4 +1,4 @@
-import { ChangePasswordValues } from '@/app/(student)/student/profile/components/validation';
+import { ChangePasswordValues } from '@/components/schemas/validation';
 import { supabase } from '@/lib/supabase/client';
 
 export const authServices = {
@@ -29,7 +29,7 @@ export const authServices = {
     if (!data?.length) throw new Error('Profil tidak bisa diperbarui.');
   },
 
-  async updatePassword({ oldPassword, newPassword }: ChangePasswordValues) {
+  async updatePassword({ currentPassword, newPassword }: ChangePasswordValues) {
     // 1. Ambil email pengguna yang sedang aktif
     const {
       data: { user },
@@ -43,7 +43,7 @@ export const authServices = {
     // 2. Verifikasi apakah password lama benar dengan cara re-authenticate
     const { error: signInError } = await supabase.auth.signInWithPassword({
       email: user.email,
-      password: oldPassword,
+      password: currentPassword,
     });
 
     if (signInError) {

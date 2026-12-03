@@ -11,11 +11,16 @@ import ProfileForm from './profile-form';
 import { User } from 'lucide-react';
 import useMyProfile from '../hooks/useMyProfile';
 
+import SkeletonProfile from '@/components/skeleton/skeleton-profile';
+
 export default function ProfileCard() {
-  const { data: profile } = useMyProfile();
+  const { data: profile, isLoading } = useMyProfile();
+  if (isLoading || !profile) {
+    return <SkeletonProfile />;
+  }
 
   return (
-    <Card className="max-w-sm">
+    <Card className="max-w-sm shadow-sm">
       <CardHeader>
         <CardTitle className="flex text-lg items-center gap-2">
           <User className="h-5 w-5 text-blue-600" />
@@ -25,7 +30,7 @@ export default function ProfileCard() {
           Lengkapi data diri dengan mengunggah foto profil.
         </CardDescription>
       </CardHeader>
-      <CardContent className="py-6">
+      <CardContent>
         {profile && (
           <ProfileForm
             key={profile.profile_picture + profile.full_name + profile.position}

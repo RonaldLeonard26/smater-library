@@ -96,7 +96,7 @@ export default function ProfileForm({ profile }: { profile: Profile }) {
         )}
       />
 
-      <div className="flex gap-2 justify-end">
+      <div className="flex gap-2 mt-2 justify-end">
         <Button
           type="button"
           variant="destructive"

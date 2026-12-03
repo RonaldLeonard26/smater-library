@@ -7,7 +7,7 @@ export default function Settings() {
   return (
     <div className="flex h-full min-h-0 flex-col">
       <Tabs defaultValue="my-profile" className="w-full">
-        <TabsList className="w-full max-w-xs mb-4">
+        <TabsList className="w-full max-w-xs mb-3">
           <TabsTrigger value="my-profile">
             <User className="h-4 w-4" />
             Informasi
