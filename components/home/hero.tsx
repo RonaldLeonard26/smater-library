@@ -5,7 +5,7 @@ import HeroActions from './hero-actions';
 
 export default function Hero() {
   return (
-    <section className="flex min-h-[calc(100vh-5rem)] w-full items-center bg-background py-6 lg:py-14">
+    <section className="flex min-h-[calc(100vh-5rem)] w-full items-center bg-linear-to-b from-background to-teal-50 py-6 lg:py-14">
       <div className="container mx-auto grid grid-cols-1 items-center gap-10 px-6 lg:grid-cols-2">
         <div className="space-y-4 text-left">
           <span className="inline-block rounded-full bg-accent px-4 py-1.5 text-sm font-bold tracking-wide text-primary">
@@ -31,7 +31,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl border-2 border-slate-50 shadow-2xl">
+        <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl border-2 border-slate-50 shadow-lg">
           <Image
             src="/images/library-cover.svg"
             alt="Perpustakaan SMAK Frateran Maumere"

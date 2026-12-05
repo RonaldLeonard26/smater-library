@@ -12,7 +12,7 @@ export default function Navbar() {
   if (isLoading) return <SkeletonNav />;
 
   return (
-    <header className="sticky  top-0 z-50 bg-background/80 backdrop-blur py-4">
+    <header className="sticky  top-0 z-50 bg-white pt-2">
       <div className="container mx-auto flex h-12 items-center justify-between px-6">
         <Link href="/">
           <Image
