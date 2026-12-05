@@ -45,6 +45,7 @@ export default function useReturnLoan() {
       onSuccess: () => {
         toast.success('Buku berhasil dikembalikan');
         queryClient.invalidateQueries({ queryKey: ['active-loans'] });
+        queryClient.invalidateQueries({ queryKey: ['dashboard'] });
       },
       onError: (error) => {
         toast.error(error.message || 'Gagal memproses pengembalian');

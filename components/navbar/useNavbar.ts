@@ -7,7 +7,7 @@ export default function useNavbar() {
 
   const query = useQuery({
     queryKey: ['profiles', userId],
-    queryFn: () => authServices.getProfile(userId!),
+    queryFn: () => authServices.getProfile(),
     enabled: !!userId && !sessionLoading,
   });
 

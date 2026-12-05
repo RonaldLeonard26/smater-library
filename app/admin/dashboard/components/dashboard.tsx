@@ -10,7 +10,7 @@ import { Heart, TrendingUp } from 'lucide-react';
 import ListSkeleton from './list-skeleton';
 import EmptyState from './empty-state';
 import CardWishlist from './card-wishlists';
-import { Progress } from '@/components/ui/progress';
+import CardTopBorrowed from './card-top-borrow';
 
 export default function Dashboard() {
   const { overview, topWishlist, topBorrowed } = useDashboard();
@@ -96,28 +96,15 @@ export default function Dashboard() {
             ) : borrowed.length === 0 ? (
               <EmptyState text="Belum ada transaksi peminjaman." />
             ) : (
-              borrowed.map((book, i) => (
-                <div key={book.id} className="space-y-1.5">
-                  <div className="flex items-start justify-between gap-3 text-sm">
-                    <div className="min-w-0">
-                      <p className="line-clamp-1 font-medium text-slate-700">
-                        {i + 1}. {book.title}
-                      </p>
-                      <p className="line-clamp-1 text-xs text-slate-400">
-                        {book.categoryName}
-                        {book.authors.length > 0 &&
-                          ` · ${book.authors.join(', ')}`}
-                      </p>
-                    </div>
-                    <span className="shrink-0 text-xs font-semibold text-slate-500">
-                      {book.totalLoans}x dipinjam
-                    </span>
-                  </div>
-                  <Progress
-                    value={Math.round((book.totalLoans / maxBorrow) * 100)}
-                    className="h-2"
-                  />
-                </div>
+              borrowed.map((book) => (
+                <CardTopBorrowed
+                  key={book.id}
+                  title={book.title}
+                  categoryName={book.categoryName}
+                  totalLoans={book.totalLoans}
+                  maxBorrow={maxBorrow}
+                  authors={book.authors}
+                />
               ))
             )}
           </CardContent>

@@ -1,4 +1,9 @@
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+  AvatarImage,
+} from '@/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,16 +30,18 @@ export default function UserDropdown({ profile }: Props) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Avatar>
+        <Avatar className="cursor-pointer">
+          <AvatarImage src={profile.profile_picture ?? undefined} alt="Foto" />
           <AvatarFallback className="bg-teal-50 border-2 text-slate-500 border-teal-500">
             {profile?.full_name
               ? profile.full_name.charAt(0).toUpperCase()
               : 'U'}
           </AvatarFallback>
+          <AvatarBadge className="bg-green-600 dark:bg-green-800" />
         </Avatar>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" className="mt-2">
         <DropdownMenuLabel>
           {profile?.full_name || 'Pengguna'}
         </DropdownMenuLabel>

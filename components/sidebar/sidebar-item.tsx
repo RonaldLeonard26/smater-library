@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   BookOpenText,
   BookUp2,
+  ClipboardCheck,
   History,
   LayoutGrid,
   Settings,
@@ -72,5 +73,11 @@ export const SIDEBAR_ADMIN = [
     label: 'Pengaturan',
     href: '/admin/settings',
     icon: Settings,
+  },
+  {
+    key: 'attendance',
+    label: 'Absensi',
+    href: '/attendance',
+    icon: ClipboardCheck,
   },
 ];

@@ -2,7 +2,6 @@ import { CircleX } from 'lucide-react';
 import BookSearchBar from './book-search-bar';
 import BookPreviewCard from './book-preview-card';
 import BookPreviewCardSkeleton from '@/components/skeleton/skeleton-book-preview';
-
 import SelectedList from './selected-list';
 import useBorrowing from '../context/useBorrowing';
 import { toast } from 'sonner';

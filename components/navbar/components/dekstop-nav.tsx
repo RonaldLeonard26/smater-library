@@ -15,7 +15,7 @@ export default function DesktopNav({ profile, isAuthenticated }: Props) {
         <Link
           key={item.title}
           href={item.href}
-          className="hover:bg-primary hover:rounded-full hover:text-white p-1.5 hover:px-2 text-sm border rounded-full px-2 text-slate-700 font-medium transition-all"
+          className="hover:bg-primary border rounded-full hover:rounded-full hover:text-white p-2 hover:px-2 text-sm px-2 text-slate-700 font-medium transition-all"
         >
           {item.title}
         </Link>
@@ -27,7 +27,7 @@ export default function DesktopNav({ profile, isAuthenticated }: Props) {
         <Link href="/auth">
           <Button
             variant="ghost"
-            className="bg-primary rounded-full  text-white"
+            className="text-white bg-primary h-9 rounded-full hover:bg-accent hover:text-primary hover:rounded-full"
           >
             Masuk
           </Button>

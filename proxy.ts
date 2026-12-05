@@ -33,6 +33,7 @@ export default async function proxy(req: NextRequest) {
     pathname.startsWith('/books') ||
     pathname.startsWith('/student') ||
     pathname.startsWith('/about');
+  const isAttendanceRoute = pathname.startsWith('/attendance');
 
   const redirectWithCookies = (destination: string) => {
     const redirectRes = NextResponse.redirect(new URL(destination, req.url));
@@ -46,6 +47,7 @@ export default async function proxy(req: NextRequest) {
 
   // 1. BELUM LOGIN
   if (!user || error) {
+    if (isAttendanceRoute) return redirectWithCookies('/auth');
     if (isStatusPage) return redirectWithCookies('/');
     if (isStudentAllowRoute || isAuthRoute || isSetupRoute) return res;
     return redirectWithCookies('/');
@@ -60,6 +62,10 @@ export default async function proxy(req: NextRequest) {
 
   const role = profile?.role;
   const status = profile?.status ?? 'PENDING'; // profil tidak ada -> anggap belum aktif
+
+  if (isAttendanceRoute) {
+    return role === 'ADMIN' ? res : redirectWithCookies('/');
+  }
 
   // 2a. Belum disetujui: hanya boleh halaman status
   if (status !== 'ACTIVE') {
