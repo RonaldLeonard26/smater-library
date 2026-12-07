@@ -1,7 +1,5 @@
-import { ShelfBook } from '@/services/home.service';
 import Link from 'next/link';
 import BookCard from './book-card';
-import { BookOpenCheck } from 'lucide-react';
 import { TONES } from './home.constant';
 import { cn } from '@/lib/utils';
 import {
@@ -11,6 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '../ui/carousel';
+import { ShelfBook } from '@/types/home';
 
 export default function BookShelf({
   title,
@@ -34,7 +33,7 @@ export default function BookShelf({
   const Icon = t.icon; // jangan tampilkan section kosong
 
   return (
-    <section className={cn('relative overflow-hidden py-14', t.bg)}>
+    <section className={cn('relative overflow-hidden py-12', t.bg)}>
       {/* hiasan lembut di latar */}
       <div
         className={cn(
@@ -48,22 +47,26 @@ export default function BookShelf({
           t.blob,
         )}
       />
-
+      {/* ==================================================================== */}
       <div className="container relative mx-auto px-6">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        {/* header section */}
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-2">
-            <span
-              className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold tracking-wide',
-                t.pill,
-              )}
-            >
-              <Icon className="size-3.5" />
-              {badge}
-            </span>
-            <h2 className="text-2xl font-semibold text-slate-800 sm:text-3xl">
-              {title}
-            </h2>
+            <div className="flex items-center gap-2">
+              <h2 className="text-2xl font-semibold text-slate-800 sm:text-3xl">
+                {title}
+              </h2>
+              <span
+                className={cn(
+                  'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold tracking-wide',
+                  t.pill,
+                )}
+              >
+                <Icon className="size-3.5" />
+                {badge}
+              </span>
+            </div>
+
             <p className="text-sm text-slate-500">{description}</p>
           </div>
           <Link
@@ -74,7 +77,9 @@ export default function BookShelf({
           </Link>
         </div>
 
-        <Carousel opts={{ align: 'start', dragFree: true }} className="w-full ">
+        {/* content section */}
+
+        <Carousel opts={{ align: 'start', dragFree: true }} className="w-full">
           <CarouselContent className="-ml-4 py-3">
             {books.map((b, i) => (
               <CarouselItem

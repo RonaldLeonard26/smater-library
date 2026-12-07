@@ -1,7 +1,7 @@
 'use client';
 
 import { authServices } from '@/services/auth.service';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { ProfileInfoForm, profileInfoSchema } from '../schemas/validation';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -55,7 +55,12 @@ export default function useProfileForm(profile: Profile) {
     },
     onError: (e) => toast.error(e.message),
   });
-  const cancel = () => reset();
+  const cancel = () =>
+    reset({
+      full_name: profile.full_name,
+      position: profile.position ?? '',
+      profile_picture: profile.profile_picture, // string URL atau null
+    });
 
   return {
     control,

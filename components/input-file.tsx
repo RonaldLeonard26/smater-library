@@ -83,7 +83,7 @@ export default function InputFile({
           <div
             {...getRootProps()}
             className={cn(
-              'relative size-32 cursor-pointer overflow-hidden rounded-full border-2 border-dashed bg-slate-50 transition-colors hover:bg-slate-100',
+              'relative size-24 cursor-pointer overflow-hidden rounded-full border-2 border-dashed bg-slate-50 transition-colors hover:bg-slate-100',
               isDragActive
                 ? 'border-primary bg-primary/5'
                 : 'border-muted-foreground/30',

@@ -11,7 +11,7 @@ export default function AdminLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const [open, setOpen] = useState(false);
   return (
-    <section className="min-h-screen lg:h-screen w-full overflow-y-auto lg:overflow-hidden flex  overflow-hidden">
+    <section className="flex min-h-screen w-full lg:h-screen lg:overflow-hidden">
       {/* sidebar */}
       <aside
         className={cn(
@@ -23,9 +23,11 @@ export default function AdminLayout({
         <Sidebard open={open} setOpen={setOpen} />
       </aside>
       {/* main content */}
-      <main className="flex-1 p-3  min-h-screen overflow-y-auto lg:overflow-hidden">
-        <AdminHeader open={open} setOpen={setOpen} />
-        {children}
+      <main className="flex min-h-0 min-w-0 flex-1 flex-col py-2 px-3 lg:h-screen lg:overflow-hidden">
+        <div className="shrink-0">
+          <AdminHeader open={open} setOpen={setOpen} />
+        </div>
+        <div className="min-h-0 flex-1">{children}</div>
       </main>
     </section>
   );

@@ -169,5 +169,7 @@
   }
   html {
     @apply font-sans;
+    scroll-padding-top: 5.25rem;
+    scroll-behavior: smooth;
   }
 }

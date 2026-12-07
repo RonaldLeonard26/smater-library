@@ -1,12 +1,11 @@
 'use client';
 
+import { useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { SIDEBAR_ADMIN } from './sidebar-item';
 import Link from 'next/link';
+import { ChevronRight, LogOut } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
-import { ChevronRight, LogOut } from 'lucide-react';
-import useLogOut from '../hooks/useLogout';
 import { Spinner } from '../ui/spinner';
 import { Separator } from '../ui/separator';
 import {
@@ -14,17 +13,23 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '../ui/collapsible';
+import useLogOut from '../hooks/useLogout';
+import { SIDEBAR_ADMIN } from './sidebar-item';
 
 interface SidebarProps {
   open: boolean;
   setOpen: (open: boolean) => void;
 }
 
-export default function Sidebard({ open, setOpen }: SidebarProps) {
+export default function Sidebard({ setOpen }: SidebarProps) {
   const pathname = usePathname();
   const { logOut, isPendingLogOut } = useLogOut();
+  const [manuallyOpenGroups, setManuallyOpenGroups] = useState<
+    Record<string, boolean>
+  >({});
+
   return (
-    <div className="h-screen flex flex-col justify-between p-3">
+    <div className="flex h-screen flex-col justify-between p-3">
       <div className="flex flex-col gap-4">
         <Link href="/">
           <p className="text-lg font-semibold text-teal-500">
@@ -34,53 +39,58 @@ export default function Sidebard({ open, setOpen }: SidebarProps) {
         </Link>
         <Separator className="md:hidden" />
 
-        {/* sidebar item */}
         <div className="space-y-2">
           {SIDEBAR_ADMIN.map((item) => {
             const Icon = item.icon;
 
-            // render dengan sub-menu(collapsible)
+            /* ---------- menu dengan sub-menu ---------- */
             if (item.children) {
-              const isChildActive = item.children.some(
-                (child) => pathname === child.href,
+              const isChildActive = item.children.some((c) =>
+                pathname.startsWith(c.href),
               );
+              const isOpen = manuallyOpenGroups[item.key] ?? isChildActive;
+
               return (
                 <Collapsible
                   key={item.key}
-                  defaultOpen={isChildActive}
+                  open={isOpen}
+                  onOpenChange={(v) =>
+                    setManuallyOpenGroups((p) => ({ ...p, [item.key]: v }))
+                  }
                   className="group/collapsible space-y-1"
                 >
                   <CollapsibleTrigger asChild>
                     <button
                       type="button"
                       className={cn(
-                        'flex w-full items-center gap-2 p-2 rounded-md text-sm font-medium transition-colors hover:bg-gray-200',
-                        isChildActive && 'text-teal-600 font-semibold',
+                        'flex w-full items-center gap-2 rounded-md p-2 text-sm font-medium transition-colors hover:bg-gray-200',
+                        isChildActive && 'font-semibold text-teal-600',
                       )}
                     >
-                      <Icon className="w-4 h-4 shrink-0" />
+                      <Icon className="h-4 w-4 shrink-0" />
                       <span>{item.label}</span>
-                      <ChevronRight className="ml-auto w-4 h-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                      <ChevronRight className="ml-auto h-4 w-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
                     </button>
                   </CollapsibleTrigger>
-                  <CollapsibleContent className="pl-4 space-y-1 border-l-2 border-slate-100 ml-3 my-1">
-                    {item.children.map((subItem) => {
-                      const SubIcon = subItem.icon;
-                      const isActive = pathname === subItem.href;
+
+                  <CollapsibleContent className="my-1 ml-3 space-y-1 border-l-2 border-slate-100 pl-4">
+                    {item.children.map((sub) => {
+                      const SubIcon = sub.icon;
+                      const isActive = pathname.startsWith(sub.href);
                       return (
                         <Link
-                          key={subItem.key}
-                          href={subItem.href}
+                          key={sub.key}
+                          href={sub.href}
                           onClick={() => setOpen(false)}
                           className={cn(
-                            'flex items-center gap-2 p-2 rounded-md text-sm transition-colors',
+                            'flex items-center gap-2 rounded-md p-2 text-sm transition-colors',
                             isActive
-                              ? 'bg-teal-600 text-white font-medium'
+                              ? 'bg-teal-600 font-medium text-white'
                               : 'text-slate-600 hover:bg-gray-200',
                           )}
                         >
-                          {SubIcon && <SubIcon className="w-4 h-4 shrink-0" />}
-                          <span>{subItem.label}</span>
+                          {SubIcon && <SubIcon className="h-4 w-4 shrink-0" />}
+                          <span>{sub.label}</span>
                         </Link>
                       );
                     })}
@@ -88,21 +98,22 @@ export default function Sidebard({ open, setOpen }: SidebarProps) {
                 </Collapsible>
               );
             }
-            // render menu tanpa children
+
+            /* ---------- menu biasa ---------- */
             const isActive = item.href ? pathname.startsWith(item.href) : false;
             return (
               <Link
                 key={item.key}
-                href={item.href}
+                href={item.href!}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  'flex items-center gap-2 p-2 rounded-md text-sm font-medium transition-colors',
+                  'flex items-center gap-2 rounded-md p-2 text-sm font-medium transition-colors',
                   isActive
                     ? 'bg-teal-600 text-white'
                     : 'text-slate-700 hover:bg-gray-200',
                 )}
               >
-                <Icon className="w-4 h-4 shrink-0" />
+                <Icon className="h-4 w-4 shrink-0" />
                 <span>{item.label}</span>
               </Link>
             );
@@ -111,7 +122,7 @@ export default function Sidebard({ open, setOpen }: SidebarProps) {
       </div>
 
       <Button
-        className="flex gap-2 items-center text-destructive justify-center hover:bg-rose-300 hover:text-white"
+        className="flex items-center justify-center gap-2 text-destructive hover:bg-rose-300 hover:text-white"
         variant="outline"
         type="button"
         onClick={() => logOut()}

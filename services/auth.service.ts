@@ -9,7 +9,9 @@ export const authServices = {
     if (!user) throw new Error('Sesi tidak ditemukan');
     const { data, error } = await supabase
       .from('profiles')
-      .select('id, full_name, position, profile_picture, role, nis, nisn')
+      .select(
+        'id, full_name, position, profile_picture, role, nis, nisn, status, show_on_public_page',
+      )
       .eq('id', user.id)
       .single();
 
@@ -65,6 +67,14 @@ export const authServices = {
 
   async logOut() {
     const { error } = await supabase.auth.signOut();
+    if (error) throw new Error(error.message);
+  },
+
+  async setPublicVisibility(userId: string, visible: boolean) {
+    const { error } = await supabase.rpc('set_public_visibility', {
+      p_user_id: userId,
+      p_visible: visible,
+    });
     if (error) throw new Error(error.message);
   },
 };

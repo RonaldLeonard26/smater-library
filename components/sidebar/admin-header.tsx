@@ -8,12 +8,34 @@ interface AdminHeaderProps {
   setOpen: (open: boolean) => void;
 }
 
+const findCurrent = (pathname: string) => {
+  let best: { label: string; dsc?: string; len: number } | null = null;
+
+  for (const item of SIDEBAR_ADMIN) {
+    if (item.href && pathname.startsWith(item.href)) {
+      if (!best || item.href.length > best.len)
+        best = { label: item.label, dsc: item.dsc, len: item.href.length };
+    }
+    for (const child of item.children ?? []) {
+      if (
+        pathname.startsWith(child.href) &&
+        (!best || child.href.length > best.len)
+      )
+        best = {
+          label: child.label,
+          dsc: child.dsc ?? item.dsc,
+          len: child.href.length,
+        };
+    }
+  }
+  return best;
+};
+
 export default function AdminHeader({ open, setOpen }: AdminHeaderProps) {
   const pathname = usePathname();
 
-  const currentPage = SIDEBAR_ADMIN.find((item) =>
-    item.href != null && pathname.startsWith(item.href),
-  );
+  const currentPage = findCurrent(pathname);
+
   return (
     <div className="flex flex-col items-start md:mx-0 lg:mb-4  md:m-0 mx-2 mb-4">
       {open && (

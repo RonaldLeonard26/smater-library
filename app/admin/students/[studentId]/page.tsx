@@ -1,33 +1,15 @@
-'use client';
+// app/admin/students/[studentId]/page.tsx  (server, tanpa 'use client')
+import { notFound } from 'next/navigation';
+import StudentDetailView from './student-detail-view';
 
-import { useParams } from 'next/navigation';
-import Detail from './components/detail';
-import useGetStudentId from '../hooks/useGetStudentId';
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export default function DetailPage() {
-  const { studentId } = useParams<{ studentId: string }>();
-  const { student, isLoading, error } = useGetStudentId(studentId);
-
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center">
-        <p className="text-muted-foreground text-sm animate-pulse">
-          Sedang memuat data...
-        </p>
-      </div>
-    );
-  }
-  if (!student) {
-    return (
-      <div className="flex items-center justify-between text-muted-foreground text-sm animate-pulse">
-        Siswa tidak ditemukan.
-      </div>
-    );
-  }
-
-  return (
-    <>
-      <Detail student={student} />
-    </>
-  );
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ studentId: string }>;
+}) {
+  const { studentId } = await params;
+  if (!UUID.test(studentId)) notFound();
+  return <StudentDetailView studentId={studentId} />;
 }

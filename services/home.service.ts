@@ -1,26 +1,13 @@
 import { splitField } from '@/components/common/book-fields';
 import { supabasePublic } from '@/lib/supabase/public';
-
-type ShelfRow = {
-  id: string;
-  title: string;
-  authors: string | null;
-  cover_url: string | null;
-  category_name: string;
-  type_name: string | null;
-  available_copies: number | string;
-  total_loans?: number | string;
-};
-
-export type ShelfBook = {
-  id: string;
-  title: string;
-  authors: string[];
-  coverUrl: string | null;
-  category: string;
-  availableCopies: number;
-  totalLoans?: number;
-};
+import {
+  RankItem,
+  RankRow,
+  ShelfBook,
+  ShelfRow,
+  Staff,
+  StaffRow,
+} from '@/types/home';
 
 const toBook = (r: ShelfRow): ShelfBook => ({
   id: r.id,
@@ -47,4 +34,34 @@ async function fetchShelf(fn: string, limit: number): Promise<ShelfBook[]> {
 export const homeServices = {
   getLatestBooks: (limit = 10) => fetchShelf('get_latest_books', limit),
   getPopularBooks: (limit = 10) => fetchShelf('get_popular_books', limit),
+};
+
+// =============================================================================
+export const aboutServices = {
+  async getStaff(): Promise<Staff[]> {
+    const { data, error } = await supabasePublic.rpc('get_public_staff');
+    if (error) {
+      console.error('get_public_staff:', error.message);
+      return [];
+    }
+    return ((data ?? []) as StaffRow[]).map((r) => ({
+      name: r.full_name,
+      position: r.position ?? '',
+      photo: r.profile_picture,
+    }));
+  },
+  async getRank(
+    fn: 'get_top_borrowers' | 'get_top_visitors',
+  ): Promise<RankItem[]> {
+    const { data, error } = await supabasePublic.rpc(fn, { p_limit: 5 });
+    if (error) {
+      console.error(`${fn}:`, error.message);
+      return [];
+    }
+    return ((data ?? []) as RankRow[]).map((r) => ({
+      name: r.display_name,
+      photo: r.profile_picture,
+      total: Number(r.total_borrowed ?? r.total_visits ?? 0),
+    }));
+  },
 };

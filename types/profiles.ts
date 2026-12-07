@@ -9,4 +9,6 @@ export interface Profile {
   position: string | null;
   profile_picture: string | null;
   role: UserRole;
+  show_on_public_page: boolean;
+  status: string;
 }

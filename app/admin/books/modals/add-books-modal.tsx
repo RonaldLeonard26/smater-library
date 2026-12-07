@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/dialog';
 import { useState } from 'react';
 import AddBooksForm from '../form/add-books-form';
+import { Plus } from 'lucide-react';
 
 export default function AddBooksModal() {
   const [open, setOpen] = useState(false);
@@ -19,7 +20,7 @@ export default function AddBooksModal() {
           variant="outline"
           className="bg-teal-500 text-white hover:text-slate-500"
         >
-          Tambah Data
+          <Plus /> Tambah Data
         </Button>
       </DialogTrigger>
 

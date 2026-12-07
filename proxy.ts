@@ -31,8 +31,7 @@ export default async function proxy(req: NextRequest) {
   const isStudentAllowRoute =
     pathname === '/' ||
     pathname.startsWith('/books') ||
-    pathname.startsWith('/student') ||
-    pathname.startsWith('/about');
+    pathname.startsWith('/student');
   const isAttendanceRoute = pathname.startsWith('/attendance');
 
   const redirectWithCookies = (destination: string) => {

@@ -63,25 +63,29 @@ export default function Return() {
     } catch (error) {}
   };
   return (
-    <div className="h-full flex flex-col gap-4 p-2 overflow-hidden">
+    <div className="flex h-full min-h-0 flex-col gap-4">
       {/* return by barcode */}
-      <BarcodeInput
-        onChange={setBarcode}
-        onSearch={handleBarcodeSearch}
-        isLoading={isSearching}
-        value={barcode}
-      />
-      <Separator />
-      <TableToolbar
-        globalFilter={globalFilter}
-        setGlobalFilter={setGlobalFilter}
-      >
-        <Button onClick={() => handleOpenReturnModal(returnItems)}>
-          <RotateCcw className="h-4 w-4" />
-          Kembalikan({returnItems.length})
-        </Button>
-      </TableToolbar>
-      <div className="flex-1 min-h-0 w-full">
+      <div className="shrink-0 border-b-2 pb-2">
+        <BarcodeInput
+          onChange={setBarcode}
+          onSearch={handleBarcodeSearch}
+          isLoading={isSearching}
+          value={barcode}
+        />
+      </div>
+      <div className="shrink-0">
+        <TableToolbar
+          globalFilter={globalFilter}
+          setGlobalFilter={setGlobalFilter}
+        >
+          <Button onClick={() => handleOpenReturnModal(returnItems)}>
+            <RotateCcw className="h-4 w-4" />
+            Kembalikan({returnItems.length})
+          </Button>
+        </TableToolbar>
+      </div>
+
+      <div className="flex-1 min-h-0">
         {isLoading ? (
           <SkeletonTable />
         ) : (
@@ -95,7 +99,7 @@ export default function Return() {
             onSelectionChange={setReturnItems}
             onReturn={handleOpenSingleReturn}
             resetSelectionKey={resetSelectionKey}
-            containerClassName="max-h-[90vh]"
+            containerClassName="h-full"
           />
         )}
       </div>

@@ -36,8 +36,7 @@ export default function Borrow() {
   const handleSubmitReturn = async (data: ReturnLoanPayload) => {
     if (!data) return;
     try {
-      const result = await mutateReturnLoan(data);
-      console.log(result);
+      mutateReturnLoan;
       await refreshStudent();
       handleCloseReturnModal();
     } catch (error) {}
@@ -46,33 +45,37 @@ export default function Borrow() {
   const loanType: LoanType = activeLoansCount ? 'EXTEND' : 'ADD';
 
   return (
-    <div className="space-y-2">
-      <StudentSearchBar
-        value={searchQuery}
-        onChange={setSearchQuery}
-        onSearch={handleSearch}
-        isLoading={isSearchingStudent}
-      />
-
-      {student && (
-        <StudentsInfoCard
-          student={student}
-          currentLoans={activeLoansCount}
-          onOpenModal={handleOpenModal}
-          type={loanType}
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="shrink-0 space-y-2">
+        <StudentSearchBar
+          value={searchQuery}
+          onChange={setSearchQuery}
+          onSearch={handleSearch}
+          isLoading={isSearchingStudent}
         />
-      )}
 
-      {student && activeLoansCount !== 0 && (
-        <StudentLoanTable
-          data={student.active_loans || []}
-          containerClassName="max-h-97 mr-2"
-          resetSelectionKey={resetSelectionKey}
-          onReturn={handleOpenSingleReturn}
-          onSelectionChange={setReturnItems}
-          onBulkReturn={handleOpenReturnModal}
-        />
-      )}
+        {student && (
+          <StudentsInfoCard
+            student={student}
+            currentLoans={activeLoansCount}
+            onOpenModal={handleOpenModal}
+            type={loanType}
+          />
+        )}
+      </div>
+
+      <div className="min-h-0 flex-1">
+        {student && activeLoansCount !== 0 && (
+          <StudentLoanTable
+            data={student.active_loans || []}
+            containerClassName="h-full"
+            resetSelectionKey={resetSelectionKey}
+            onReturn={handleOpenSingleReturn}
+            onSelectionChange={setReturnItems}
+            onBulkReturn={handleOpenReturnModal}
+          />
+        )}
+      </div>
       <CreateLoanModal
         isOpen={isModalOpen}
         onClose={handleCloseModal}

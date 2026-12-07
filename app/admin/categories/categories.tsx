@@ -34,27 +34,32 @@ export default function Categories() {
   if (!mounted) return null;
 
   return (
-    <div className="h-full flex flex-col gap-4 overflow-hidden">
-      <TableToolbar
-        globalFilter={globalFilter}
-        setGlobalFilter={setGlobalFilter}
-      >
-        <AddCategoryModal />
-      </TableToolbar>
-      {isLoading ? (
-        <SkeletonTable />
-      ) : (
-        <DataTable
-          data={categories || []}
-          columns={columns}
+    <div className="flex h-full min-h-0 flex-col gap-4">
+      <div className="shrink-0">
+        <TableToolbar
           globalFilter={globalFilter}
           setGlobalFilter={setGlobalFilter}
-          pagination={pagination}
-          setPagination={setPagination}
-          pageCount={Math.ceil(total / pagination.pageSize)}
-          containerClassName="max-h-[82vh]"
-        />
-      )}
+        >
+          <AddCategoryModal />
+        </TableToolbar>
+      </div>
+      {/*---------table------------- */}
+      <div className="min-h-0 flex-1">
+        {isLoading ? (
+          <SkeletonTable />
+        ) : (
+          <DataTable
+            data={categories || []}
+            columns={columns}
+            globalFilter={globalFilter}
+            setGlobalFilter={setGlobalFilter}
+            pagination={pagination}
+            setPagination={setPagination}
+            pageCount={Math.ceil(total / pagination.pageSize)}
+            containerClassName="h-full"
+          />
+        )}
+      </div>
     </div>
   );
 }

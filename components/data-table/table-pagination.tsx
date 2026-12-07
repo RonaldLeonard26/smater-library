@@ -18,7 +18,7 @@ type Props<TData> = {
 
 export default function TablePagination<TData>({ table }: Props<TData>) {
   return (
-    <div className="flex items-center py-4 justify-center md:justify-between">
+    <div className="flex items-center pt-3 pb-1.5 justify-center md:justify-between">
       {/* limit */}
       <Select
         value={String(table.getState().pagination.pageSize)}

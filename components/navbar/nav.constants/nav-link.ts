@@ -11,7 +11,7 @@ export const navLinks = [
   },
   {
     title: 'Tentang',
-    href: '/about',
+    href: '/#tentang',
   },
 ];
 

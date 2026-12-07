@@ -48,7 +48,7 @@ export const columns: ColumnDef<StudentHistoryItem>[] = [
             <div className="text-xs font-medium leading-5">
               Penulis:{' '}
               {authorsList.length > 0 ? (
-                <span className="font-normal text-muted-foreground">
+                <span className="font-normal line-clamp-1 text-muted-foreground">
                   {authorsList.join(', ')}
                 </span>
               ) : (

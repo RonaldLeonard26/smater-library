@@ -1,17 +1,23 @@
+import AboutSection from '@/components/home/about-section';
 import BookShelf from '@/components/home/book-shelf';
 import Hero from '@/components/home/hero';
+import ScrollToHash from '@/components/home/scroll-to-hash';
 import Navbar from '@/components/navbar/navbar';
-import { homeServices } from '@/services/home.service';
+import { aboutServices, homeServices } from '@/services/home.service';
 
 export const revalidate = 300;
 export default async function Home() {
-  const [latest, popular] = await Promise.all([
+  const [latest, popular, staff, borrowers, visitors] = await Promise.all([
     homeServices.getLatestBooks(10),
     homeServices.getPopularBooks(10),
+    aboutServices.getStaff(),
+    aboutServices.getRank('get_top_borrowers'),
+    aboutServices.getRank('get_top_visitors'),
   ]);
   return (
     <main>
       <Navbar />
+      <ScrollToHash />
       <Hero />
       <BookShelf
         badge="BARU"
@@ -29,6 +35,7 @@ export default async function Home() {
         showLoans
         showRank
       />
+      <AboutSection staff={staff} borrowers={borrowers} visitors={visitors} />
     </main>
   );
 }

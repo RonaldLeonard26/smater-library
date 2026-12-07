@@ -34,14 +34,17 @@ export default function Books() {
   if (!mounted) return null;
 
   return (
-    <div className="h-full flex flex-col gap-4 overflow-hidden">
-      <TableToolbar
-        globalFilter={globalFilter}
-        setGlobalFilter={setGlobalFilter}
-      >
-        <AddBooksModal />
-      </TableToolbar>
-      <div className="flex-1 min-h-0 w-full">
+    <div className="flex h-full min-h-0 flex-col gap-4">
+      <div className="shrink-0">
+        <TableToolbar
+          globalFilter={globalFilter}
+          setGlobalFilter={setGlobalFilter}
+        >
+          <AddBooksModal />
+        </TableToolbar>
+      </div>
+
+      <div className="min-h-0 flex-1">
         {isLoading ? (
           <SkeletonTable />
         ) : (
@@ -53,7 +56,7 @@ export default function Books() {
             pagination={pagination}
             setPagination={setPagination}
             pageCount={Math.ceil(total / pagination.pageSize)}
-            containerClassName="max-h-[82vh]"
+            containerClassName="h-full"
           />
         )}
       </div>

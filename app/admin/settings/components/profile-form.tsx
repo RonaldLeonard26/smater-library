@@ -5,21 +5,21 @@ import InputFile from '@/components/input-file';
 import { Button } from '@/components/ui/button';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { IdCard, Mail, User } from 'lucide-react';
-import useProfile from '../hooks/useProfileForm';
 import { Profile } from '@/types/profiles';
 import { Controller } from 'react-hook-form';
 import { Spinner } from '@/components/ui/spinner';
 import { useState } from 'react';
+import useProfileForm from '../hooks/useProfileForm';
 
 export default function ProfileForm({ profile }: { profile: Profile }) {
   const [resetKey, setResetKey] = useState(0);
-  const { control, save, cancel, isPending, errors } = useProfile(profile);
+  const { control, save, cancel, isPending } = useProfileForm(profile);
   const handleCancel = () => {
     cancel(); // form.reset()
     setResetKey((k) => k + 1);
   };
   return (
-    <form className="grid gap-2" onSubmit={save}>
+    <form className="grid gap-3" onSubmit={save}>
       <Controller
         control={control}
         name="profile_picture"
@@ -30,9 +30,7 @@ export default function ProfileForm({ profile }: { profile: Profile }) {
               variant="avatar"
               name={field.name}
               onChange={field.onChange}
-              defaultValue={
-                typeof field.value === 'string' ? field.value : undefined
-              }
+              defaultValue={profile.profile_picture ?? undefined}
               disabled={isPending}
             />
             {fieldState.invalid && (
@@ -96,7 +94,7 @@ export default function ProfileForm({ profile }: { profile: Profile }) {
         )}
       />
 
-      <div className="flex gap-2 mt-2 justify-end">
+      <div className="sticky bottom-0 -mx-4 flex justify-end items-center gap-2 border-t px-4 pt-3">
         <Button
           type="button"
           variant="destructive"

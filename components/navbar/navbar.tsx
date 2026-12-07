@@ -4,7 +4,6 @@ import useNavbar from './useNavbar';
 import SkeletonNav from './components/skeleton-nav';
 import MobileNav from './components/mobile-nav';
 import DesktopNav from './components/dekstop-nav';
-import Image from 'next/image';
 
 export default function Navbar() {
   const { profile, isAuthenticated, isLoading } = useNavbar();
@@ -12,23 +11,24 @@ export default function Navbar() {
   if (isLoading) return <SkeletonNav />;
 
   return (
-    <header className="sticky  top-0 z-50 bg-white pt-2">
-      <div className="container mx-auto flex h-12 items-center justify-between px-6">
+    <header className="sticky top-0 z-50 bg-white shadow-sm m-4 rounded-2xl py-2">
+      <div className="container mx-auto flex items-center justify-between px-6">
         <Link href="/">
-          <Image
-            src="/images/new-logo.jpg"
-            alt="logo"
-            width={150}
-            height={80}
-          />
+          <p className="text-lg font-semibold text-teal-500">
+            SMATER
+            <span className="font-serif font-medium text-black">-l𝓲brary.</span>
+          </p>
         </Link>
 
         {/* Desktop */}
+
         <DesktopNav profile={profile} isAuthenticated={isAuthenticated} />
 
         {/* Mobile */}
         <div className="flex items-center gap-2 md:hidden">
-          <MobileNav profile={profile} isAuthenticated={isAuthenticated} />
+          {profile && (
+            <MobileNav profile={profile} isAuthenticated={isAuthenticated} />
+          )}
         </div>
       </div>
     </header>

@@ -15,7 +15,6 @@ export default function ChangePassForm() {
     handleSubmit,
     isPending,
     onSubmit,
-    errors,
     reset,
   } = useChangePassword();
   return (
@@ -121,7 +120,7 @@ export default function ChangePassForm() {
             )}
           </Field>
         )}
-      ></Controller>
+      />
 
       <div className="flex items justify-end mt-4 gap-2">
         <Button

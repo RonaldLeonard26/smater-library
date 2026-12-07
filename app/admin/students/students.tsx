@@ -29,7 +29,7 @@ export default function Students() {
   const [studentToDelete, setStudentToDelete] = useState<Student | null>(null);
   const resetPage = () => setPagination((p) => ({ ...p, pageIndex: 0 }));
   return (
-    <div className="flex h-full min-h-0 pl-1 flex-col gap-4 overflow-hidden">
+    <div className="flex h-full min-h-0 flex-col space-y-4">
       <Tabs
         value={status}
         onValueChange={(v) => {
@@ -49,24 +49,29 @@ export default function Students() {
           <TabsTrigger value="REJECTED">Ditolak</TabsTrigger>
         </TabsList>
       </Tabs>
-      <TableToolbar
-        globalFilter={globalFilter}
-        setGlobalFilter={setGlobalFilter}
-      />
-      {isLoading ? (
-        <SkeletonTable />
-      ) : (
-        <DataTable
-          data={students || []}
-          columns={columns(setStudentToDelete)}
+      <div className="shrink-0">
+        <TableToolbar
           globalFilter={globalFilter}
           setGlobalFilter={setGlobalFilter}
-          pagination={pagination}
-          setPagination={setPagination}
-          pageCount={Math.ceil(total / pagination.pageSize)}
-          containerClassName="max-h-[74vh]"
         />
-      )}
+      </div>
+      {/* table */}
+      <div className="min-h-0 flex-1">
+        {isLoading ? (
+          <SkeletonTable />
+        ) : (
+          <DataTable
+            data={students || []}
+            columns={columns(setStudentToDelete)}
+            globalFilter={globalFilter}
+            setGlobalFilter={setGlobalFilter}
+            pagination={pagination}
+            setPagination={setPagination}
+            pageCount={Math.ceil(total / pagination.pageSize)}
+            containerClassName="h-full"
+          />
+        )}
+      </div>
     </div>
   );
 }

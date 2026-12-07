@@ -1,9 +1,9 @@
-import { ShelfBook } from '@/services/home.service';
 import { BookOpen } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from '../ui/badge';
 import { cn } from '@/lib/utils';
+import { ShelfBook } from '@/types/home';
 
 export default function BookCard({
   book,
@@ -18,16 +18,16 @@ export default function BookCard({
   return (
     <Link
       href={`/books/${book.id}`}
-      className="group flex h-full flex-col gap-3 rounded-2xl border border-slate-200/70 bg-white p-2 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+      className="group flex h-full flex-col gap-2 rounded-2xl border border-slate-200/70 bg-white p-2 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
     >
-      <div className="relative aspect-3/4 w-full overflow-hidden rounded-lg bg-slate-100">
+      <div className="relative aspect-3/4 w-full overflow-hidden rounded-xl bg-slate-100">
         {book.coverUrl ? (
           <Image
             src={book.coverUrl}
             alt={`Cover ${book.title}`}
             fill
             sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 45vw"
-            className="object-cover transition-transform group-hover:scale-105"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-slate-300">
@@ -51,7 +51,7 @@ export default function BookCard({
         </span>
       </div>
 
-      <div className="min-w-0 flex-1 space-y-1">
+      <div className="min-w-0 flex-1 space-y-1 p-2">
         <Badge
           variant="outline"
           className="max-w-full truncate py-0 text-[10px]"

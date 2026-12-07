@@ -28,31 +28,36 @@ export default function History() {
   });
 
   return (
-    <div className="h-full flex flex-col gap-4 overflow-hidden">
-      <TableToolbar
-        globalFilter={globalFilter}
-        setGlobalFilter={setGlobalFilter}
-        childrenPosition="left"
-      >
-        <HistoryFilter value={filters} onChange={setFilters} />
-      </TableToolbar>
-      {isLoading ? (
-        <SkeletonTable />
-      ) : (
-        <DataTable
-          data={history || []}
-          columns={columns}
+    <div className="flex h-full min-h-0 flex-col gap-4">
+      <div className="shrink-0">
+        <TableToolbar
           globalFilter={globalFilter}
           setGlobalFilter={setGlobalFilter}
-          pagination={pagination}
-          setPagination={setPagination}
-          pageCount={Math.ceil(total / pagination.pageSize)}
-          rowSpanBy="book_id"
-          rowSpanColumns={['book_title']}
-          getRowId={(row) => row.loan_item_id}
-          containerClassName="max-h-[89vh]"
-        />
-      )}
+          childrenPosition="left"
+        >
+          <HistoryFilter value={filters} onChange={setFilters} />
+        </TableToolbar>
+      </div>
+
+      <div className="min-h-0 flex-1">
+        {isLoading ? (
+          <SkeletonTable />
+        ) : (
+          <DataTable
+            data={history || []}
+            columns={columns}
+            globalFilter={globalFilter}
+            setGlobalFilter={setGlobalFilter}
+            pagination={pagination}
+            setPagination={setPagination}
+            pageCount={Math.ceil(total / pagination.pageSize)}
+            rowSpanBy="book_id"
+            rowSpanColumns={['book_title']}
+            getRowId={(row) => row.loan_item_id}
+            containerClassName="h-full"
+          />
+        )}
+      </div>
     </div>
   );
 }
