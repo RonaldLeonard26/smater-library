@@ -52,6 +52,7 @@ export default function useProfileForm(profile: Profile) {
     onSuccess: () => {
       toast.success('Profile berhasil diperbarui');
       queryClient.invalidateQueries({ queryKey: ['my-profile'] });
+      queryClient.invalidateQueries({ queryKey: ['nav-profile'] });
     },
     onError: (e) => toast.error(e.message),
   });

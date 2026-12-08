@@ -1,3 +1,4 @@
+import { NavProfile } from '@/components/navbar/useNavbar';
 import { ChangePasswordValues } from '@/components/schemas/validation';
 import { supabase } from '@/lib/supabase/client';
 
@@ -18,6 +19,16 @@ export const authServices = {
     if (error) throw new Error(error.message || 'Pengguna tidak ditemukan');
 
     return { ...data, email: user.email ?? '' };
+  },
+
+  async getNavProfile(userId: string): Promise<NavProfile | null> {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('id, full_name, role, status, profile_picture')
+      .eq('id', userId)
+      .maybeSingle();
+    if (error) throw new Error(error.message);
+    return data as NavProfile | null;
   },
 
   async updateName(userId: string, full_name: string, position: string) {

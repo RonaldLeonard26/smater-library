@@ -1,8 +1,8 @@
 // components/common/footer.tsx  (server component, tanpa 'use client')
 import Link from 'next/link';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
-import { navLinks } from '../navbar/nav.constants/nav-link';
 import { LIBRARY_INFO as info } from '../common/library-info';
+import { MAIN_NAV } from '../navbar/nav-config';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -25,7 +25,7 @@ export default function Footer() {
         <div className="space-y-3">
           <h3 className="text-sm font-semibold text-slate-800">Tautan</h3>
           <ul className="space-y-2 text-sm">
-            {navLinks.map((l) => (
+            {MAIN_NAV.map((l) => (
               <li key={l.title}>
                 <Link
                   href={l.href}
