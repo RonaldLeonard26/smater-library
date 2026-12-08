@@ -2,7 +2,6 @@ import AboutSection from '@/components/home/about-section';
 import BookShelf from '@/components/home/book-shelf';
 import Hero from '@/components/home/hero';
 import ScrollToHash from '@/components/home/scroll-to-hash';
-import Navbar from '@/components/navbar/navbar';
 import { aboutServices, homeServices } from '@/services/home.service';
 
 export const revalidate = 300;
@@ -15,8 +14,7 @@ export default async function Home() {
     aboutServices.getRank('get_top_visitors'),
   ]);
   return (
-    <main>
-      <Navbar />
+    <>
       <ScrollToHash />
       <Hero />
       <BookShelf
@@ -36,6 +34,6 @@ export default async function Home() {
         showRank
       />
       <AboutSection staff={staff} borrowers={borrowers} visitors={visitors} />
-    </main>
+    </>
   );
 }
