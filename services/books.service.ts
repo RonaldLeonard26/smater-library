@@ -1,9 +1,6 @@
-import {
-  BooksFormOutput,
-  EditBookFormOutput,
-} from '@/app/admin/books/components/validation';
+import { BooksFormOutput } from '@/app/admin/books/components/validation';
 import { supabase } from '@/lib/supabase/client';
-import { BookColumn, CatalogBook, CatalogBookParams } from '@/types/books';
+import { BookColumn } from '@/types/books';
 
 export const booksServices = {
   //1.upload cover
@@ -168,60 +165,5 @@ export const booksServices = {
     }));
 
     return { data: normalizedData, total: count ?? 0 };
-  },
-
-  async getCatalogBooks({
-    page,
-    limit,
-    search = '',
-    categories = [],
-  }: CatalogBookParams) {
-    const from = page * limit;
-    const to = from + limit - 1;
-
-    let query = supabase.from('books').select(
-      `id,
-    title,
-    authors,
-    cover_url,
-    categories (
-      id,
-      name
-    ),
-    book_copies (
-      status
-    )`,
-      { count: 'exact' },
-    );
-
-    if (search) {
-      query = query.or(`title.ilike.%${search}%,author.ilike.%${search}%`);
-    }
-
-    if (categories.length > 0) {
-      query = query.in('category_id', categories);
-    }
-
-    const { data, error, count } = await query
-      .range(from, to)
-      .order('id', { ascending: false });
-
-    if (error) throw new Error(error.message);
-
-    const normalized: CatalogBook[] =
-      data?.map((book) => ({
-        id: book.id,
-        title: book.title,
-        authors: book.authors,
-        cover_url: book.cover_url,
-        categories: Array.isArray(book.categories)
-          ? book.categories[0]
-          : book.categories,
-        availableCopies:
-          book.book_copies?.filter((copy) => copy.status === 'AVAILABLE')
-            .length ?? 0,
-      })) ?? [];
-
-    return { data: normalized, total: count ?? 0 };
   },
 };

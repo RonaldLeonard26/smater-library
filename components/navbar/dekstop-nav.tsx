@@ -46,7 +46,7 @@ export default function DekstopNav({
             className={cn(
               'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
               isActivePath(pathname, item.href)
-                ? 'bg-primary text-white'
+                ? 'bg-accent text-primary'
                 : 'text-slate-600 hover:bg-slate-100',
             )}
           >
