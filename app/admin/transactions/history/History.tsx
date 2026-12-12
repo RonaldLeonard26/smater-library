@@ -7,7 +7,9 @@ import DataTable from '@/components/data-table/date-table';
 import { SkeletonTable } from '@/components/skeleton/skeleton-table';
 import { columns } from './components/columns';
 import TableToolbar from '@/components/data-table/table-toolbar';
-import HistoryFilter, { HistoryFilterValue } from './components/history-filter';
+import HistoryFilter, {
+  HistoryFilterValue,
+} from '../../../../components/shared/history-filter';
 
 export default function History() {
   const [globalFilter, setGlobalFilter] = useState('');

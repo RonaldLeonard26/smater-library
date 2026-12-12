@@ -43,6 +43,7 @@ export default function Categories() {
           <AddCategoryModal />
         </TableToolbar>
       </div>
+
       {/*---------table------------- */}
       <div className="min-h-0 flex-1">
         {isLoading ? (

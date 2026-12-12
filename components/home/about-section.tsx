@@ -36,8 +36,8 @@ export default function AboutSection({
             {/* ganti dengan deskripsi dari sekolah */}
             Perpustakaan SMAK Frateran Maumere menyediakan buku pelajaran,
             bacaan sastra, dan referensi untuk menunjang belajar siswa. Siswa
-            dapat menelusuri katalog, memantau peminjaman, dan menyimpan buku
-            incaran secara daring.
+            dapat menelusuri koleksi buku, memantau peminjaman, dan menyimpan
+            buku favorit secara daring.
           </p>
 
           {staff.length > 0 && (
@@ -52,7 +52,7 @@ export default function AboutSection({
         {showRanks && (
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             <RankCard
-              title="Pembaca Teraktif"
+              title="Peminjam Teraktif"
               unit="buku"
               icon={BookOpenCheck}
               items={borrowers}

@@ -19,16 +19,6 @@ export default function Hero() {
             Telusuri koleksi buku perpustakaan, pantau peminjamanmu, dan simpan
             buku incaran dalam satu tempat.
           </p>
-          <div className="flex flex-wrap gap-4 pt-2">
-            <Button
-              asChild
-              size="lg"
-              className="rounded-full bg-primary px-8 text-white hover:bg-primary/90"
-            >
-              <Link href="/books">Jelajahi Katalog</Link>
-            </Button>
-            <HeroActions />
-          </div>
         </div>
 
         <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl border-2 border-slate-50 shadow-lg">

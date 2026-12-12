@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/dialog';
 import { useState } from 'react';
 import AddCategoryForm from '../form/add-categories-form';
+import { Plus } from 'lucide-react';
 
 export default function AddCategoryModal() {
   const [open, setOpen] = useState(false);
@@ -16,7 +17,7 @@ export default function AddCategoryModal() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline" className="bg-teal-600 text-white">
-          Tambah Data
+          <Plus /> Tambah Data
         </Button>
       </DialogTrigger>
 

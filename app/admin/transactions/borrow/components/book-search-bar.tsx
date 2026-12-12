@@ -22,7 +22,7 @@ export default function BookSearchBar({
       <div className="flex-1">
         <InputWithIcon
           leftIcon={<Barcode className="h-4 w-4 text-slate-400" />}
-          placeholder="Masukan atau scan kode barcode..."
+          placeholder="Masukan judul buku atau scan kode barcode..."
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}

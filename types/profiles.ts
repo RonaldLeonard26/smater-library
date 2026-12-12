@@ -1,3 +1,5 @@
+import { RegistrationStatus } from './student';
+
 export type UserRole = 'ADMIN' | 'STUDENT';
 
 export interface Profile {
@@ -10,5 +12,5 @@ export interface Profile {
   profile_picture: string | null;
   role: UserRole;
   show_on_public_page: boolean;
-  status: string;
+  status: RegistrationStatus;
 }

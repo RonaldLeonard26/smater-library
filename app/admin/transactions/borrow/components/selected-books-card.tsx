@@ -145,7 +145,7 @@ export default function SelectedBookCard({
         ) : (
           <div className="flex flex-col gap-1.5">
             <p className="text-xs font-medium  text-muted-foreground">
-              Sisa kuota :{' '}
+              Sisa kuota peminjaman :{' '}
               <span className="text-destructive">{remainingQuota} buku!</span>
             </p>
             <div className="flex items-center gap-2">

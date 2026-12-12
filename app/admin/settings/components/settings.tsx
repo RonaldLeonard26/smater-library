@@ -2,7 +2,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { LockKeyhole, User } from 'lucide-react';
 import ProfileCard from './profile-card';
-import PasswordCard from './password-card';
+import PasswordCard from '../../../../components/shared/password-card';
 import PublicVisibilityToogle from '@/components/common/public-visibility';
 import useMyProfile from '../hooks/useMyProfile';
 import SkeletonProfile from '@/components/skeleton/skeleton-profile';

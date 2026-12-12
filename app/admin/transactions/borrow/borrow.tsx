@@ -36,7 +36,7 @@ export default function Borrow() {
   const handleSubmitReturn = async (data: ReturnLoanPayload) => {
     if (!data) return;
     try {
-      mutateReturnLoan;
+      const result = await mutateReturnLoan(data);
       await refreshStudent();
       handleCloseReturnModal();
     } catch (error) {}

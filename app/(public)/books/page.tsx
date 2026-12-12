@@ -12,7 +12,7 @@ import { CatalogWishlistProvider } from './components/catalog-wishlist';
 import CatalogCard from './components/catalog-card';
 import CatalogPagination from './components/catalog-pagination';
 
-export const metadata = { title: 'Katalog Buku' };
+export const metadata = { title: 'Koleksi Buku' };
 
 export default async function BooksPage({
   searchParams,

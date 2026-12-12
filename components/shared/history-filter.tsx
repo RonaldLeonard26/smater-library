@@ -1,29 +1,23 @@
-import { Checkbox } from '@/components/ui/checkbox';
 import { cn } from '@/lib/utils';
 import { LoanHistoryStatus } from '@/types/history';
+import { Switch } from '../ui/switch';
 
 export interface HistoryFilterValue {
   statuses: LoanHistoryStatus[];
   isOverdue: boolean;
 }
 
-interface HistoryFilterProps {
+export interface HistoryFilterProps {
   value: HistoryFilterValue;
   onChange: (value: HistoryFilterValue) => void;
 }
 
-const statusOptions: {
+export const statusOptions: {
   value: LoanHistoryStatus;
   label: string;
 }[] = [
-  {
-    value: 'BORROWED',
-    label: 'Dipinjam',
-  },
-  {
-    value: 'RETURNED',
-    label: 'Dikembalikan',
-  },
+  { value: 'BORROWED', label: 'Dipinjam' },
+  { value: 'RETURNED', label: 'Dikembalikan' },
 ];
 
 export default function HistoryFilter({ value, onChange }: HistoryFilterProps) {
@@ -39,7 +33,7 @@ export default function HistoryFilter({ value, onChange }: HistoryFilterProps) {
     onChange({ ...value, isOverdue: checked });
   };
   return (
-    <div className="flex w-fit shrink-0 items-center gap-6">
+    <div className="flex w-fit shrink-0 items-center gap-4 ">
       {statusOptions.map((option) => {
         const checked = value.statuses.includes(option.value);
 
@@ -52,7 +46,7 @@ export default function HistoryFilter({ value, onChange }: HistoryFilterProps) {
               'select-none',
             )}
           >
-            <Checkbox
+            <Switch
               id={`history-status-${option.value}`}
               checked={checked}
               onCheckedChange={(checked) =>
@@ -68,7 +62,7 @@ export default function HistoryFilter({ value, onChange }: HistoryFilterProps) {
         htmlFor="history-overdue"
         className="flex cursor-pointer items-center gap-2 text-sm font-medium select-none"
       >
-        <Checkbox
+        <Switch
           id="history-overdue"
           checked={value.isOverdue}
           onCheckedChange={(checked) => handleOverdueChange(checked === true)}

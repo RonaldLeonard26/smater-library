@@ -11,7 +11,7 @@ export default function Navbar() {
   return (
     <>
       {/* HP: bar atas hanya logo */}
-      <div className="px-5 pb-1 pt-4 md:hidden">
+      <div className="px-5 pb-1 pt-2 md:hidden">
         <Link href="/" className="text-lg font-semibold text-teal-500">
           SMATER
           <span className="font-serif font-medium text-black">-l𝓲brary.</span>

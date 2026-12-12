@@ -1,7 +1,7 @@
 import InputWithIcon from '@/components/common/input-with-icon';
 import { Button } from '@/components/ui/button';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
-import { IdCard, User } from 'lucide-react';
+import { IdCard } from 'lucide-react';
 import useUpdateStudent from '../../hooks/useUpdateStudent';
 import { Student } from '@/types/student';
 import { Controller } from 'react-hook-form';

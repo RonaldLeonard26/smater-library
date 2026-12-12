@@ -22,11 +22,8 @@ export default function Attendance() {
     <div className="mx-auto grid max-w-3xl gap-4 p-2">
       <Card className="border-slate-200/80 shadow-sm">
         <CardHeader>
-          <CardTitle className="text-base">Absensi Pengunjung</CardTitle>
-          <p className="text-xs text-muted-foreground">
-            Ketik NISN siswa lalu tekan Enter. Satu siswa dihitung sekali per
-            hari.
-          </p>
+          <CardTitle className="text-base">Daftar Pengunjung</CardTitle>
+          <p className="text-xs text-muted-foreground">Masukan NISN siswa</p>
         </CardHeader>
         <CardContent className="grid gap-3">
           <form
@@ -52,7 +49,7 @@ export default function Attendance() {
               className="h-12 px-6"
               disabled={isRecording || nisn.length !== 10}
             >
-              {isRecording ? <Spinner className="size-5" /> : 'Catat'}
+              {isRecording ? <Spinner className="size-5" /> : 'Masuk'}
             </Button>
           </form>
 

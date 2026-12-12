@@ -75,9 +75,18 @@ export default function CategoryRow({
         )}
       />
 
-      {/* Jenis */}
-      <div className="grid  space-y-4">
-        <FieldLabel>Jenis (opsional)</FieldLabel>
+      <div className="space-y-4">
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          disabled={disabled}
+          onClick={() => typesArray.append({ name: '', code: '' })}
+          className="text-xs text-primary hover:bg-primary/10 flex items-center gap-1 h-8 px-2"
+        >
+          <Plus size={14} /> Tambah jenis kategori (opsional)
+        </Button>
+        {/* Jenis */}
         {typesArray.fields.map((t, ti) => (
           <Controller
             key={t.id}
@@ -85,11 +94,12 @@ export default function CategoryRow({
             name={`categories.${index}.types.${ti}.name`}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
+                <FieldLabel>Jenis </FieldLabel>
                 <div className="flex gap-2">
                   <Input
                     {...field}
                     value={field.value ?? ''}
-                    placeholder="Contoh: IPA"
+                    placeholder="Contoh: Matematika"
                     aria-invalid={fieldState.invalid}
                     disabled={disabled}
                     autoComplete="off"
@@ -118,7 +128,6 @@ export default function CategoryRow({
 
         {/* kode jenis */}
         <div className="space-y-2">
-          <FieldLabel>Kode Jenis</FieldLabel>
           {typesArray.fields.map((t, ti) => (
             <Controller
               key={t.id}
@@ -126,11 +135,12 @@ export default function CategoryRow({
               name={`categories.${index}.types.${ti}.code`}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel>Kode Jenis</FieldLabel>
                   <div className="flex gap-2">
                     <Input
                       {...field}
                       value={field.value ?? ''}
-                      placeholder="Contoh: IPA"
+                      placeholder="Contoh: MTK. maks 6 karakter"
                       aria-invalid={fieldState.invalid}
                       disabled={disabled}
                       autoComplete="off"
@@ -147,17 +157,6 @@ export default function CategoryRow({
             />
           ))}
         </div>
-
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          disabled={disabled}
-          onClick={() => typesArray.append({ name: '', code: '' })}
-          className="bg-accent hover:bg-primary hover:text-white"
-        >
-          <Plus size={14} /> Tambah jenis
-        </Button>
       </div>
 
       {/* Durasi */}

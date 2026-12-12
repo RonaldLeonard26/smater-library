@@ -56,7 +56,7 @@ export default function EditCategoryForm({
   }
 
   return (
-    <div className=" max-h-[60vh] overflow-y-auto scrollbar-thin pr-2">
+    <div className=" max-h-[60vh] overflow-y-auto scrollbar-thin p-2">
       <form onSubmit={handleUpdate}>
         <div className="grid space-y-4">
           {/* Nama */}

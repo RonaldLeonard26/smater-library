@@ -18,7 +18,7 @@ export type NavItem = {
 
 export const MAIN_NAV: NavItem[] = [
   { title: 'Beranda', href: '/', icon: Home },
-  { title: 'Katalog', href: '/books', icon: BookOpen },
+  { title: 'Koleksi', href: '/books', icon: BookOpen },
   { title: 'Tentang', href: '/#tentang', icon: Info },
 ];
 
@@ -31,7 +31,7 @@ export function getAccountItem(
     return { title: 'Status', href: '/auth/status', icon: Clock };
   if (profile.role === 'ADMIN')
     return { title: 'Admin', href: '/admin/dashboard', icon: LayoutDashboard };
-  return { title: 'Akun', href: '/student/profile', icon: User }; // sesuaikan route akun siswa
+  return { title: 'Akun', href: '/student', icon: User }; // sesuaikan route akun siswa
 }
 
 export const isActivePath = (pathname: string, href: string) =>

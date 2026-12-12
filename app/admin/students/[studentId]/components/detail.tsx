@@ -2,7 +2,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { Student } from '@/types/student';
 import ProfileStudent from './profile';
 import { History, User } from 'lucide-react';
-import StudentHistory from './student-history';
+import StudentHistory from '../../../../../components/shared/student-history';
 import ReviewBanner from '../../components/review-banner';
 import PublicVisibilityToogle from '@/components/common/public-visibility';
 

@@ -12,7 +12,8 @@ export default function useGetHistory({
   limit,
 }: StudentHistoryParams) {
   const normalizedStatuses = [...statuses].sort();
-  const debounceSearch = useDebounce(search, 300);
+  const debounceSearch = useDebounce(search, 400);
+
   const query = useQuery({
     queryKey: [
       'student-loan-history',
@@ -26,7 +27,7 @@ export default function useGetHistory({
     queryFn: () =>
       studentServices.getStudentHistory({
         studentId,
-        search,
+        search: debounceSearch,
         statuses: normalizedStatuses,
         isOverdue,
         page,
@@ -35,6 +36,7 @@ export default function useGetHistory({
     enabled: !!studentId,
     placeholderData: keepPreviousData,
   });
+
   return {
     history: query.data?.items ?? [],
     total: query.data?.total ?? 0,
