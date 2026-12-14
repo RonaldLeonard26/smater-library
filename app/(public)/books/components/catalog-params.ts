@@ -4,6 +4,7 @@ const SORTS: CatalogSort[] = ['newest', 'title', 'popular'];
 
 const first = (v: string | string[] | undefined) =>
   Array.isArray(v) ? v[0] : v;
+
 const toInt = (v?: string) => {
   const n = Number.parseInt(v ?? '', 10);
   return Number.isInteger(n) && n > 0 ? n : null;
@@ -14,6 +15,7 @@ export function parseCatalogParams(
 ): CatalogParams {
   const cat = toInt(first(raw.cat));
   const sort = first(raw.sort) as CatalogSort;
+
   return {
     q: (first(raw.q) ?? '').trim().slice(0, 100),
     cat,

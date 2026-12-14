@@ -47,6 +47,8 @@ export default function Footer() {
                   <Link
                     href={item.href}
                     className="text-slate-500 flex items-center gap-1.5 transition-colors hover:text-primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     {item.icon} <span className="truncate">{item.info}</span>
                   </Link>

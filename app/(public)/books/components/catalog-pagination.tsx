@@ -8,11 +8,14 @@ function pageWindow(page: number, total: number): (number | '…')[] {
   const nums = [...new Set([1, total, page - 1, page, page + 1])]
     .filter((n) => n >= 1 && n <= total)
     .sort((a, b) => a - b);
+
   const out: (number | '…')[] = [];
+
   nums.forEach((n, i) => {
     if (i > 0 && n - nums[i - 1] > 1) out.push('…');
     out.push(n);
   });
+
   return out;
 }
 const base =

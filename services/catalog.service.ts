@@ -7,7 +7,7 @@ import {
   Row,
 } from '@/types/catalog';
 
-export const PAGE_SIZE = 15;
+export const PAGE_SIZE = 10;
 export const catalogServices = {
   async search(p: CatalogParams): Promise<CatalogResult> {
     const { data, error } = await supabasePublic.rpc('search_catalog', {

@@ -8,9 +8,9 @@ import {
   parseCatalogParams,
 } from '@/app/(public)/books/components/catalog-params';
 import CatalogFilters from './components/catalog-filters';
-import { CatalogWishlistProvider } from './components/catalog-wishlist';
 import CatalogCard from './components/catalog-card';
 import CatalogPagination from './components/catalog-pagination';
+import WishlistProvider from './context/WishlistProvider';
 
 export const metadata = { title: 'Koleksi Buku' };
 
@@ -37,9 +37,9 @@ export default async function BooksPage({
   return (
     <section className="bg-linear-to-b from-teal-50 via-white to-white pb-14">
       <div className="container mx-auto space-y-6 px-6">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold text-slate-800 sm:text-3xl">
-            Katalog Buku
+        <div className="space-y-1 pt-4">
+          <h1 className="text-2xl font-semibold  text-slate-800 ">
+            Koleksi Buku
           </h1>
           <p className="text-sm text-slate-500">
             Cari buku perpustakaan dan simpan buku favorit di wishlist.
@@ -63,8 +63,8 @@ export default async function BooksPage({
                 : 'Belum ada buku di katalog.'}
             </p>
             {hasFilter && (
-              <Button asChild variant="outline" size="sm">
-                <Link href="/books">Reset filter</Link>
+              <Button asChild variant="destructive" size="sm">
+                <Link href="/books"> Reset</Link>
               </Button>
             )}
           </div>
@@ -73,13 +73,13 @@ export default async function BooksPage({
             <p className="text-sm text-slate-500">
               {result.total} buku ditemukan
             </p>
-            <CatalogWishlistProvider>
+            <WishlistProvider>
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
                 {result.items.map((b) => (
                   <CatalogCard key={b.id} book={b} />
                 ))}
               </div>
-            </CatalogWishlistProvider>
+            </WishlistProvider>
             <CatalogPagination current={params} totalPages={totalPages} />
           </>
         )}

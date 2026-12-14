@@ -7,21 +7,22 @@ export default function useSession() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const initialize = async () => {
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
+    // const initialize = async () => {
+    //   const {
+    //     data: { session },
+    //   } = await supabase.auth.getSession();
 
-      setSession(session);
-      setLoading(false);
-    };
+    //   setSession(session);
+    //   setLoading(false);
+    // };
 
-    initialize();
+    // initialize();
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
+      setLoading(false);
     });
 
     return () => subscription.unsubscribe();

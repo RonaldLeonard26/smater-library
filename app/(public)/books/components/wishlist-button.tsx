@@ -4,11 +4,11 @@ import { useRouter } from 'next/navigation';
 import { Heart } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
-import { useCatalogWishlist } from './catalog-wishlist';
+import { useWishlist } from '../context/WishlistProvider';
 
 export default function WishlistButton({ bookId }: { bookId: string }) {
   const router = useRouter();
-  const { mode, ids, toggle, busy } = useCatalogWishlist();
+  const { mode, ids, toggle, busy } = useWishlist();
 
   if (mode === 'hidden') return null; // admin tidak memakai wishlist
 
@@ -17,7 +17,7 @@ export default function WishlistButton({ bookId }: { bookId: string }) {
 
   const onClick = () => {
     if (mode === 'guest') {
-      toast('Masuk dulu untuk menyimpan wishlist', {
+      toast('Silahkan login terlebih dahulu', {
         action: { label: 'Masuk', onClick: () => router.push('/auth') },
       });
       return;
