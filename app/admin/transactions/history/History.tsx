@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import useGetHistory from './hooks/useGetHistory';
 import { LIMIT_DEFAULT, PAGE_DEFAULT } from '@/constants/list.constants';
 import DataTable from '@/components/data-table/date-table';
 import { SkeletonTable } from '@/components/skeleton/skeleton-table';
@@ -10,6 +9,7 @@ import TableToolbar from '@/components/data-table/table-toolbar';
 import HistoryFilter, {
   HistoryFilterValue,
 } from '../../../../components/shared/history-filter';
+import useGetBookCopyHistory from './hooks/useGetBookCopyHistory';
 
 export default function History() {
   const [globalFilter, setGlobalFilter] = useState('');
@@ -21,7 +21,7 @@ export default function History() {
     statuses: [],
     isOverdue: false,
   });
-  const { history, total, isLoading } = useGetHistory({
+  const { history, total, isLoading } = useGetBookCopyHistory({
     search: globalFilter,
     page: pagination.pageIndex + 1,
     limit: pagination.pageSize,

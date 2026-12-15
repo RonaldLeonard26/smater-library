@@ -56,7 +56,7 @@ export default function WishlistTab() {
   return (
     <div className="space-y-3">
       <p className="text-sm text-slate-500">{books.length} buku di wishlist</p>
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {books.map((b) => {
           const out = b.availableCopies === 0;
           return (
@@ -70,7 +70,7 @@ export default function WishlistTab() {
                     src={b.coverUrl}
                     alt={`Cover ${b.title}`}
                     fill
-                    sizes="(min-width: 1024px) 22vw, 45vw"
+                    sizes="(min-width: 1020px) 22vw, 45vw"
                     className="object-cover"
                   />
                 ) : (

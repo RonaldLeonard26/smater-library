@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: '/images/logo.png',
+        url: '/images/design.svg',
         type: 'image/x-icon',
       },
     ],

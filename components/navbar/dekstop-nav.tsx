@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { LogOut } from 'lucide-react';
+import Image from 'next/image';
 
 interface DekstopNavProps {
   profile: NavProfile | null;
@@ -34,7 +35,17 @@ export default function DekstopNav({
   return (
     <header className="pointer-events-none sticky top-3 z-50 hidden justify-center px-4 md:flex">
       <nav className="pointer-events-auto flex items-center gap-1 rounded-full border border-slate-200/70 bg-white/80 p-1.5 shadow-lg shadow-black/5 backdrop-blur-md">
-        <Link href="/" className="px-4 text-base font-semibold text-teal-500">
+        <Link
+          href="/"
+          className="px-4 text-base flex gap-1.5 items-center font-semibold text-primary"
+        >
+          <Image
+            src={'/images/design.svg'}
+            alt="logo"
+            width={40}
+            height={40}
+            className="object-cover"
+          />
           SMATER
           <span className="font-serif font-medium text-black">-l𝓲brary.</span>
         </Link>

@@ -15,6 +15,7 @@ import {
 } from '../ui/collapsible';
 import useLogOut from '../hooks/useLogout';
 import { SIDEBAR_ADMIN } from './sidebar-item';
+import Image from 'next/image';
 
 interface SidebarProps {
   open: boolean;
@@ -30,16 +31,24 @@ export default function Sidebard({ setOpen }: SidebarProps) {
 
   return (
     <div className="flex h-screen flex-col justify-between p-3">
-      <div className="flex flex-col gap-4">
-        <Link href="/">
-          <p className="text-lg font-semibold text-teal-500">
-            SMATER
-            <span className="font-serif font-medium text-black">-l𝓲brary.</span>
-          </p>
+      <div className="flex flex-col gap-6">
+        <Link
+          href="/"
+          className="text-base flex gap-1 items-center font-semibold text-primary"
+        >
+          <Image
+            src={'/images/design.svg'}
+            alt="logo"
+            width={40}
+            height={40}
+            className="object-cover"
+          />
+          SMATER
+          <span className="font-serif font-medium text-black">-l𝓲brary.</span>
         </Link>
         <Separator className="md:hidden" />
 
-        <div className="space-y-2">
+        <div className="space-y-3">
           {SIDEBAR_ADMIN.map((item) => {
             const Icon = item.icon;
 

@@ -126,7 +126,15 @@ export default function StudentHistoryCards({
                   >
                     {late ? `${it.days_overdue} hari` : '-'}
                   </Stat>
-                  <Stat label="Denda">{formatCurrency(it.fine_amount)}</Stat>
+                  {it.returned_at && (
+                    <Stat label="Denda">{it.fine_amount}</Stat>
+                  )}
+                  {it.estimated_fine > 0 && (
+                    <Stat label="Denda">
+                      {formatCurrency(it.estimated_fine)}
+                      <p className="text-xs text-destructive">Estimasi</p>
+                    </Stat>
+                  )}
                 </div>
               </div>
             </AccordionTrigger>

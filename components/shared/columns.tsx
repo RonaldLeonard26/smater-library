@@ -131,13 +131,26 @@ export const columns: ColumnDef<StudentHistoryItem>[] = [
       );
     },
   },
+
   {
     accessorKey: 'fine_amount',
     header: () => <p className="whitespace-nowrap font-semibold">Denda</p>,
-    cell: ({ row }) => (
-      <p className="whitespace-nowrap text-sm font-medium">
-        {formatCurrency(row.original.fine_amount)}
-      </p>
-    ),
+    cell: ({ row }) => {
+      const { returned_at, fine_amount, estimated_fine } = row.original;
+      if (returned_at)
+        return (
+          <p className="text-sm font-medium">{formatCurrency(fine_amount)}</p>
+        );
+      return estimated_fine > 0 ? (
+        <p className="text-sm font-medium text-destructive">
+          {formatCurrency(estimated_fine)}
+          <span className="block text-[10px] font-normal text-muted-foreground">
+            estimasi, berjalan
+          </span>
+        </p>
+      ) : (
+        <p className="text-sm text-muted-foreground">-</p>
+      );
+    },
   },
 ];

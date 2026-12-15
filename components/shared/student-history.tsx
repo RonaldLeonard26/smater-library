@@ -1,6 +1,6 @@
 import DataTable from '@/components/data-table/date-table';
 import { columns } from './columns';
-import useGetHistory from '../../app/admin/students/hooks/useGetHistory';
+import useGetHistory from '../../app/admin/students/hooks/useGetStudentHistory';
 import { useState } from 'react';
 import { LIMIT_DEFAULT, PAGE_DEFAULT } from '@/constants/list.constants';
 import HistoryFilter, {

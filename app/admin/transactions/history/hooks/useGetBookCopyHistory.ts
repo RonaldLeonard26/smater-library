@@ -3,7 +3,7 @@ import { historyServices } from '@/services/history.service';
 import { LoanHistoryParams } from '@/types/history';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
-export default function useGetHistory({
+export default function useGetBookCopyHistory({
   search,
   statuses,
   isOverdue,

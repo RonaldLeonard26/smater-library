@@ -41,6 +41,8 @@ export interface StudentHistoryItem {
   status: LoanHistoryStatus;
   days_overdue: number;
   fine_amount: number;
+  fine_per_day: number;
+  estimated_fine: number;
 }
 
 export interface StudentHistorySummary {

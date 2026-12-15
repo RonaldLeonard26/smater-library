@@ -3,7 +3,7 @@ import { studentServices } from '@/services/students.service';
 import { StudentHistoryParams } from '@/types/student';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
-export default function useGetHistory({
+export default function useGetStudentHistory({
   studentId,
   search,
   statuses,
