@@ -18,20 +18,23 @@ export default function StudentRegisterForm() {
   return (
     <form
       onSubmit={handleSubmit(handleStudentRegister)}
-      className="grid grid-cols-2 gap-4  space-y-4 mb-2"
+      className="grid grid-cols-1 gap-2 sm:grid-cols-2"
     >
       <Controller
         control={control}
         name="fullName"
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid} className="relative">
-            <FieldLabel>Nama Lengkap</FieldLabel>
+          <Field data-invalid={fieldState.invalid} className=" sm:col-span-2">
+            <FieldLabel className="text-xs font-medium text-slate-700">
+              Nama Lengkap
+            </FieldLabel>
             <InputWithIcon
               {...field}
               type="text"
               aria-invalid={fieldState.invalid}
-              leftIcon={<User className="h-4 w-4" />}
+              leftIcon={<User className="h-4 w-4 text-slate-400" />}
               placeholder="Masukan nama lengkap"
+              className="text-sm"
             />
             {fieldState.invalid && (
               <FieldError
@@ -48,13 +51,16 @@ export default function StudentRegisterForm() {
         name="nisn"
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>NISN</FieldLabel>
+            <FieldLabel className="text-xs font-medium text-slate-700">
+              NISN
+            </FieldLabel>
             <InputWithIcon
               {...field}
               type="text"
               aria-invalid={fieldState.invalid}
-              leftIcon={<IdCard className="h-4 w-4" />}
+              leftIcon={<IdCard className="h-4 w-4 text-slate-400" />}
               placeholder="Masukan NISN"
+              className="text-sm"
             />
             {fieldState.invalid && (
               <FieldError
@@ -71,13 +77,16 @@ export default function StudentRegisterForm() {
         name="nis"
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>NIS</FieldLabel>
+            <FieldLabel className="text-xs font-medium text-slate-700">
+              NIS
+            </FieldLabel>
             <InputWithIcon
               {...field}
               type="text"
               aria-invalid={fieldState.invalid}
-              leftIcon={<IdCard className="h-4 w-4" />}
+              leftIcon={<IdCard className="h-4 w-4 text-slate-400" />}
               placeholder="Masukan NIS"
+              className="text-sm"
             />
             {fieldState.invalid && (
               <FieldError
@@ -93,14 +102,17 @@ export default function StudentRegisterForm() {
         control={control}
         name="email"
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Email</FieldLabel>
+          <Field data-invalid={fieldState.invalid} className="sm:col-span-2">
+            <FieldLabel className="text-xs font-medium text-slate-700">
+              Email
+            </FieldLabel>
             <InputWithIcon
               {...field}
-              leftIcon={<Mail className="h-4 w-4" />}
+              leftIcon={<Mail className="h-4 w-4 text-slate-400" />}
               type="email"
               aria-invalid={fieldState.invalid}
-              placeholder="Masukkan email aktif"
+              placeholder="contoh@gmail.com"
+              className="text-sm"
             />
             {fieldState.invalid && (
               <FieldError
@@ -117,21 +129,25 @@ export default function StudentRegisterForm() {
         name="password"
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Password</FieldLabel>
+            <FieldLabel className="text-xs font-medium text-slate-700">
+              Password
+            </FieldLabel>
             <InputWithIcon
               {...field}
               type={visiblePassword.password ? 'text' : 'password'}
               aria-invalid={fieldState.invalid}
-              leftIcon={<LockKeyhole className="h-4 w-4" />}
+              placeholder="••••••••"
+              className="text-sm"
+              leftIcon={<LockKeyhole className="h-4 w-4 text-slate-400" />}
               rightIcon={
                 visiblePassword.password ? (
                   <Eye
-                    className="h-4 w-4 cursor-pointer text-muted-foreground"
+                    className="h-4 w-4 cursor-pointer text-slate-400 hover:text-slate-600"
                     onClick={() => handleVisiblePassword('password')}
                   />
                 ) : (
                   <EyeOff
-                    className="h-4 w-4 cursor-pointer text-muted-foreground"
+                    className="h-4 w-4 cursor-pointer text-slate-400 hover:text-slate-600"
                     onClick={() => handleVisiblePassword('password')}
                   />
                 )
@@ -152,21 +168,25 @@ export default function StudentRegisterForm() {
         name="confirmPassword"
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Konfirmasi Password</FieldLabel>
+            <FieldLabel className="text-xs font-medium text-slate-700">
+              Konfirmasi Password
+            </FieldLabel>
             <InputWithIcon
               {...field}
               type={visiblePassword.confirmPassword ? 'text' : 'password'}
-              leftIcon={<LockKeyhole className="h-4 w-4" />}
+              placeholder="••••••••"
+              className="text-sm"
+              leftIcon={<LockKeyhole className="h-4 w-4 text-slate-400" />}
               aria-invalid={fieldState.invalid}
               rightIcon={
                 visiblePassword.confirmPassword ? (
                   <Eye
-                    className="h-4 w-4 cursor-pointer text-muted-foreground"
+                    className="h-4 w-4 cursor-pointer text-slate-400 hover:text-slate-600"
                     onClick={() => handleVisiblePassword('confirmPassword')}
                   />
                 ) : (
                   <EyeOff
-                    className="h-4 w-4 cursor-pointer text-muted-foreground"
+                    className="h-4 w-4 cursor-pointer text-slate-400 hover:text-slate-600"
                     onClick={() => handleVisiblePassword('confirmPassword')}
                   />
                 )
@@ -185,9 +205,13 @@ export default function StudentRegisterForm() {
       <Button
         type="submit"
         disabled={isPendingStudentRegister}
-        className="w-full bg-teal-600 hover:bg-teal-400"
+        className="mt-3 w-full bg-teal-600 text-white hover:bg-teal-700 sm:col-span-2"
       >
-        {isPendingStudentRegister ? <Spinner className="size-6" /> : 'Daftar'}
+        {isPendingStudentRegister ? (
+          <Spinner className="size-5" />
+        ) : (
+          'Daftar Sekarang'
+        )}
       </Button>
     </form>
   );

@@ -13,25 +13,27 @@ export default function AdminLoginForm() {
     handleLogin,
     isPendingAdminLogin,
     control,
-
     handleSubmit,
     visiblePassword,
     handleVisiblePassword,
   } = useAdminLogin();
+
   return (
-    <form onSubmit={handleSubmit(handleLogin)} className="grid space-y-4">
+    <form onSubmit={handleSubmit(handleLogin)} className="grid gap-4">
       <Controller
         control={control}
         name="email"
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Email</FieldLabel>
+          <Field data-invalid={fieldState.invalid} className="space-y-1.5">
+            <FieldLabel className="text-xs font-medium text-slate-700">
+              Email Admin
+            </FieldLabel>
             <InputWithIcon
               {...field}
-              leftIcon={<Mail className="h-4 w-4" />}
+              leftIcon={<Mail className="h-4 w-4 text-slate-400" />}
               type="email"
               aria-invalid={fieldState.invalid}
-              placeholder="Masukkan email aktif"
+              placeholder="admin@smatermof.sch.id"
             />
             {fieldState.invalid && (
               <FieldError
@@ -47,22 +49,33 @@ export default function AdminLoginForm() {
         control={control}
         name="password"
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Password</FieldLabel>
+          <Field data-invalid={fieldState.invalid} className="space-y-1.5">
+            <div className="flex items-center justify-between">
+              <FieldLabel className="text-xs font-medium text-slate-700">
+                Password
+              </FieldLabel>
+              <button
+                type="button"
+                className="text-xs font-medium text-teal-600 hover:text-teal-700 hover:underline"
+              >
+                Lupa password?
+              </button>
+            </div>
             <InputWithIcon
               {...field}
               type={visiblePassword.password ? 'text' : 'password'}
+              placeholder="••••••••"
               aria-invalid={fieldState.invalid}
-              leftIcon={<LockKeyhole className="h-4 w-4" />}
+              leftIcon={<LockKeyhole className="h-4 w-4 text-slate-400" />}
               rightIcon={
                 visiblePassword.password ? (
                   <Eye
-                    className="h-4 w-4 cursor-pointer text-muted-foreground"
+                    className="h-4 w-4 cursor-pointer text-slate-400 hover:text-slate-600"
                     onClick={() => handleVisiblePassword('password')}
                   />
                 ) : (
                   <EyeOff
-                    className="h-4 w-4 cursor-pointer text-muted-foreground"
+                    className="h-4 w-4 cursor-pointer text-slate-400 hover:text-slate-600"
                     onClick={() => handleVisiblePassword('password')}
                   />
                 )
@@ -77,15 +90,17 @@ export default function AdminLoginForm() {
           </Field>
         )}
       />
-      <div className="flex items-center justify-end text-xs">
-        <p className="text-xs">Lupa password?</p>
-      </div>
+
       <Button
         type="submit"
-        className="w-full bg-teal-500 hover:bg-teal-400"
+        className="mt-2 w-full bg-teal-600 text-white hover:bg-teal-700"
         disabled={isPendingAdminLogin}
       >
-        {isPendingAdminLogin ? <Spinner className="size-6" /> : 'Masuk'}
+        {isPendingAdminLogin ? (
+          <Spinner className="size-5" />
+        ) : (
+          'Masuk ke Dashboard'
+        )}
       </Button>
     </form>
   );
