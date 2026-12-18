@@ -94,7 +94,7 @@ export default function StatusContent(props: StatusContentProps) {
           </AlertDialog>
         )}
 
-        <Button
+        {/* <Button
           variant={status === 'ACTIVE' ? 'ghost' : 'outline'}
           onClick={onLogOut}
           disabled={isLoggingOut}
@@ -106,7 +106,7 @@ export default function StatusContent(props: StatusContentProps) {
             <LogOut className="size-4" />
           )}
           Keluar
-        </Button>
+        </Button> */}
       </div>
     </>
   );

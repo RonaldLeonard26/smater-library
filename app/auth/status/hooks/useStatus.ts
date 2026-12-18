@@ -25,7 +25,7 @@ export default function useStatus() {
     setIsLoggingOut(true);
     await signOutAction();
     queryClient.clear();
-    router.replace('/auth');
+    router.replace('/');
     router.refresh();
   };
 

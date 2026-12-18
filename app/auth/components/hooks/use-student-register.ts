@@ -8,8 +8,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { authStudentService } from '@/services/auth.student.service';
+import { useRouter } from 'next/navigation';
 
 export default function useStudentRegister() {
+  const router = useRouter();
   const {
     control,
     handleSubmit,
@@ -38,6 +40,7 @@ export default function useStudentRegister() {
       onSuccess: () => {
         toast.success('Periksa email untuk melakukan konfirmasi');
         reset();
+        router.replace('/auth/activation');
       },
     });
 

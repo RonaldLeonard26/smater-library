@@ -28,6 +28,7 @@
     "postcss": "^8.5.31",
     "radix-ui": "^1.4.3",
     "react": "19.2.4",
+    "react-barcode": "^1.6.1",
     "react-dom": "19.2.4",
     "react-dropzone": "^15.0.0",
     "react-hook-form": "^7.75.0",

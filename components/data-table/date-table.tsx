@@ -196,9 +196,6 @@ export default function DataTable<TData, TValue>({
           </Table>
         </div>
       </div>
-
-      {/* pagination and limit */}
-
       {/* Pagination hanya dirender jika props pagination dikirim */}
       {enablePagination && <TablePagination table={table} />}
     </div>

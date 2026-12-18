@@ -1,6 +1,5 @@
 import { BookOpen } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { Badge } from '../ui/badge';
 import { cn } from '@/lib/utils';
 import { ShelfBook } from '@/types/home';
@@ -16,10 +15,7 @@ export default function BookCard({
 }) {
   const out = book.availableCopies === 0;
   return (
-    <Link
-      href={`/books/${book.id}`}
-      className="group flex h-full flex-col gap-2 rounded-2xl border border-slate-200/70 bg-white p-2 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-    >
+    <div className="group flex h-full flex-col gap-2 rounded-2xl border border-slate-200/70 bg-white p-2 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
       <div className="relative aspect-3/4 w-full overflow-hidden rounded-xl bg-slate-100">
         {book.coverUrl ? (
           <Image
@@ -70,6 +66,6 @@ export default function BookCard({
           </p>
         )}
       </div>
-    </Link>
+    </div>
   );
 }
