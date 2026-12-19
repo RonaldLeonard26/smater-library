@@ -84,69 +84,28 @@ export default function EditCategoryForm({
             )}
           />
 
-          {/* Jenis/ opsional */}
-          <div className="grid gap-2">
-            <FieldLabel>Jenis(Opsional)</FieldLabel>
-            <div className="grid max-h-60 space-y-2 overflow-y-auto ">
-              {typesArray.fields.map((t, ti) => (
+          <div className="space-y-3">
+            {typesArray.fields.map((t, ti) => (
+              <div
+                key={t._key}
+                className="grid grid-cols-[1fr_8rem_auto] items-start gap-2 rounded-md border p-2"
+              >
+                {/* Jenis */}
                 <Controller
-                  key={t._key}
                   control={form.control}
                   name={`types.${ti}.name`}
                   render={({ field, fieldState }) => (
-                    <Field>
-                      <div className="flex p-1 gap-2">
-                        <Input
-                          {...field}
-                          disabled={isPending}
-                          value={field.value ?? ''}
-                          placeholder="Contoh: IPA"
-                          aria-invalid={fieldState.invalid}
-                          autoComplete="off"
-                        />
-                        {fieldState.invalid && (
-                          <FieldError
-                            className="text-xs text-destructive"
-                            errors={[fieldState.error]}
-                          />
-                        )}
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon"
-                          disabled={isPending}
-                          onClick={() => typesArray.remove(ti)}
-                          aria-label="Hapus jenis"
-                        >
-                          <X size={14} />
-                        </Button>
-                      </div>
-                    </Field>
-                  )}
-                />
-              ))}
-            </div>
-
-            {/* kode jenis */}
-            <div className="space-y-2">
-              <FieldLabel>Kode Jenis</FieldLabel>
-              {typesArray.fields.map((t, ti) => (
-                <Controller
-                  key={t._key}
-                  control={form.control}
-                  name={`types.${ti}.code`}
-                  render={({ field, fieldState }) => (
                     <Field data-invalid={fieldState.invalid}>
-                      <div className="flex gap-2">
-                        <Input
-                          {...field}
-                          value={field.value ?? ''}
-                          placeholder="Contoh: IPA"
-                          aria-invalid={fieldState.invalid}
-                          disabled={isPending}
-                          autoComplete="off"
-                        />
-                      </div>
+                      <FieldLabel>Jenis</FieldLabel>
+
+                      <Input
+                        {...field}
+                        disabled={isPending}
+                        value={field.value ?? ''}
+                        placeholder="Contoh: IPA"
+                        aria-invalid={fieldState.invalid}
+                        autoComplete="off"
+                      />
                       {fieldState.invalid && (
                         <FieldError
                           className="text-xs text-destructive"
@@ -156,16 +115,54 @@ export default function EditCategoryForm({
                     </Field>
                   )}
                 />
-              ))}
-            </div>
+                {/* kode jenis */}
+                <Controller
+                  control={form.control}
+                  name={`types.${ti}.code`}
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FieldLabel>Kode</FieldLabel>
+                      <Input
+                        {...field}
+                        value={field.value ?? ''}
+                        placeholder="Contoh: IPA"
+                        aria-invalid={fieldState.invalid}
+                        disabled={isPending}
+                        autoComplete="off"
+                      />
+
+                      {fieldState.invalid && (
+                        <FieldError
+                          className="text-xs text-destructive"
+                          errors={[fieldState.error]}
+                        />
+                      )}
+                    </Field>
+                  )}
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  disabled={isPending}
+                  onClick={() => typesArray.remove(ti)}
+                  aria-label="Hapus jenis"
+                  className="mt-6 text-destructive"
+                >
+                  <X size={14} />
+                </Button>
+              </div>
+            ))}
+
             {hasTypes ? (
               <>
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="ghost"
                   size="sm"
                   disabled={isPending}
                   onClick={() => typesArray.append({ name: '', code: '' })}
+                  className="h-8 gap-1 px-2 text-xs text-primary hover:bg-primary/10"
                 >
                   <Plus size={14} /> Tambah jenis
                 </Button>
@@ -175,7 +172,7 @@ export default function EditCategoryForm({
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="justify-start"
+                className="h-8 gap-1 px-2 text-xs text-primary hover:bg-primary/10"
                 disabled={isPending}
                 onClick={() => {
                   setShowTypes(true);
@@ -223,7 +220,13 @@ export default function EditCategoryForm({
                   {...field}
                   type="number"
                   value={field.value == null ? '' : String(field.value)}
-                  onChange={(e) => onChange(e.target.valueAsNumber || 0)}
+                  onKeyDown={(e) =>
+                    ['-', '+', 'e', 'E', '.', ','].includes(e.key) &&
+                    e.preventDefault()
+                  }
+                  onChange={(e) =>
+                    onChange(Math.max(0, e.target.valueAsNumber || 0))
+                  }
                   aria-invalid={fieldState.invalid}
                   autoComplete="off"
                 />

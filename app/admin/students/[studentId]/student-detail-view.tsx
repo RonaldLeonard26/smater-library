@@ -29,14 +29,7 @@ export default function StudentDetailView({
 
   return (
     <>
-      <Detail
-        student={{
-          ...student,
-          show_on_public_page:
-            (student as typeof student & { show_on_public_page?: boolean })
-              .show_on_public_page ?? false,
-        }}
-      />
+      <Detail student={student} />
     </>
   );
 }

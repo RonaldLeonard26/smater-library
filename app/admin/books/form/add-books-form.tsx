@@ -110,6 +110,7 @@ export default function AddBooksForm(props: PropsTypes) {
                 </Field>
               )}
             />
+
             {/* book copies/jumlah */}
             <Controller
               control={control}
@@ -122,7 +123,13 @@ export default function AddBooksForm(props: PropsTypes) {
                     type="number"
                     id={field.name}
                     aria-invalid={fieldState.invalid}
-                    onChange={(e) => onChange(e.target.valueAsNumber || 0)}
+                    onKeyDown={(e) =>
+                      ['-', '+', 'e', 'E', '.', ','].includes(e.key) &&
+                      e.preventDefault()
+                    }
+                    onChange={(e) =>
+                      onChange(Math.max(0, e.target.valueAsNumber || 0))
+                    }
                   />
                   {fieldState.invalid && (
                     <FieldError

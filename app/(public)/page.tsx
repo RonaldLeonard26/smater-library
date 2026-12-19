@@ -6,13 +6,15 @@ import { aboutServices, homeServices } from '@/services/home.service';
 
 export const revalidate = 300;
 export default async function Home() {
-  const [latest, popular, staff, borrowers, visitors] = await Promise.all([
-    homeServices.getLatestBooks(10),
-    homeServices.getPopularBooks(10),
-    aboutServices.getStaff(),
-    aboutServices.getRank('get_top_borrowers'),
-    aboutServices.getRank('get_top_visitors'),
-  ]);
+  const [latest, popular, staff, borrowers, visitors, stats] =
+    await Promise.all([
+      homeServices.getLatestBooks(10),
+      homeServices.getPopularBooks(10),
+      aboutServices.getStaff(),
+      aboutServices.getRank('get_top_borrowers'),
+      aboutServices.getRank('get_top_visitors'),
+      aboutServices.getStats(),
+    ]);
   return (
     <>
       <ScrollToHash />
@@ -33,7 +35,12 @@ export default async function Home() {
         showLoans
         showRank
       />
-      <AboutSection staff={staff} borrowers={borrowers} visitors={visitors} />
+      <AboutSection
+        staff={staff}
+        borrowers={borrowers}
+        visitors={visitors}
+        stats={stats}
+      />
     </>
   );
 }

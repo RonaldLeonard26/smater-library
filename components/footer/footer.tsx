@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Mail, MapPin } from 'lucide-react';
 import { LIBRARY_INFO as info, SOCIAL_ITEMS } from '../common/library-info';
 import { MAIN_NAV } from '../navbar/nav-config';
+import Image from 'next/image';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -11,10 +12,22 @@ export default function Footer() {
       <div className="container mx-auto grid gap-10 px-6 py-10 md:grid-cols-2 lg:grid-cols-4">
         {/* Brand */}
         <div className="space-y-3 lg:col-span-1">
-          <p className="text-lg font-semibold text-teal-500">
-            SMATER
-            <span className="font-serif font-medium text-black">-l𝓲brary.</span>
-          </p>
+          <div className="flex items-center gap-1.5">
+            <Image
+              src={'/images/design.svg'}
+              alt="logo"
+              width={38}
+              height={38}
+              className="object-cover"
+            />
+            <p className="text-lg font-semibold text-teal-500">
+              SMATER
+              <span className="font-serif font-medium text-black">
+                -l𝓲brary.
+              </span>
+            </p>
+          </div>
+
           <p className="text-sm leading-relaxed text-slate-600">
             {info.description}
           </p>

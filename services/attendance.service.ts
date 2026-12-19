@@ -1,18 +1,6 @@
 // services/attendance.service.ts
 import { supabase } from '@/lib/supabase/client';
-
-export type RecordVisitResult = {
-  status: 'RECORDED' | 'ALREADY_RECORDED';
-  full_name: string;
-};
-
-export type TodayVisit = {
-  visit_id: string;
-  full_name: string;
-  nis: string | null;
-  nisn: string | null;
-  visited_at: string;
-};
+import { RecordVisitResult, TodayVisit } from '@/types/attendance';
 
 export const attendanceServices = {
   async recordVisit(nisn: string): Promise<RecordVisitResult> {

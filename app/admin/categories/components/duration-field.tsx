@@ -8,7 +8,10 @@ import { Plus, X } from 'lucide-react';
 type DurationFieldProps = {
   options: number[];
   defaultDays: number | undefined;
-  onChange: (next: { options: number[]; defaultDays: number }) => void;
+  onChange: (next: {
+    options: number[];
+    defaultDays: number | undefined;
+  }) => void;
   error?: string;
   disabled?: boolean;
 };
@@ -37,10 +40,15 @@ export default function DurationField({
 
   const removeOption = (n: number) => {
     const next = options.filter((o) => o !== n);
-    onChange({
-      options: next,
-      defaultDays: defaultDays === n ? (next[0] ?? 1) : (defaultDays ?? 1),
-    });
+
+    let nextDefault: number | undefined = defaultDays;
+    if (next.length === 0) {
+      nextDefault = undefined; // daftar kosong, bawaan kosong
+    } else if (defaultDays === n || defaultDays === undefined) {
+      nextDefault = next[0]; // bawaan ikut pindah ke opsi pertama
+    }
+
+    onChange({ options: next, defaultDays: nextDefault });
   };
 
   const list = Array.isArray(options) ? options : [];
@@ -69,16 +77,15 @@ export default function DurationField({
             >
               {n} hari{n === defaultDays && ' (bawaan)'}
             </button>
-            {list.length > 1 && (
-              <button
-                type="button"
-                disabled={disabled}
-                onClick={() => removeOption(n)}
-                aria-label={`Hapus ${n} hari`}
-              >
-                <X size={12} />
-              </button>
-            )}
+
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={() => removeOption(n)}
+              aria-label={`Hapus ${n} hari`}
+            >
+              <X size={12} />
+            </button>
           </span>
         ))}
       </div>
@@ -89,10 +96,14 @@ export default function DurationField({
           min={1}
           max={730}
           value={draft}
-          onChange={(e) => setDraft(e.target.value)}
+          onChange={(e) => setDraft(e.target.value.replace(/[^\d]/g, ''))}
           onKeyDown={(e) => {
+            if (['-', '+', 'e', 'E', '.', ','].includes(e.key)) {
+              e.preventDefault();
+              return;
+            }
             if (e.key === 'Enter') {
-              e.preventDefault(); // jangan submit form
+              e.preventDefault();
               add();
             }
           }}

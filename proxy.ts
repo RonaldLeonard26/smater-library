@@ -23,6 +23,7 @@ export default async function proxy(req: NextRequest) {
   } = await supabase.auth.getUser();
 
   // aturan route
+  const isActivationPage = pathname === '/auth/activation';
   const isCallback = pathname.startsWith('/auth/callback');
   const isStatusPage = pathname === '/auth/status';
   const isAuthRoute = pathname.startsWith('/auth');
@@ -46,6 +47,7 @@ export default async function proxy(req: NextRequest) {
 
   // 1. BELUM LOGIN
   if (!user || error) {
+    if (isActivationPage) return redirectWithCookies('/');
     if (isAttendanceRoute) return redirectWithCookies('/auth');
     if (isStatusPage) return redirectWithCookies('/');
     if (isStudentAllowRoute || isAuthRoute || isSetupRoute) return res;

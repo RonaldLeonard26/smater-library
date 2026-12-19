@@ -40,13 +40,13 @@ export default function useAttendance() {
         showFeedback({
           type: 'success',
           name: res.full_name,
-          message: 'Kunjungan tercatat',
+          message: `Kunjungan ke-${res.visit_number} hari ini tercatat`,
         });
       } else {
         showFeedback({
           type: 'info',
           name: res.full_name,
-          message: 'Sudah tercatat hari ini',
+          message: 'Baru saja tercatat, tunggu 2 menit untuk mencatat lagi',
         });
       }
       queryClient.invalidateQueries({ queryKey: ['attendance', 'today'] });

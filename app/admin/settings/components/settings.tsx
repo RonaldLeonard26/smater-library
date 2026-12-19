@@ -3,7 +3,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { LockKeyhole, User } from 'lucide-react';
 import ProfileCard from './profile-card';
 import PasswordCard from '../../../../components/shared/password-card';
-import PublicVisibilityToogle from '@/components/common/public-visibility';
 import useMyProfile from '../hooks/useMyProfile';
 import SkeletonProfile from '@/components/skeleton/skeleton-profile';
 
@@ -33,14 +32,6 @@ export default function Settings() {
           {profile && (
             <div className="grid items-start gap-2 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
               <ProfileCard profile={profile} />
-              <PublicVisibilityToogle
-                kind="staff"
-                userId={profile.id}
-                name={profile.full_name}
-                checked={
-                  profile?.show_on_public_page ?? profile.show_on_public_page
-                }
-              />
             </div>
           )}
         </TabsContent>

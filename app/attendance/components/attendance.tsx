@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import FeedbackPanel from './feedback-panel';
 import { Users } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 
 const timeFmt = new Intl.DateTimeFormat('id-ID', {
   hour: '2-digit',
@@ -17,6 +18,7 @@ export default function Attendance() {
   const { inputRef, nisn, onChange, submit, isRecording, feedback, visits } =
     useAttendance();
   const list = visits.data ?? [];
+  const uniqueCount = new Set(list.map((v) => v.nisn)).size;
 
   return (
     <div className="mx-auto grid max-w-3xl gap-4 p-2">
@@ -63,7 +65,7 @@ export default function Attendance() {
             <Users className="size-5 text-primary" /> Kunjungan Hari Ini
           </CardTitle>
           <span className="text-sm font-semibold text-primary">
-            {list.length} siswa
+            {list.length} kunjungan . {uniqueCount} siswa
           </span>
         </CardHeader>
         <CardContent className="max-h-96 overflow-y-auto scrollbar-thin">
@@ -99,6 +101,11 @@ export default function Attendance() {
                     <p className="truncate font-medium text-slate-800">
                       {list.length - i}. {v.full_name}
                     </p>
+                    {Number(v.visit_number) > 1 && (
+                      <Badge variant="outline" className="ml-2 text-[10px]">
+                        ke-{v.visit_number}
+                      </Badge>
+                    )}
                     <p className="text-xs text-muted-foreground">
                       NIS {v.nis ?? '-'}
                     </p>

@@ -25,7 +25,10 @@ export const categoryItemSchema = z
       .array(z.coerce.number<number>().int().min(1).max(730))
       .min(1, 'Minimal satu durasi')
       .max(5),
-    duration_days: z.coerce.number().int().min(1),
+    duration_days: z.coerce
+      .number({ message: 'Tambahkan minimal satu durasi' })
+      .int()
+      .min(1),
     fine_amount: z.coerce.number().int().min(0, 'Denda tidak boleh negatif'),
   })
   .refine((c) => c.duration_options.includes(c.duration_days), {

@@ -17,7 +17,7 @@ export default function EditCategoryModal({
   category: CategoryColumn;
 }) {
   const [open, setOpen] = useState(false);
-  console.log('category di modal:', category);
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -27,7 +27,7 @@ export default function EditCategoryModal({
       </DialogTrigger>
       <DialogContent className="sm:max-w-sm ">
         <DialogHeader>
-          <DialogTitle> Edit Category</DialogTitle>
+          <DialogTitle> Edit Kategori</DialogTitle>
           <DialogDescription>
             Isi form dibawah untuk mengubah data kategori
           </DialogDescription>

@@ -29,6 +29,7 @@ export default function ChangePassForm() {
               {...field}
               aria-invalid={fieldState.invalid}
               leftIcon={<LockKeyhole className="h-4 w-4" />}
+              placeholder="••••••••"
               type={visiblePassword.currentPassword ? 'text' : 'password'}
               rightIcon={
                 visiblePassword.currentPassword ? (
@@ -63,6 +64,7 @@ export default function ChangePassForm() {
               {...field}
               aria-invalid={fieldState.invalid}
               leftIcon={<LockKeyhole className="h-4 w-4" />}
+              placeholder="••••••••"
               type={visiblePassword.newPassword ? 'text' : 'password'}
               rightIcon={
                 visiblePassword.newPassword ? (
@@ -97,6 +99,7 @@ export default function ChangePassForm() {
               {...field}
               aria-invalid={fieldState.invalid}
               leftIcon={<LockKeyhole className="h-4 w-4" />}
+              placeholder="••••••••"
               type={visiblePassword.confirmPassword ? 'text' : 'password'}
               rightIcon={
                 visiblePassword.confirmPassword ? (

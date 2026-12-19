@@ -190,36 +190,7 @@ export default function EditBookForm(props: PropsTypes) {
               </Field>
             )}
           />
-          {/* <Controller
-            control={form.control}
-            name="category_id"
-            render={({ field: { onChange, value }, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <FieldLabel>Kategori</FieldLabel>
-                <Select
-                  value={value ? String(value) : ''}
-                  onValueChange={(value) => onChange(Number(value))}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Please select category" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {categories?.map((category) => (
-                      <SelectItem key={category.id} value={String(category.id)}>
-                        {category.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {fieldState.invalid && (
-                  <FieldError
-                    className="text-xs text-destructive"
-                    errors={[fieldState.error]}
-                  />
-                )}
-              </Field>
-            )}
-          /> */}
+
           <div className="space-y-2">
             <Controller
               control={form.control}

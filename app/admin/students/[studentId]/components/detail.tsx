@@ -4,7 +4,6 @@ import ProfileStudent from './profile';
 import { History, User } from 'lucide-react';
 import StudentHistory from '../../../../../components/shared/student-history';
 import ReviewBanner from '../../components/review-banner';
-import PublicVisibilityToogle from '@/components/common/public-visibility';
 
 interface DetailProps {
   student: Student;
@@ -33,13 +32,6 @@ export default function Detail({ student }: DetailProps) {
         </TabsList>
 
         <TabsContent value="profile" className="mt-4 space-y-2">
-          <PublicVisibilityToogle
-            kind="student"
-            userId={student.id}
-            name={student.full_name}
-            checked={student.show_on_public_page}
-            disabled={student.status !== 'ACTIVE'}
-          />
           <ProfileStudent student={student} />
         </TabsContent>
 

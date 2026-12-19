@@ -1,7 +1,4 @@
-import {
-  StudentLoginForm,
-  StudentRegisterForm,
-} from '@/app/auth/components/validation/student-validation';
+import { StudentRegisterForm } from '@/app/auth/components/validation/student-validation';
 import { supabase } from '@/lib/supabase/client';
 
 export const authStudentService = {

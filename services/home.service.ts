@@ -1,6 +1,7 @@
 import { splitField } from '@/components/common/book-fields';
 import { supabasePublic } from '@/lib/supabase/public';
 import {
+  PublicStats,
   RankItem,
   RankRow,
   ShelfBook,
@@ -63,5 +64,26 @@ export const aboutServices = {
       photo: r.profile_picture,
       total: Number(r.total_borrowed ?? r.total_visits ?? 0),
     }));
+  },
+
+  async getStats(): Promise<PublicStats | null> {
+    const { data, error } = await supabasePublic.rpc('get_public_visit_stats');
+    if (error) {
+      console.error('get_public_visit_stats:', error.message);
+      return null;
+    }
+    const d = data as {
+      month_visits: number;
+      total_visits: number;
+      total_borrowed: number;
+      total_books: number;
+    };
+
+    return {
+      monthVisits: Number(d.month_visits),
+      totalVisits: Number(d.total_visits),
+      totalBorrowed: Number(d.total_borrowed),
+      totalBooks: Number(d.total_books),
+    };
   },
 };

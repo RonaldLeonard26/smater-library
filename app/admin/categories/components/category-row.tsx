@@ -75,27 +75,19 @@ export default function CategoryRow({
         )}
       />
 
-      <div className="space-y-4">
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          disabled={disabled}
-          onClick={() => typesArray.append({ name: '', code: '' })}
-          className="text-xs text-primary hover:bg-primary/10 flex items-center gap-1 h-8 px-2"
-        >
-          <Plus size={14} /> Tambah jenis kategori (opsional)
-        </Button>
-        {/* Jenis */}
+      <div className="space-y-3">
         {typesArray.fields.map((t, ti) => (
-          <Controller
+          <div
             key={t.id}
-            control={control}
-            name={`categories.${index}.types.${ti}.name`}
-            render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <FieldLabel>Jenis </FieldLabel>
-                <div className="flex gap-2">
+            className="grid grid-cols-[1fr_8rem_auto] items-start gap-2 rounded-md border p-2"
+          >
+            {/* jenis */}
+            <Controller
+              control={control}
+              name={`categories.${index}.types.${ti}.name`}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel>Jenis</FieldLabel>
                   <Input
                     {...field}
                     value={field.value ?? ''}
@@ -104,48 +96,6 @@ export default function CategoryRow({
                     disabled={disabled}
                     autoComplete="off"
                   />
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    disabled={disabled}
-                    onClick={() => typesArray.remove(ti)}
-                    className="text-destructive"
-                  >
-                    <X size={14} />
-                  </Button>
-                </div>
-                {fieldState.invalid && (
-                  <FieldError
-                    className="text-xs text-destructive"
-                    errors={[fieldState.error]}
-                  />
-                )}
-              </Field>
-            )}
-          />
-        ))}
-
-        {/* kode jenis */}
-        <div className="space-y-2">
-          {typesArray.fields.map((t, ti) => (
-            <Controller
-              key={t.id}
-              control={control}
-              name={`categories.${index}.types.${ti}.code`}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel>Kode Jenis</FieldLabel>
-                  <div className="flex gap-2">
-                    <Input
-                      {...field}
-                      value={field.value ?? ''}
-                      placeholder="Contoh: MTK. maks 6 karakter"
-                      aria-invalid={fieldState.invalid}
-                      disabled={disabled}
-                      autoComplete="off"
-                    />
-                  </div>
                   {fieldState.invalid && (
                     <FieldError
                       className="text-xs text-destructive"
@@ -155,8 +105,59 @@ export default function CategoryRow({
                 </Field>
               )}
             />
-          ))}
-        </div>
+            {/* kode */}
+            <Controller
+              control={control}
+              name={`categories.${index}.types.${ti}.code`}
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel>Kode</FieldLabel>
+                  <Input
+                    {...field}
+                    value={field.value ?? ''}
+                    onChange={(e) =>
+                      field.onChange(e.target.value.toUpperCase())
+                    }
+                    maxLength={6}
+                    placeholder="MTK"
+                    aria-invalid={fieldState.invalid}
+                    disabled={disabled}
+                    autoComplete="off"
+                  />
+                  {fieldState.invalid && (
+                    <FieldError
+                      className="text-xs text-destructive"
+                      errors={[fieldState.error]}
+                    />
+                  )}
+                </Field>
+              )}
+            />
+
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              disabled={disabled}
+              onClick={() => typesArray.remove(ti)}
+              className="mt-6 text-destructive"
+              aria-label="Hapus jenis"
+            >
+              <X size={14} />
+            </Button>
+          </div>
+        ))}
+
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          disabled={disabled}
+          onClick={() => typesArray.append({ name: '', code: '' })}
+          className="h-8 gap-1 px-2 text-xs text-primary hover:bg-primary/10"
+        >
+          <Plus size={14} /> Tambah jenis kategori (opsional)
+        </Button>
       </div>
 
       {/* Durasi */}
@@ -196,7 +197,13 @@ export default function CategoryRow({
               min={0}
               id={field.name}
               value={field.value == null ? '' : String(field.value)}
-              onChange={(e) => onChange(e.target.valueAsNumber || 0)}
+              onChange={(e) =>
+                onChange(Math.max(0, e.target.valueAsNumber || 0))
+              }
+              onKeyDown={(e) =>
+                ['-', '+', 'e', 'E', '.', ','].includes(e.key) &&
+                e.preventDefault()
+              }
               disabled={disabled}
               aria-invalid={fieldState.invalid}
               autoComplete="off"

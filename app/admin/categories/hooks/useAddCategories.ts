@@ -13,8 +13,8 @@ const emptyCategory = {
   name: '',
   code: '',
   types: [],
-  duration_options: [7],
-  duration_days: 7,
+  duration_options: [],
+  duration_days: undefined,
   fine_amount: 0,
 };
 
@@ -47,7 +47,7 @@ export default function useAddCategories(onSuccess?: () => void) {
       },
       onSuccess: () => {
         toast.success('Kategori berhasil di tambahkan');
-        reset();
+        reset({ categories: [emptyCategory] });
         queryQlient.invalidateQueries({ queryKey: ['categories'] });
 
         if (onSuccess) onSuccess();

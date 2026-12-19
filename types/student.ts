@@ -9,7 +9,6 @@ export interface Student {
   nis: string;
   profile_picture: string;
   status: RegistrationStatus;
-  show_on_public_page: boolean;
 }
 
 export interface GetStudentParams {

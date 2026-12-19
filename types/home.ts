@@ -32,5 +32,12 @@ export type RankRow = {
   total_visits?: number | string;
 };
 
+export type PublicStats = {
+  monthVisits: number;
+  totalVisits: number;
+  totalBorrowed: number;
+  totalBooks: number;
+};
+
 export type Staff = { name: string; position: string; photo: string | null };
 export type RankItem = { name: string; photo: string | null; total: number };

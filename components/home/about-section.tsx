@@ -1,18 +1,21 @@
-import { RankItem, Staff } from '@/types/home';
+import { PublicStats, RankItem, Staff } from '@/types/home';
 import { BookOpenCheck, DoorOpen, Info } from 'lucide-react';
 import StaffCard from './staff-card';
 import RankCard from './rank-card';
+import StatsStrip from './stats-strip';
 
 interface AboutSectionProps {
   staff: Staff[];
   borrowers: RankItem[];
   visitors: RankItem[];
+  stats: PublicStats | null;
 }
 
 export default function AboutSection({
   borrowers,
   staff,
   visitors,
+  stats,
 }: AboutSectionProps) {
   const showRanks = borrowers.length > 0 || visitors.length > 0;
 
@@ -49,20 +52,25 @@ export default function AboutSection({
           )}
         </div>
 
-        {showRanks && (
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <RankCard
-              title="Peminjam Teraktif"
-              unit="buku"
-              icon={BookOpenCheck}
-              items={borrowers}
-            />
-            <RankCard
-              title="Pengunjung Teraktif"
-              unit="kunjungan"
-              icon={DoorOpen}
-              items={visitors}
-            />
+        {(stats || showRanks) && (
+          <div className="mt-12 space-y-6">
+            {stats && <StatsStrip stats={stats} />}
+            {showRanks && (
+              <div className="grid gap-6 md:grid-cols-2">
+                <RankCard
+                  title="Peminjam Teraktif"
+                  unit="buku"
+                  icon={BookOpenCheck}
+                  items={borrowers}
+                />
+                <RankCard
+                  title="Pengunjung Teraktif"
+                  unit="kunjungan"
+                  icon={DoorOpen}
+                  items={visitors}
+                />
+              </div>
+            )}
           </div>
         )}
       </div>
