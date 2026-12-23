@@ -15,8 +15,8 @@ export default function ReviewBanner({ student }: { student: Student }) {
         <div className="text-sm">
           <p className="font-medium text-amber-900">Menunggu persetujuan</p>
           <p className="text-amber-800">
-            Cocokkan NIS/NISN dengan data sekolah. Jika ada koreksi, simpan dulu
-            di form profil, baru setujui.
+            Cocokkan NIS/NISN dengan data sekolah. Jika data sesuai, klik
+            setujui. Jika data tidak sesuai, klik tolak.
           </p>
         </div>
       </div>

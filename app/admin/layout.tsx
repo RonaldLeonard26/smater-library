@@ -15,7 +15,7 @@ export default function AdminLayout({
       {/* sidebar */}
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 w-64 border-r  bg-background transition-transform duration-300',
+          'fixed inset-y-0 left-0 z-50 w-62 border-r  bg-background transition-transform duration-300',
           open ? 'translate-x-0' : '-translate-x-full',
           'lg:relative lg:translate-x-0',
         )}

@@ -27,7 +27,7 @@ export default function AnimatedStudentsAuth() {
 
           <div className="space-y-0.5 md:space-y-2">
             <span className="hidden rounded-full bg-teal-500/30 px-3 py-1 text-[11px] font-medium tracking-wide text-teal-100 md:inline-block">
-              Area Anggota Siswa
+              Area Peserta Didik
             </span>
             <h2 className="text-base font-bold tracking-tight md:text-2xl">
               Selamat Datang!
@@ -53,7 +53,7 @@ export default function AnimatedStudentsAuth() {
               >
                 <div className="space-y-1">
                   <h3 className="text-lg font-bold text-slate-900 sm:text-xl">
-                    Masuk Akun Siswa
+                    Masuk Akun Peserta Didik
                   </h3>
                   <p className="text-xs text-slate-500">
                     Gunakan NISN atau NIS yang terdaftar di perpustakaan.
@@ -86,7 +86,7 @@ export default function AnimatedStudentsAuth() {
               >
                 <div className="space-y-1">
                   <h3 className="text-lg font-bold text-slate-900 sm:text-xl">
-                    Registrasi Siswa Baru
+                    Registrasi Peserta Didik
                   </h3>
                   <p className="text-xs text-slate-500">
                     Lengkapi data diri di bawah untuk membuat akun perpustakaan.

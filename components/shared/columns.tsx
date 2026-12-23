@@ -115,14 +115,16 @@ export const columns: ColumnDef<StudentHistoryItem>[] = [
   },
   {
     accessorKey: 'days_overdue',
-    header: () => <p className="whitespace-nowrap font-semibold">Terlambat</p>,
+    header: () => (
+      <p className="whitespace-nowrap text-xs font-semibold">Keterlambatan</p>
+    ),
     cell: ({ row }) => {
       const daysOverdue = row.original.days_overdue;
 
       return (
         <p
           className={cn(
-            'whitespace-nowrap text-sm font-medium',
+            'whitespace-nowrap text-xs font-medium',
             daysOverdue > 0 ? 'text-destructive' : 'text-muted-foreground',
           )}
         >
@@ -145,7 +147,7 @@ export const columns: ColumnDef<StudentHistoryItem>[] = [
         <p className="text-sm font-medium text-destructive">
           {formatCurrency(estimated_fine)}
           <span className="block text-[10px] font-normal text-muted-foreground">
-            estimasi, berjalan
+            belum dibayar.
           </span>
         </p>
       ) : (

@@ -8,7 +8,9 @@ import Image from 'next/image';
 export const columns: ColumnDef<LoanHistoryItem>[] = [
   {
     accessorKey: 'book_title',
-    header: () => <p className="font-semibold whitespace-nowrap">Buku</p>,
+    header: () => (
+      <p className="font-semibold text-xs whitespace-nowrap">Buku</p>
+    ),
     cell: ({ row }) => {
       const { book_title, cover_url, book_authors, category_name } =
         row.original;
@@ -19,7 +21,7 @@ export const columns: ColumnDef<LoanHistoryItem>[] = [
           .filter(Boolean) ?? [];
 
       return (
-        <div className="flex w-68 min-w-68 max-w-68 items-start gap-3">
+        <div className="flex w-58 min-w-58 max-w-58 items-start gap-3">
           <div className="relative h-18 w-14 shrink-0 overflow-hidden rounded border bg-slate-100 shadow-sm">
             {cover_url ? (
               <Image
@@ -37,7 +39,7 @@ export const columns: ColumnDef<LoanHistoryItem>[] = [
           </div>
 
           <div className="min-w-0 flex-1 space-y-1">
-            <p className="text-wrap text-sm font-medium leading-5">
+            <p className="text-wrap text-xs font-medium leading-5">
               {book_title}
             </p>
             <p className="text-xs font-medium leading-5">
@@ -63,7 +65,9 @@ export const columns: ColumnDef<LoanHistoryItem>[] = [
   },
   {
     accessorKey: 'barcode',
-    header: () => <p className="font-semibold whitespace-nowrap">Barcode</p>,
+    header: () => (
+      <p className="font-semibold text-xs whitespace-nowrap">Barcode</p>
+    ),
     cell: ({ row }) => (
       <p className="inline-flex w-fit max-w-full items-center whitespace-nowrap rounded border border-slate-200 bg-slate-100 px-2 py-1 font-mono text-xs font-medium text-slate-600">
         {row.original.barcode}
@@ -72,37 +76,63 @@ export const columns: ColumnDef<LoanHistoryItem>[] = [
   },
   {
     accessorKey: 'student_name',
-    header: () => <p className="font-semibold whitespace-nowrap">Siswa</p>,
+    header: () => (
+      <p className="font-semibold text-xs whitespace-nowrap">Peserta Didik</p>
+    ),
     cell: ({ row }) => (
-      <p className="w-46 min-w-46 max-w-46 whitespace-normal text-wrap text-sm font-medium leading-5">
+      <p className="w-32 min-w-32 max-w-32 whitespace-normal text-wrap text-xs font-medium leading-5">
         {row.original.student_name}
       </p>
     ),
   },
   {
     accessorKey: 'loan_date',
-    header: () => <p className="font-semibold whitespace-nowrap">Tgl Pinjam</p>,
+    header: () => (
+      <p className="font-semibold text-xs whitespace-nowrap">Tgl Pinjam</p>
+    ),
     cell: ({ row }) => (
-      <p className="whitespace-nowrap text-sm font-medium">
+      <p className="whitespace-nowrap text-xs font-medium">
         {formatDate(row.original.loan_date)}
       </p>
     ),
   },
   {
     accessorKey: 'due_date',
-    header: () => <p className="font-semibold whitespace-nowrap">Tenggat</p>,
+    header: () => (
+      <p className="font-semibold text-xs whitespace-nowrap">Tenggat</p>
+    ),
     cell: ({ row }) => (
-      <p className="whitespace-nowrap text-sm font-medium">
+      <p className="whitespace-nowrap text-xs font-medium">
         {formatDate(row.original.due_date)}
       </p>
     ),
+  },
+  {
+    accessorKey: 'days_overdue',
+    header: () => (
+      <p className="whitespace-nowrap text-xs font-semibold">Keterlambatan</p>
+    ),
+    cell: ({ row }) => {
+      const daysOverdue = row.original.days_overdue;
+
+      return (
+        <p
+          className={cn(
+            'whitespace-nowrap text-xs text-center font-medium',
+            daysOverdue > 0 ? 'text-destructive' : 'text-muted-foreground',
+          )}
+        >
+          {daysOverdue > 0 ? `${daysOverdue} hari` : '-'}
+        </p>
+      );
+    },
   },
 
   {
     accessorKey: 'returned_at',
     header: () => (
-      <p className="whitespace-nowrap text-center font-semibold">
-        Dikembalikan
+      <p className="whitespace-nowrap text-center text-xs font-semibold">
+        Tgl Kembali
       </p>
     ),
     cell: ({ row }) => {
@@ -111,7 +141,7 @@ export const columns: ColumnDef<LoanHistoryItem>[] = [
       return (
         <p
           className={cn(
-            'whitespace-nowrap text-center text-sm font-medium',
+            'whitespace-nowrap text-center text-xs font-medium',
             !returned_at
               ? 'text-muted-foreground'
               : days_overdue > 0
@@ -126,28 +156,12 @@ export const columns: ColumnDef<LoanHistoryItem>[] = [
   },
 
   {
-    accessorKey: 'days_overdue',
-    header: () => <p className="whitespace-nowrap font-semibold">Terlambat</p>,
-    cell: ({ row }) => {
-      const daysOverdue = row.original.days_overdue;
-
-      return (
-        <p
-          className={cn(
-            'whitespace-nowrap text-sm font-medium',
-            daysOverdue > 0 ? 'text-destructive' : 'text-muted-foreground',
-          )}
-        >
-          {daysOverdue > 0 ? `${daysOverdue} hari` : '-'}
-        </p>
-      );
-    },
-  },
-  {
     accessorKey: 'fine_amount',
-    header: () => <p className="whitespace-nowrap font-semibold">Denda</p>,
+    header: () => (
+      <p className="whitespace-nowrap text-xs font-semibold">Denda</p>
+    ),
     cell: ({ row }) => (
-      <p className="whitespace-nowrap text-sm font-medium">
+      <p className="whitespace-nowrap text-xs font-medium">
         {formatCurrency(row.original.fine_amount)}
       </p>
     ),

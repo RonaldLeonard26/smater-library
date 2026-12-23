@@ -3,6 +3,7 @@ import { BookOpenCheck, DoorOpen, Info } from 'lucide-react';
 import StaffCard from './staff-card';
 import RankCard from './rank-card';
 import StatsStrip from './stats-strip';
+import TopReadersHub from './top-readers-hub';
 
 interface AboutSectionProps {
   staff: Staff[];
@@ -25,7 +26,7 @@ export default function AboutSection({
       className="relative overflow-hidden bg-linear-to-b from-teal-50 to-white pb-16 pt-6"
     >
       <div className="container mx-auto px-6">
-        <div className="mb-8 space-y-2">
+        <div className="mb-6 space-y-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-100 px-3 py-1 text-xs font-bold tracking-wide text-teal-700">
             <Info className="size-3.5" /> TENTANG KAMI
           </span>
@@ -56,20 +57,21 @@ export default function AboutSection({
           <div className="mt-12 space-y-6">
             {stats && <StatsStrip stats={stats} />}
             {showRanks && (
-              <div className="grid gap-6 md:grid-cols-2">
-                <RankCard
-                  title="Peminjam Teraktif"
-                  unit="buku"
-                  icon={BookOpenCheck}
-                  items={borrowers}
-                />
-                <RankCard
-                  title="Pengunjung Teraktif"
-                  unit="kunjungan"
-                  icon={DoorOpen}
-                  items={visitors}
-                />
-              </div>
+              <TopReadersHub borrowers={borrowers} visitors={visitors} />
+              // <div className="grid gap-6 md:grid-cols-2">
+              //   <RankCard
+              //     title="Peminjam Teraktif"
+              //     unit="buku"
+              //     icon={BookOpenCheck}
+              //     items={borrowers}
+              //   />
+              //   <RankCard
+              //     title="Pengunjung Teraktif"
+              //     unit="kunjungan"
+              //     icon={DoorOpen}
+              //     items={visitors}
+              //   />
+              // </div>
             )}
           </div>
         )}

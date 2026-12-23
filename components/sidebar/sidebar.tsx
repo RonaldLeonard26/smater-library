@@ -82,7 +82,7 @@ export default function Sidebard({ setOpen }: SidebarProps) {
                     </button>
                   </CollapsibleTrigger>
 
-                  <CollapsibleContent className="my-1 ml-3 space-y-1 border-l-2 border-slate-100 pl-4">
+                  <CollapsibleContent className="my-1 ml-2 space-y-1 border-l-2 border-slate-100 pl-2">
                     {item.children.map((sub) => {
                       const SubIcon = sub.icon;
                       const isActive = pathname.startsWith(sub.href);

@@ -4,11 +4,11 @@ import {
   BookOpenText,
   BookUp2,
   ClipboardCheck,
+  GraduationCap,
   History,
   LayoutGrid,
   Settings,
   Tag,
-  Users,
 } from 'lucide-react';
 
 export const SIDEBAR_ADMIN = [
@@ -17,7 +17,7 @@ export const SIDEBAR_ADMIN = [
     label: 'Dashboard',
     href: '/admin/dashboard',
     icon: LayoutGrid,
-    dsc: 'Pantau performa koleksi buku, tren peminjaman, dan permintaan siswa.',
+    dsc: 'Pantau performa koleksi buku, tren peminjaman, dan permintaan peserta didik.',
   },
   {
     key: 'books',
@@ -66,10 +66,10 @@ export const SIDEBAR_ADMIN = [
 
   {
     key: 'students',
-    label: 'Siswa',
+    label: 'Peserta Didik',
     href: '/admin/students',
-    icon: Users,
-    dsc: 'Kelola data siswa, edit dan hapus data siswa',
+    icon: GraduationCap,
+    dsc: 'Kelola data peserta didik, edit dan hapus data peserta didik',
   },
   {
     key: 'settings',

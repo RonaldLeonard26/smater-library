@@ -11,7 +11,7 @@ export default function StaffCard({ s }: { s: Staff }) {
             src={s.photo}
             alt={s.name}
             fill
-            sizes="112px"
+            sizes="110px"
             className="object-cover
             "
           />

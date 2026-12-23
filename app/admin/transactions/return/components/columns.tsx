@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
+import { cn } from '@/lib/utils';
 import { AllActiveLoans } from '@/types/loans';
 import { formatCurrency } from '@/utils/format-currency';
 import { formatDate } from '@/utils/format-date';
@@ -20,16 +21,16 @@ export const getReturnColumns = ({
 }: ReturnColumnProps): ColumnDef<AllActiveLoans>[] => [
   {
     accessorKey: 'student_name',
-    header: () => <p className="font-semibold">Nama</p>,
+    header: () => <p className="font-semibold text-xs">Peserta Didik</p>,
     cell: ({ row }) => (
-      <p className="font-medium text-wrap text-sm">
+      <p className="font-medium text-wrap text-xs">
         {row.original.student_name}
       </p>
     ),
   },
   {
     accessorKey: 'cover_url',
-    header: () => <p className="font-semibold">Cover</p>,
+    header: () => <p className="font-semibold text-xs">Cover</p>,
     cell: ({ row }) => (
       <div className="relative h-20 w-14 overflow-hidden rounded border bg-slate-100 shadow-sm ">
         {row.original.cover_url && (
@@ -47,16 +48,16 @@ export const getReturnColumns = ({
   },
   {
     accessorKey: 'book_title',
-    header: () => <p className="p-0 font-semibold ">Judul & Penulis</p>,
+    header: () => <p className="font-semibold text-xs">Judul & Penulis</p>,
     cell: ({ row }) => {
       const authors = row.original.book_authors;
       const authorsList = authors ? authors.split('|').filter(Boolean) : [];
       return (
         <div className="flex flex-col p-0 gap-1 max-w-50 ">
-          <p className="font-medium text-sm line-clamp-2">
+          <p className=" text-xs font-semibold line-clamp-2">
             {row.original.book_title}
           </p>
-          <div className="flex flex-wrap items-center">
+          <div className="flex flex-wrap text-xs items-center">
             Penulis :
             {authorsList.map((author, index) => (
               <span
@@ -76,30 +77,51 @@ export const getReturnColumns = ({
   },
   {
     accessorKey: 'loan_date',
-    header: () => <p className="font-semibold ">Tgl Pinjam</p>,
+    header: () => <p className="font-semibold text-xs">Tgl Pinjam</p>,
     cell: ({ row }) => (
-      <p className="text-sm  font-medium">
+      <p className="text-xs font-medium">
         {formatDate(row.original.loan_date)}
       </p>
     ),
   },
   {
     accessorKey: 'due_date',
-    header: () => <p className="font-semibold ">Tenggat</p>,
+    header: () => <p className="font-semibold text-xs">Tenggat</p>,
     cell: ({ row }) => {
       const dueDate = new Date(row.original.due_date);
 
-      return <p className="text-sm font-medium">{formatDate(dueDate)}</p>;
+      return <p className="text-xs font-medium">{formatDate(dueDate)}</p>;
+    },
+  },
+  // days overdue
+  {
+    accessorKey: 'days_overdue',
+    header: () => (
+      <p className="whitespace-nowrap text-xs font-semibold">Keterlambatan</p>
+    ),
+    cell: ({ row }) => {
+      const daysOverdue = row.original.days_overdue;
+
+      return (
+        <p
+          className={cn(
+            'whitespace-nowrap text-xs text-center font-medium',
+            daysOverdue > 0 ? 'text-destructive' : 'text-muted-foreground',
+          )}
+        >
+          {daysOverdue > 0 ? `${daysOverdue} hari` : '-'}
+        </p>
+      );
     },
   },
   {
     accessorKey: 'estimated_fine',
-    header: () => <p className="font-semibold ">Est. Denda</p>,
+    header: () => <p className="font-semibold text-xs">Est. Denda</p>,
     cell: ({ row }) => {
       const fine = row.original.estimated_fine;
       return (
         <p
-          className={`text-sm text-center font-medium ${fine > 0 ? 'text-rose-600' : 'text-slate-500'}`}
+          className={`text-xs text-center font-medium ${fine > 0 ? 'text-rose-600' : 'text-slate-500'}`}
         >
           {fine > 0 ? formatCurrency(fine) : 'Rp 0'}
         </p>

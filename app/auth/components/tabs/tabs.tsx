@@ -33,7 +33,7 @@ export default function Tab() {
             className="gap-2 text-xs data-[state=active]:bg-white data-[state=active]:text-teal-700 sm:text-sm"
           >
             <GraduationCap className="h-4 w-4" />
-            Siswa
+            Peserta Didik
           </TabsTrigger>
         </TabsList>
 

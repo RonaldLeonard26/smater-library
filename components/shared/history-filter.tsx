@@ -16,8 +16,8 @@ export const statusOptions: {
   value: LoanHistoryStatus;
   label: string;
 }[] = [
-  { value: 'BORROWED', label: 'Dipinjam' },
-  { value: 'RETURNED', label: 'Dikembalikan' },
+  { value: 'BORROWED', label: 'Peminjaman' },
+  { value: 'RETURNED', label: 'Pengembalian' },
 ];
 
 export default function HistoryFilter({ value, onChange }: HistoryFilterProps) {

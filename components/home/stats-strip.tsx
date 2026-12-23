@@ -9,8 +9,6 @@ export default function StatsStrip({ stats }: { stats: PublicStats }) {
       icon: CalendarDays,
     },
     { label: 'Total kunjungan', value: stats.totalVisits, icon: DoorOpen },
-    { label: 'Buku dipinjam', value: stats.totalBorrowed, icon: BookOpenCheck },
-    { label: 'Judul buku', value: stats.totalBooks, icon: BookCopy },
   ];
 
   return (

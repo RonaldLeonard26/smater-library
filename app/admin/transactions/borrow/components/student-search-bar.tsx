@@ -24,7 +24,7 @@ export default function StudentSearchBar({
         type="text"
         onKeyDown={(e) => handleKeyDown(e, onSearch)}
         disabled={isLoading}
-        placeholder="Masukan Nama, Nisn, atau Nis siswa..."
+        placeholder="Masukan Nama, NISN atau NIS Peserta Didik..."
       />
     </div>
   );
