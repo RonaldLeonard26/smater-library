@@ -22,6 +22,7 @@ export default function Navbar() {
             alt="logo"
             width={40}
             height={40}
+            loading="eager"
             className="object-cover"
           />
           SMATER

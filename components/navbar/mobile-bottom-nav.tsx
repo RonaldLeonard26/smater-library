@@ -23,6 +23,7 @@ export default function MobileBottomNav({
 
   return (
     <nav
+      suppressHydrationWarning
       aria-label="Navigasi utama"
       className="fixed inset-x-0 bottom-0 z-50 border-t bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >

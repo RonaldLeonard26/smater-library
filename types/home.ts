@@ -33,10 +33,8 @@ export type RankRow = {
 };
 
 export type PublicStats = {
-  monthVisits: number;
+  todayVisits: number;
   totalVisits: number;
-  totalBorrowed: number;
-  totalBooks: number;
 };
 
 export type Staff = { name: string; position: string; photo: string | null };

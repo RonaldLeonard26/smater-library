@@ -18,6 +18,7 @@ export default function Footer() {
               alt="logo"
               width={38}
               height={38}
+              loading="eager"
               className="object-cover"
             />
             <p className="text-lg font-semibold text-teal-500">

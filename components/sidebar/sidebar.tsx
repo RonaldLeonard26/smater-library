@@ -42,6 +42,7 @@ export default function Sidebard({ setOpen }: SidebarProps) {
             width={40}
             height={40}
             className="object-cover"
+            loading="eager"
           />
           SMATER
           <span className="font-serif font-medium text-black">-l𝓲brary.</span>

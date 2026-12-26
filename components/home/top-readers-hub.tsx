@@ -1,42 +1,37 @@
 'use client';
 
-import { RankItem } from '@/types/home';
-import { Award, BookOpenCheck, DoorOpen } from 'lucide-react';
+import { PublicStats, RankItem } from '@/types/home';
+import { BarChart3, BookOpenCheck, DoorOpen } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { getInitials } from '@/utils/get-initials';
 
 interface TopReadersHubProps {
   borrowers: RankItem[];
   visitors: RankItem[];
+  stats: PublicStats | null;
 }
 
 // Koordinat Y (%) untuk 5 baris avatar vertikal yang rapi
-const ROW_Y = [16, 27, 38, 49, 60];
+const ROW_Y = [16, 32, 48, 64, 80];
 const LEFT_X = 14; // Posisi kolom kiri (%)
 const RIGHT_X = 86; // Posisi kolom kanan (%)
-const CENTER = { x: 50, y: 56 }; // Kotak pusat agak ke bawah seperti referensi
-
-function getInitials(name: string) {
-  return name
-    .split(' ')
-    .slice(0, 2)
-    .map((n) => n[0])
-    .join('')
-    .toUpperCase();
-}
+const CENTER = { x: 50, y: 50 }; // Kotak pusat agak ke bawah seperti referensi
 
 export default function TopReadersHub({
   borrowers,
   visitors,
+  stats,
 }: TopReadersHubProps) {
   const topBorrowers = borrowers.slice(0, 5);
   const topVisitors = visitors.slice(0, 5);
 
-  if (topBorrowers.length === 0 && topVisitors.length === 0) return null;
+  if (topBorrowers.length === 0 && topVisitors.length === 0 && !stats)
+    return null;
 
   return (
     <div className="rounded-2xl border border-teal-100/80 bg-linear-to-b from-white to-teal-50/90 p-5 shadow-sm backdrop-blur-sm sm:p-8">
       {/* Header Legend */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 text-xs font-semibold">
+      <div className="mb-6 hidden lg:flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 text-xs font-semibold">
         <span className="inline-flex items-center gap-1.5 text-teal-700">
           <BookOpenCheck className="size-4" /> Top 5 Peminjam Teraktif
         </span>
@@ -45,51 +40,26 @@ export default function TopReadersHub({
         </span>
       </div>
 
-      {/* TAMPILAN DESKTOP (Animated Beam Layout) */}
-      <div className="relative hidden h-90 w-full md:block">
-        {/* Layer 1: SVG Kurva Bezier + Cahaya Mengalir */}
+      {/* TAMPILAN DESKTOP */}
+      <div className="relative hidden h-90 w-full lg:block">
+        {/* Layer 1: SVG Garis Penghubung Statis */}
         <svg
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
           className="pointer-events-none absolute inset-0 size-full"
         >
-          <defs>
-            {/* Gradien cahaya untuk jalur Peminjam (Teal) */}
-            <linearGradient id="beam-teal" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#0d9488" stopOpacity="0" />
-              <stop offset="80%" stopColor="#14b8a6" stopOpacity="1" />
-              <stop offset="100%" stopColor="#0d9488" stopOpacity="0" />
-            </linearGradient>
-
-            {/* Gradien cahaya untuk jalur Pengunjung (Amber) */}
-            <linearGradient id="beam-amber" x1="100%" y1="0%" x2="0%" y2="0%">
-              <stop offset="0%" stopColor="#d97706" stopOpacity="0" />
-              <stop offset="50%" stopColor="#f59e0b" stopOpacity="1" />
-              <stop offset="100%" stopColor="#d97706" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-
           {/* Kurva Sisi Kiri (Peminjam -> Pusat) */}
           {topBorrowers.map((_, i) => {
             const startY = ROW_Y[i];
-            // Kurva Cubic Bezier (M startX startY C ctrl1X ctrl1Y, ctrl2X ctrl2Y, endX endY)
-            const d = `M ${LEFT_X} ${startY} C ${LEFT_X + 18} ${startY}, ${CENTER.x - 18} ${CENTER.y}, ${CENTER.x} ${CENTER.y}`;
+            const d = `M ${LEFT_X} ${startY} C ${LEFT_X + 18} ${startY}, ${CENTER.x - 20} ${CENTER.y}, ${CENTER.x} ${CENTER.y}`;
             return (
-              <g key={`beam-left-${i}`}>
-                {/* Garis dasar tipis */}
-                <path d={d} fill="none" stroke="#e2e8f0" strokeWidth="0.35" />
-                {/* Garis cahaya bergerak */}
-                <path
-                  d={d}
-                  fill="none"
-                  stroke="url(#beam-teal)"
-                  strokeWidth="0.4"
-                  strokeLinecap="round"
-                  pathLength={60}
-                  className="animate-beam"
-                  style={{ animationDelay: `${i * 0.45}s` }}
-                />
-              </g>
+              <path
+                key={`line-left-${i}`}
+                d={d}
+                fill="none"
+                stroke="#cbd5e1"
+                strokeWidth="0.35"
+              />
             );
           })}
 
@@ -98,48 +68,55 @@ export default function TopReadersHub({
             const startY = ROW_Y[i];
             const d = `M ${RIGHT_X} ${startY} C ${RIGHT_X - 18} ${startY}, ${CENTER.x + 18} ${CENTER.y}, ${CENTER.x} ${CENTER.y}`;
             return (
-              <g key={`beam-right-${i}`}>
-                <path d={d} fill="none" stroke="#e2e8f0" strokeWidth="0.35" />
-                <path
-                  d={d}
-                  fill="none"
-                  stroke="url(#beam-amber)"
-                  strokeWidth="0.6"
-                  strokeLinecap="round"
-                  pathLength={100}
-                  className="animate-beam"
-                  style={{ animationDelay: `${i * 0.45 + 0.2}s` }}
-                />
-              </g>
+              <path
+                key={`line-right-${i}`}
+                d={d}
+                fill="none"
+                stroke="#cbd5e1"
+                strokeWidth="0.35"
+              />
             );
           })}
         </svg>
 
         {/* Layer 2: Kotak Pusat (Hub) */}
-        <div
-          style={{ left: `${CENTER.x}%`, top: `${CENTER.y}%` }}
-          className="absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-teal-200 bg-linear-to-b from-white to-teal-50/90 px-7 py-4 text-center shadow-lg shadow-teal-900/5 ring-4 ring-white"
-        >
-          <div className="mx-auto mb-1 flex size-8 items-center justify-center rounded-lg bg-teal-600 text-white shadow-xs">
-            <Award className="size-4" />
+        {stats && (
+          <div
+            style={{ left: `${CENTER.x}%`, top: `${CENTER.y}%` }}
+            className="absolute z-10 w-60 -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-teal-200 bg-linear-to-b from-white to-teal-50/95 p-5 shadow-lg shadow-teal-900/5 ring-4 ring-white"
+          >
+            <div className="mx-auto mb-3 flex size-9 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
+              <BarChart3 className="size-4" />
+            </div>
+            <p className="mb-3 text-center text-xs font-bold uppercase tracking-wider text-teal-800">
+              Statistik Kunjungan
+            </p>
+
+            <div className="space-y-2.5 border-t border-teal-100/80 pt-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs text-slate-500">Hari ini</span>
+                <span className="text-lg font-bold text-slate-800">
+                  {stats.todayVisits}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs text-slate-500">Total kunjungan</span>
+                <span className="text-lg font-bold text-teal-700">
+                  {stats.totalVisits}
+                </span>
+              </div>
+            </div>
           </div>
-          <p className="text-base font-bold tracking-tight text-slate-800">
-            Sahabat Perpus
-          </p>
-          <p className="text-[11px] font-medium text-teal-700">
-            Siswa Teraktif
-          </p>
-        </div>
+        )}
 
         {/* Layer 3: Kolom Vertikal Kiri (Top 5 Peminjam) */}
         {topBorrowers.map((item, i) => (
           <div
             key={`borrower-${item.name}-${i}`}
             style={{ left: `${LEFT_X}%`, top: `${ROW_Y[i]}%` }}
-            className="group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5"
+            className="group absolute z-10 flex -translate-x-full -translate-y-1/2 items-center gap-2.5 pr-1"
           >
-            {/* Nama di sebelah kiri avatar agar garis beam bersih ke arah kanan */}
-            <span className="hidden w-28 truncate text-right text-xs font-medium text-slate-700 transition-colors group-hover:text-teal-700 lg:block">
+            <span className="hidden max-w-36 truncate text-right text-xs font-medium text-slate-700 transition-colors group-hover:text-teal-700 md:block lg:max-w-44">
               {item.name}
             </span>
 
@@ -162,7 +139,7 @@ export default function TopReadersHub({
           <div
             key={`visitor-${item.name}-${i}`}
             style={{ left: `${RIGHT_X}%`, top: `${ROW_Y[i]}%` }}
-            className="group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5"
+            className="group absolute z-10 flex   -translate-y-1/2 items-center gap-2.5"
           >
             <div className="relative shrink-0">
               <Avatar className="size-12 border-2 border-white bg-amber-50 shadow-md ring-2 ring-amber-500/40 transition-transform duration-200 group-hover:scale-110">
@@ -176,8 +153,7 @@ export default function TopReadersHub({
               </span>
             </div>
 
-            {/* Nama di sebelah kanan avatar agar garis beam bersih ke arah kiri */}
-            <span className="hidden w-28 truncate text-left text-xs font-medium text-slate-700 transition-colors group-hover:text-amber-700 lg:block">
+            <span className="hidden max-w-36 truncate text-left text-xs font-medium text-slate-700 transition-colors group-hover:text-amber-700 md:block lg:max-w-44">
               {item.name}
             </span>
           </div>
@@ -185,53 +161,101 @@ export default function TopReadersHub({
       </div>
 
       {/* TAMPILAN MOBILE (Fallback rapi untuk layar kecil) */}
-      <div className="grid gap-6 md:hidden">
-        {[
-          {
-            label: 'Top 5 Peminjam',
-            data: topBorrowers,
-            badgeBg: 'bg-teal-600',
-          },
-          {
-            label: 'Top 5 Pengunjung',
-            data: topVisitors,
-            badgeBg: 'bg-amber-500',
-          },
-        ].map((group) => (
-          <div key={group.label} className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              {group.label}
+      <div className="flex flex-col gap-4 md:flex lg:hidden">
+        {/* top 5 peminjam */}
+        {topBorrowers.length > 0 && (
+          <div className="space-y-3">
+            <h4 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-700">
+              <BookOpenCheck className="size-3.5" /> Top 5 Peminjam
             </h4>
-            <div className="flex flex-wrap justify-center gap-4">
-              {group.data.map((item, i) => (
+            <div className="flex flex-row items-start justify-center -space-x-2 pt-1 gap-1.5 md:space-x-6">
+              {topBorrowers.map((item, i) => (
                 <div
-                  key={item.name}
-                  className="flex w-20 flex-col items-center"
+                  key={`mobile-borrower-${item.name}-${i}`}
+                  style={{ zIndex: 5 - i }}
+                  className="flex w-16 flex-col items-center sm:w-20 md:w-24"
                 >
                   <div className="relative">
-                    <Avatar className="size-12 border-2 border-white shadow-sm ring-1 ring-slate-200">
+                    <Avatar className="size-11 border-2 border-white bg-teal-50 shadow-sm ring-1 ring-teal-500/40">
                       <AvatarImage
                         src={item.photo ?? undefined}
                         alt={item.name}
                       />
-                      <AvatarFallback className="text-xs font-bold">
+                      <AvatarFallback className="bg-teal-100 text-[11px] font-bold text-teal-800">
                         {getInitials(item.name)}
                       </AvatarFallback>
                     </Avatar>
-                    <span
-                      className={`absolute -bottom-1 -right-1 flex size-4 items-center justify-center rounded-full ${group.badgeBg} text-[9px] font-bold text-white`}
-                    >
+                    <span className="absolute -bottom-1 -right-1 flex size-4 items-center justify-center rounded-full bg-teal-600 text-[9px] font-bold text-white ring-1 ring-white">
                       {i + 1}
                     </span>
                   </div>
-                  <p className="mt-1.5 w-full truncate text-center text-[11px] font-medium text-slate-700">
+                  <p className="mt-1.5 w-full max-w-16 truncate text-center text-[11px] font-medium text-slate-700">
                     {item.name}
                   </p>
                 </div>
               ))}
             </div>
           </div>
-        ))}
+        )}
+
+        {/* statistik kunjungan */}
+        {stats && (
+          <div className="rounded-xl border border-teal-200 bg-linear-to-b from-white to-teal-50/80 p-4 shadow-xs">
+            <div className="mb-2.5 flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-800">
+              <BarChart3 className="size-4 text-teal-600" /> Statistik Kunjungan
+            </div>
+            <div className="grid grid-cols-2 divide-x divide-teal-100 border-t border-teal-100/80 pt-3 text-center">
+              <div className="px-2">
+                <p className="text-[11px] text-slate-500">Hari ini</p>
+                <p className="text-xl font-bold text-slate-800">
+                  {stats.todayVisits}
+                </p>
+              </div>
+              <div className="px-2">
+                <p className="text-[11px] text-slate-500">Total kunjungan</p>
+                <p className="text-xl font-bold text-teal-700">
+                  {stats.totalVisits}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* top 5 pengunjung */}
+        {topVisitors.length > 0 && (
+          <div className="space-y-3">
+            <h4 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-600">
+              <DoorOpen className="size-3.5" /> Top 5 Pengunjung
+            </h4>
+            <div className="flex flex-row items-start justify-center -space-x-2 pt-1 gap-1.5 md:space-x-6">
+              {topVisitors.map((item, i) => (
+                <div
+                  key={`mobile-visitor-${item.name}-${i}`}
+                  style={{ zIndex: 5 - i }}
+                  className="flex w-16 flex-col items-center sm:w-20 md:w-24"
+                >
+                  <div className="relative">
+                    <Avatar className="size-11 border-2 border-white bg-amber-50 shadow-sm ring-1 ring-amber-500/40">
+                      <AvatarImage
+                        src={item.photo ?? undefined}
+                        alt={item.name}
+                      />
+                      <AvatarFallback className="bg-amber-100 text-[11px] font-bold text-amber-800">
+                        {getInitials(item.name)}
+                      </AvatarFallback>
+                    </Avatar>
+                    <span className="absolute -bottom-1 -right-1 flex size-4 items-center justify-center rounded-full bg-amber-500 text-[9px] font-bold text-white ring-1 ring-white">
+                      {i + 1}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 w-full max-w-16 truncate text-center text-[11px] font-medium text-slate-700">
+                    {item.name}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -72,18 +72,11 @@ export const aboutServices = {
       console.error('get_public_visit_stats:', error.message);
       return null;
     }
-    const d = data as {
-      month_visits: number;
-      total_visits: number;
-      total_borrowed: number;
-      total_books: number;
-    };
+    const d = data as { today_visits: number; total_visits: number };
 
     return {
-      monthVisits: Number(d.month_visits),
+      todayVisits: Number(d.today_visits),
       totalVisits: Number(d.total_visits),
-      totalBorrowed: Number(d.total_borrowed),
-      totalBooks: Number(d.total_books),
     };
   },
 };
